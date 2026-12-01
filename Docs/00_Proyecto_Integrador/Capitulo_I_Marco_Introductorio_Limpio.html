@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Capítulo I — Marco Introductorio: Política de Descuentos en Juice Corner BD</title>
+  <title>Capítulo I — Marco Introductorio | Juice Corner BD</title>
   <style>
     :root {
       --primary: #0f172a;
@@ -195,334 +195,405 @@
         max-width: 100%;
       }
     }
-  </style>
+  
+    .table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .table-wrap table { margin: 0; }
+    pre.tree-box { white-space: pre; }
+    blockquote { border-left: 4px solid var(--accent); background: #f8fafc; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 8px 8px 0; }
+    blockquote p { margin-bottom: 0.5rem; }
+    blockquote p:last-child { margin-bottom: 0; }
+    h4 { font-size: 1.0rem; font-weight: 700; color: var(--primary-light); margin-top: 1.25rem; margin-bottom: 0.5rem; }
+    code { background: #f1f5f9; color: #0f172a; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+    pre.tree-box code { background: transparent; color: inherit; padding: 0; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .meta-note { font-size: 0.85rem; color: #64748b; margin: -0.5rem 0 1.5rem; text-align: center; }
+    .meta-card .num.small { font-size: 1.1rem; line-height: 1.35; }
+    @media (max-width: 640px) { .container { padding: 1.5rem; } h1 { font-size: 1.45rem; } }
+</style>
+  
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 </head>
 <body>
   <div class="container">
     <div class="header-banner">
-      <div class="header-tag">Documento Académico Oficial — Versión Actualizada</div>
-      <h1>Diseño de una Política de Descuentos Alineada con la Rentabilidad por Producto, Mediante Análisis y Simulación de Escenarios</h1>
-      <div class="sub-title">Juice Corner BD · Ciudad de Dhaka, Bangladesh</div>
+      <div class="header-tag">Documento Académico Oficial — Capítulo I · Base Financiera Etapa 1</div>
+      <h1>CAPÍTULO I: MARCO INTRODUCTORIO</h1>
+      <div class="sub-title">Diseño de una Política de Descuentos Alineada con la Rentabilidad por Producto, Mediante Análisis y Simulación de Escenarios</div>
+      <div class="sub-title" style="font-size:0.95rem; margin-top:0.35rem;">Juice Corner BD · Ciudad de Dhaka, Bangladesh · Semestre base S<sub>0</sub> (162 días)</div>
     </div>
 
     <div class="meta-grid">
-      <div class="meta-card">
-        <div class="num">1 Año</div>
-        <div class="label">Período Histórico Analizado</div>
-      </div>
-      <div class="meta-card">
-        <div class="num">1.000.000</div>
-        <div class="label">Órdenes Analizadas</div>
-      </div>
-      <div class="meta-card">
-        <div class="num">7,24 % &rarr; &le;5 %</div>
-        <div class="label">Meta Descuentos (Próx. Semestre)</div>
-      </div>
-      <div class="meta-card">
-        <div class="num">61,1 % &rarr; &ge;62 %</div>
-        <div class="label">Meta Margen (Próx. Semestre)</div>
-      </div>
+      <div class="meta-card"><div class="num">162 días</div><div class="label">Período base S<sub>0</sub></div></div>
+      <div class="meta-card"><div class="num">4.995.377</div><div class="label">Unidades analizadas</div></div>
+      <div class="meta-card"><div class="num small">7,24 % &rarr; &le;5,00 %</div><div class="label">Costo de descuentos</div></div>
+      <div class="meta-card"><div class="num small">50,64 % &rarr; &ge;51,75 %</div><div class="label">Margen bruto post-cupón</div></div>
     </div>
+    <p class="meta-note">Base auditada Etapa 1: COGS 524,46M BDT · margen bruto pre-cupón 51,84 % · post-cupón 50,64 % de ventas netas · piso de política 50,50 % · EBIT &gt;24,64 %.</p>
 
-    <h2>1. Planteamiento del Problema</h2>
-
-    <h3>1.1 Contexto Empresarial</h3>
-    <p>
-      Juice Corner BD es una cadena comercial del sector gastronómico especializada en la elaboración y venta de jugos naturales, batidos y snacks, con tres sucursales operativas situadas en la ciudad de Dhaka, Bangladesh. La empresa comercializa una carta de 20 productos a través de dos canales principales: consumo en salón (<em>dine_in</em>) y servicio a domicilio (<em>delivery</em>), registrando sus transacciones en moneda local, el Taka bangladesí (BDT).
-    </p>
-    <p>
-      El universo analizado comprende un total de <strong>1.000.000 de órdenes de compra</strong>, <strong>2.498.660 líneas de detalle transaccional</strong> y <strong>4.995.377 unidades físicas comercializadas</strong>. En este contexto, <strong>se analizó el período de 1 año de operación para lograr nuevas metas para el próximo semestre</strong>, permitiendo comprender integralmente la dinámica comercial y fundamentar con solidez la optimización del margen en el ciclo operativo venidero (S<sub>1</sub>).
-    </p>
-
-    <h3>1.2 Diagnóstico de la Situación Problemática</h3>
-    <p>
-      La rentabilidad operativa de Juice Corner BD se encuentra severamente erosionada debido a la aplicación de una política de descuentos empírica, dispersa y desprovista de criterios económicos de rentabilidad marginal. A lo largo del año analizado, la organización destinó el <strong>7,24 % de su subtotal neto a descuentos</strong> (lo que representa 78.843.704 BDT: 52,35 millones correspondientes a descuentos directos de línea y 26,49 millones a cupones promocionales).
-    </p>
-    <p>El análisis cuantitativo de los registros históricos anuales pone de manifiesto cuatro distorsiones fundamentales:</p>
-    <ul>
-      <li><strong>Desalineación Estructural entre Descuento y Margen:</strong> Existe una relación inversa entre el descuento concedido y el margen de ganancia del producto. El producto con mayor margen de contribución de toda la carta (<em>Blue Lagoon Mocktail</em>, con un margen unitario de 94,2 %) recibe la tasa de descuento de línea más alta de la empresa (11,1 %). Por el contrario, el producto con el margen más reducido (<em>Strawberry Cream Shake</em>, con apenas un 14,4 % de margen) no recibe beneficio promocional alguno (0,0 %). La correlación de Pearson calculada entre descuento concedido y margen de lista resulta negativa (<strong>r = &minus;0,19; p = 0,415</strong>), ratificando la ausencia de un criterio que relacione descuento y rentabilidad.</li>
-      <li><strong>Aplicación Global y Ciega de Cupones:</strong> El 38,65 % de las órdenes totales incluye un cupón de descuento. Estos cupones se deducen a nivel de canasta general sin evaluar la composición de rentabilidad de los artículos adquiridos, restando en promedio <strong>68 BDT de margen neto por pedido</strong> (generando una contribución promedio de 615 BDT en órdenes con cupón, frente a 653 BDT en órdenes sin cupón).</li>
-      <li><strong>Fuga Operativa en Reglas de Cupones:</strong> Los controles del sistema transaccional evidencian vulnerabilidades críticas: el cupón <code>EID50</code> fue redimido fuera de su período de vigencia en el 94,4 % de sus aplicaciones; el cupón <code>VIP100</code> se otorgó por debajo del importe mínimo de compra requerido en el 18,7 % de las transacciones; y la totalidad de los códigos promocionales vigentes sobrepasó el límite máximo de usos autorizados.</li>
-      <li><strong>Demanda Plana no Explicativa:</strong> A diferencia de lo que justificaría una estrategia de liquidación o atracción comercial selectiva, el volumen de ventas se distribuye de manera estrictamente plana entre los 20 productos de la empresa a lo largo de todo el año (cada producto concentra ~5 % de las ventas totales, oscilando estrechamente entre 248.416 y 250.952 unidades vendidas, con CV = 0,26 %). Pruebas de hipótesis inferenciales (ANOVA p = 0,819 y Kruskal-Wallis p = 0,908) confirman que no existen diferencias estadísticamente significativas en la demanda de los productos.</li>
-    </ul>
-
-    <div class="highlight-card">
-      <strong>Tabla 1. Evidencia Cuantitativa del Período de 1 Año Analizado y Desalineación Estructural</strong>
-      <table>
-        <thead>
-          <tr>
-            <th>Indicador Clave</th>
-            <th>Valor Observado (Período Anual Base)</th>
-            <th>Interpretación Diagnóstica</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Costo Total de Descuentos / Subtotal Neto</strong></td>
-            <td><span class="badge badge-danger">7,24 %</span> (78.843.704 BDT)</td>
-            <td>Absorción desproporcionada del ingreso neto</td>
-          </tr>
-          <tr>
-            <td><strong>Margen de Contribución Global (Pre-cupón)</strong></td>
-            <td><strong>61,1 %</strong></td>
-            <td>Por debajo del objetivo corporativo (&ge; 62,0 %)</td>
-          </tr>
-          <tr>
-            <td><strong>Margen de Contribución Global (Post-cupón)</strong></td>
-            <td><strong>60,1 %</strong></td>
-            <td>Pérdida adicional de 1,0 pp por promociones ciegas</td>
-          </tr>
-          <tr>
-            <td><strong>Productos con Descuento de Línea</strong></td>
-            <td>9 de 20 productos (tasas de 6,7 % a 11,1 %)</td>
-            <td>Concentración arbitraria sin criterio de rotación</td>
-          </tr>
-          <tr>
-            <td><strong>Descuento en Producto de Mayor Margen</strong></td>
-            <td>11,1 % (<em>Blue Lagoon Mocktail</em>, margen: 94,2 %)</td>
-            <td>Máxima erosión en el artículo más rentable</td>
-          </tr>
-          <tr>
-            <td><strong>Descuento en Producto de Menor Margen</strong></td>
-            <td>0,0 % (<em>Strawberry Cream Shake</em>, margen: 14,4 %)</td>
-            <td>Nulo incentivo en productos con alto costo relativo</td>
-          </tr>
-          <tr>
-            <td><strong>Participación de Órdenes con Cupón</strong></td>
-            <td><strong>38,65 %</strong> (386.495 órdenes)</td>
-            <td>Alta penetración promocional sin segmentación de canasta</td>
-          </tr>
-          <tr>
-            <td><strong>Pérdida de Margen por Orden con Cupón</strong></td>
-            <td><strong>&minus;68 BDT</strong> por pedido</td>
-            <td>Reducción de 653 BDT a 615 BDT por transacción</td>
-          </tr>
-          <tr>
-            <td><strong>Correlación Descuento vs. Margen (Pearson)</strong></td>
-            <td><strong>r = &minus;0,19</strong> (p = 0,415)</td>
-            <td>Desalineación estructural: correlación negativa</td>
-          </tr>
-          <tr>
-            <td><strong>Pruebas de Variación de Demanda</strong></td>
-            <td>ANOVA p = 0,819 | Kruskal-Wallis p = 0,908</td>
-            <td>Demanda homogénea anual; ningún ítem justifica trato preferente</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>1.3 Consecuencias de la Inacción</h3>
-    <p>De no implementarse una política de optimización para el ciclo venidero:</p>
-    <ul>
-      <li>Los 7 productos con margen de contribución inferior al 70 % continuarán absorbiendo 42,4 millones de BDT en beneficios (el 81 % del gasto en descuentos de línea y el 54 % del costo total de promociones).</li>
-      <li>Se mantendrá una fuga financiera recurrente estimada en <strong>24,39 millones de BDT semestrales</strong> respecto a la meta del 5,00 % del subtotal neto.</li>
-      <li>El margen de contribución global permanecerá en 61,1 % (o 60,1 % post-cupón), imposibilitando alcanzar la meta financiera de sostenibilidad de &ge; 62,0 % para el próximo semestre.</li>
-    </ul>
-
-    <h3>1.4 Árbol del Problema</h3>
-    <div class="tree-box">
-EFECTOS:
-├── Margen global deprimido (61,1 %) por debajo del potencial financiero (&ge; 62,0 %)
-├── Sobrecosto semestral recurrente de 24,39 millones de BDT en promociones no justificadas
-└── Reducción directa de 68 BDT de margen por cada orden con cupón
-
-PROBLEMA CENTRAL:
-└── Descuentos comerciales y cupones desalineados con la rentabilidad por producto en Juice Corner BD
-
-CAUSAS RAÍCES:
-├── Asignación empírica de descuentos de línea sin ponderación del margen unitario
-├── Cupones promocionales globales aplicados a canasta completa sin discriminar mix
-├── Fuga y ausencia de control de reglas de negocio en redención de cupones
-└── Inexistencia de un modelo analítico de simulación de escenarios de optimización
-    </div>
-
-    <h2>2. Formulación del Problema</h2>
-    <div class="highlight-card">
-      <p style="font-size: 1.05rem; font-weight: 500; color: var(--primary);">
-        <strong>Pregunta General de Investigación:</strong><br>
-        &iquest;Cómo puede un modelo de análisis y simulación de escenarios reducir la pérdida de margen ocasionada por el otorgamiento de descuentos desalineados con la rentabilidad de los 20 productos de Juice Corner BD, manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta, durante su próximo semestre de operación en Dhaka, Bangladesh, a partir del análisis del período de 1 año de operación observado?
-      </p>
-    </div>
-
-    <h2>3. Objetivos de la Investigación</h2>
-
-    <h3>3.1 Objetivo General</h3>
-    <p>
-      <strong>Diseñar</strong>, mediante un modelo de análisis y simulación de escenarios, una política de descuentos para los 20 productos de Juice Corner BD, basada en el análisis del período de 1 año de operación comercial (1.000.000 de órdenes transaccionales), que permita, en el próximo semestre de operación de la empresa, alcanzar las nuevas metas de reducir la proporción de descuentos otorgados del 7,24 % al 5,00 % o menos del subtotal neto y aumentar el margen de contribución global del 61,1 % al 62,0 % o más, manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta.
-    </p>
-
-    <h3>3.2 Objetivos Específicos</h3>
-    <ol>
-      <li><strong>OE1. Diagnosticar</strong> la estructura histórica de descuentos (de línea y por cupones) y el margen de contribución individual de los 20 productos a partir de 1.000.000 de órdenes correspondientes al período de 1 año analizado.<br><em>Entregable:</em> Tabla consolidada de línea base con indicadores de venta, descuentos y márgenes unitarios del año evaluado.</li>
-      <li><strong>OE2. Construir</strong> un repositorio dimensional Data Warehouse (esquema estrella con 1 tabla de hechos <code>FACT_VENTAS</code> y 7 tablas de dimensiones) que garantice la consolidación, gobernanza e integridad contable del año de transacciones analizadas.<br><em>Entregable:</em> Base de datos analítica validada con 0 inconsistencias en la auditoría de cuadre contable.</li>
-      <li><strong>OE3. Contrastar</strong> estadísticamente la homogeneidad de la demanda diaria por producto a lo largo del año y la correlación existente entre la tasa de descuento otorgada y el margen de ganancia a lista.<br><em>Entregable:</em> Informe de pruebas estadísticas inferenciales (ANOVA, Kruskal-Wallis, Chi-cuadrado, Pearson y Spearman) al nivel &alpha; = 0,05.</li>
-      <li><strong>OE4. Estimar</strong> la sensibilidad del comportamiento de la demanda y determinar el umbral de caída de volumen de equilibrio ante variaciones de descuento por canal, sucursal y producto, calibrado con la serie del año analizado.<br><em>Entregable:</em> Modelo cuantitativo de elasticidad y matriz de límites de tolerancia de volumen de venta.</li>
-      <li><strong>OE5. Simular</strong> escenarios de asignación promocional (línea base histórica, reasignación moderada y optimización lineal orientada a margen) bajo volumen y carta constantes para el próximo semestre operativo.<br><em>Entregable:</em> Matriz comparativa de desempeño financiero y KPIs proyectados para el próximo semestre.</li>
-      <li><strong>OE6. Proponer</strong> la política definitiva de descuentos diferenciados y la reglamentación estricta de cupones que garantice el cumplimiento de las nuevas metas (&le; 5,00 % de descuento y &ge; 62,00 % de margen) en el próximo semestre de operación.<br><em>Entregable:</em> Manual de políticas comerciales, reglas de validación de cupones y programa de incentivos alineado al margen.</li>
-    </ol>
-
-    <h3>3.3 Matriz SMART de Operacionalización</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Objetivo</th>
-          <th>S (Específico)</th>
-          <th>M (Medible)</th>
-          <th>A (Alcanzable)</th>
-          <th>R (Relevante)</th>
-          <th>T (Temporal)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>General</strong></td>
-          <td>Política de descuentos alineada al margen por producto.</td>
-          <td>Costo &le; 5,00 %; margen &ge; 62,00 %; correlación r &gt; 0.</td>
-          <td>Demanda plana anual y volumen constante; ajuste de 0,9 pp de margen.</td>
-          <td>Ataca la causa principal de fuga de rentabilidad.</td>
-          <td>Próximo semestre de operación (S1).</td>
-        </tr>
-        <tr>
-          <td><strong>OE1</strong></td>
-          <td>Diagnóstico de línea base transaccional y rentabilidad.</td>
-          <td>1.000.000 órdenes analizadas; 7,24 % costo; 61,1 % margen.</td>
-          <td>Datos transaccionales completos del año disponibles y validados.</td>
-          <td>Punto de referencia y comparación histórica sólida.</td>
-          <td>Período analizado de 1 año.</td>
-        </tr>
-        <tr>
-          <td><strong>OE2</strong></td>
-          <td>Data Warehouse con esquema dimensional en estrella.</td>
-          <td>2.498.660 hechos consolidados; subtotal 1.089.008.540 BDT; 0 descuadres.</td>
-          <td>Infraestructura SQL Server y ETL (.NET / PowerShell).</td>
-          <td>Garantiza fuente única y veracidad analítica anual.</td>
-          <td>Período analizado de 1 año.</td>
-        </tr>
-        <tr>
-          <td><strong>OE3</strong></td>
-          <td>Contraste inferencial de demanda y política actual.</td>
-          <td>Pruebas paramétricas y no paramétricas al 95 % (&alpha; = 0,05).</td>
-          <td>Scripts automatizados ejecutados en lenguaje R.</td>
-          <td>Demuestra la arbitrariedad del esquema actual en el año.</td>
-          <td>Período analizado de 1 año.</td>
-        </tr>
-        <tr>
-          <td><strong>OE4</strong></td>
-          <td>Modelación de elasticidad y caída de volumen de equilibrio.</td>
-          <td>Coeficientes de sensibilidad e intervalo de tolerancia de volumen.</td>
-          <td>Métodos estadísticos y programación matemática formal.</td>
-          <td>Calibra el riesgo comercial para el nuevo semestre.</td>
-          <td>Parámetros del año aplicados a S1.</td>
-        </tr>
-        <tr>
-          <td><strong>OE5</strong></td>
-          <td>Simulación de escenarios comerciales proyectados.</td>
-          <td>Proyección cuantitativa en 3 modelos bajo volumen constante.</td>
-          <td>Modelo de optimización lineal determinista.</td>
-          <td>Identifica el escenario óptimo con rigor científico.</td>
-          <td>Próximo semestre de operación (S1).</td>
-        </tr>
-        <tr>
-          <td><strong>OE6</strong></td>
-          <td>Formulación de la política definitiva de descuentos.</td>
-          <td>Costo final &le; 5,00 % y margen &ge; 62,00 % validados.</td>
-          <td>Ahorro semestral de hasta 24,39 millones de BDT.</td>
-          <td>Solución gerencial definitiva al problema central.</td>
-          <td>Próximo semestre de operación (S1).</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3>3.4 Nuevas Metas Semestrales de Desempeño</h3>
-    <p>
-      En el diseño metodológico, <strong>se analizó el período de 1 año de operación para lograr nuevas metas para el próximo semestre (S<sub>1</sub>)</strong>. De esta manera, las proyecciones se fundamentan en un ciclo anual representativo para evaluar la política de descuentos propuesta.
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th>Indicador Clave de Rendimiento</th>
-          <th>Período de 1 Año Analizado (Línea Base Histórica)</th>
-          <th>Próximo Semestre (S1) Inacción (Política Actual)</th>
-          <th>Próximo Semestre (S1) Nuevas Metas (Propuesta)</th>
-          <th>Criterio de Logro para el Próximo Semestre</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Volumen de Órdenes</strong></td>
-          <td>1.000.000</td>
-          <td>1.000.000</td>
-          <td>1.000.000</td>
-          <td><span class="badge badge-info">Mantenimiento de volumen</span></td>
-        </tr>
-        <tr>
-          <td><strong>Unidades Físicas Vendidas</strong></td>
-          <td>4.995.377</td>
-          <td>4.995.377</td>
-          <td>4.995.377</td>
-          <td><span class="badge badge-info">Mantenimiento de volumen</span></td>
-        </tr>
-        <tr>
-          <td><strong>Costo de Descuentos (% Subtotal)</strong></td>
-          <td>7,24 %</td>
-          <td>7,24 %</td>
-          <td><strong>&le; 5,00 %</strong></td>
-          <td><span class="badge badge-success">Reducción &ge; 2,24 pp</span></td>
-        </tr>
-        <tr>
-          <td><strong>Monto de Descuentos Proyectado</strong></td>
-          <td>78.843.704 BDT</td>
-          <td>78.843.704 BDT</td>
-          <td><strong>&le; 54.450.427 BDT</strong></td>
-          <td><span class="badge badge-success">Ahorro semestral &ge; 24,39M BDT</span></td>
-        </tr>
-        <tr>
-          <td><strong>Margen de Contribución Global</strong></td>
-          <td>61,1 %</td>
-          <td>61,1 %</td>
-          <td><strong>&ge; 62,0 %</strong></td>
-          <td><span class="badge badge-success">Incremento &ge; 0,9 pp</span></td>
-        </tr>
-        <tr>
-          <td><strong>Correlación Descuento vs. Margen</strong></td>
-          <td>r = &minus;0,19 (desalineada)</td>
-          <td>r = &minus;0,19</td>
-          <td><strong>Positiva (r &gt; 0)</strong></td>
-          <td><span class="badge badge-success">Alineación económica</span></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>4. Justificación y Delimitación</h2>
-    <p>
-      <strong>Justificación Teórica y Práctica:</strong> La fijación de descuentos debe responder a una función de optimización microeconómica vinculada al margen de contribución marginal. El análisis integral del ciclo anual permite establecer metas robustas y confiables para el próximo semestre que recuperan al menos 24,39 millones de BDT en margen operativo sin requerir inversiones de capital ni alteración de precios de carta.
-    </p>
-    <p>
-      <strong>Delimitación:</strong> El estudio comprende las 3 sucursales de Juice Corner BD en Dhaka, Bangladesh. Se analizó el período de 1 año de operación para lograr nuevas metas para el <strong>próximo semestre de operación de la empresa (S<sub>1</sub>)</strong>.
-    </p>
-
-    <h2>5. Marco Metodológico</h2>
-    <ul>
-      <li><strong>Enfoque:</strong> Cuantitativo, deductivo y fundamentado en analítica prescriptiva sobre registros transaccionales masivos del año analizado, con contraste de hipótesis (&alpha; = 0,05).</li>
-      <li><strong>Diseño:</strong> No experimental y transversal analítico, evaluando la serie histórica del año analizado para simular escenarios y alcanzar con certidumbre las nuevas metas del próximo semestre.</li>
-      <li><strong>Tipo y Alcance:</strong> Correlacional y explicativo, determinando asociaciones empíricas entre descuentos y márgenes en la serie anual e identificando el impacto causal de la política propuesta.</li>
-      <li><strong>Población y Muestra:</strong> Censo completo del universo transaccional del año (1.000.000 de órdenes, 2.498.660 líneas de detalle, 20 productos, 3 sucursales y 6 cupones).</li>
-    </ul>
-
-    <h3>5.1 Sistema de Hipótesis</h3>
-    <div class="highlight-card">
-      <p><strong>Hipótesis de Investigación (Hi):</strong> El diseño y aplicación de una política de descuentos comerciales alineada con el margen de contribución por producto, sustentada en el análisis del período de 1 año de operación, permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen de contribución global de Juice Corner BD al 62,00 % o más, manteniendo constantes el volumen de unidades vendidas, los precios de lista y la carta comercial durante el próximo semestre de operación.</p>
-      <p><strong>Hipótesis Nula (H0):</strong> Ninguna política de descuentos comerciales estructurada a partir del margen de contribución permite reducir el costo de descuentos al 5,00 % o menos y elevar simultáneamente el margen global al 62,00 % o más bajo condiciones de volumen y carta constantes en el próximo semestre.</p>
-    </div>
-
-    <h2>6. Referencias Bibliográficas</h2>
-    <ul>
-      <li>Bernal, C. A. (2016). <em>Metodología de la investigación: Administración, economía, humanidades y ciencias sociales</em> (4.ª ed.). Pearson Educación de Colombia.</li>
-      <li>Hernández-Sampieri, R., Fernández-Collado, C., &amp; Baptista-Lucio, P. (2014). <em>Metodología de la investigación</em> (6.ª ed.). McGraw-Hill Education.</li>
-      <li>Kimball, R., &amp; Ross, M. (2013). <em>The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling</em> (3rd ed.). John Wiley &amp; Sons.</li>
-      <li>thesohanur. (s. f.). <em>Restaurant &amp; Food Delivery Relational Database</em> [Conjunto de datos]. Kaggle. https://www.kaggle.com/datasets/thesohanur/restaurant-and-food-delivery-relational-database</li>
-      <li>Universidad Privada del Valle. (2026). <em>Guía de aprendizaje. Capítulo I – Marco introductorio</em>. Departamento de Ingeniería de Sistemas e Informática.</li>
-    </ul>
+    <h2>1. PLANTEAMIENTO DEL PROBLEMA</h2>
+<h3>1.1 Contextualización Empresarial</h3>
+<p>Juice Corner BD es una cadena comercial del sector gastronómico especializada en la elaboración y venta de jugos naturales, batidos y snacks, con tres sucursales operativas situadas en Dhaka, Bangladesh. La empresa comercializa un menú de 20 productos a través de dos canales principales: consumo en salón (<em>dine_in</em>) y servicio a domicilio (<em>delivery</em>), registrando sus transacciones en moneda local, el Taka bangladesí (BDT).</p>
+<p>El universo analizado comprende <strong>1.000.000 de órdenes de compra</strong>, <strong>2.498.660 líneas de detalle transaccional</strong> y <strong>4.995.377 unidades físicas comercializadas</strong>. En este marco, <strong>se analizó el período histórico de 162 días de operación (del 11 de enero al 21 de junio de 2026, ~5,5 meses / semestre base $S_0$)</strong> sobre el dataset original sin modificar, permitiendo comprender integralmente la dinámica comercial y fundamentar con solidez la optimización del margen en el próximo semestre ($S_1$).</p>
+<h3>1.2 Diagnóstico de la Situación Problemática</h3>
+<p>La rentabilidad operativa de Juice Corner BD se encuentra severamente erosionada debido a la aplicación de una política de descuentos empírica, dispersa y desprovista de criterios económicos de margen de contribución. Durante el período analizado, la organización destinó el <strong>7,24 % de su subtotal neto a descuentos</strong> (lo que representa 78.843.704 BDT: 52,35 millones correspondientes a descuentos directos de línea y 26,49 millones a cupones promocionales).</p>
+<p>El análisis cuantitativo de los registros históricos pone de manifiesto cuatro distorsiones fundamentales:</p>
+<ol>
+<li><strong>Desalineación Crítica entre Descuento y Margen por Producto:</strong>
+   Existe una relación inversa entre el descuento concedido y el margen de ganancia del producto. Productos de alto margen en la carta (como <em>Blue Lagoon Mocktail</em>, con un margen a lista auditado de 68,72 % y efectivo de 64,81 %) reciben tasas de descuento de línea agresivas (11,1 %, equivalente a 4.996.080 BDT), mientras que productos de menor margen no reciben incentivo promocional alguno (0,0 %).</li>
+</ol>
+<p>La correlación de Pearson calculada entre la tasa de descuento otorgada y el margen a precio de lista resulta negativa ($r = -0,19; p = 0,415$), ratificando estadísticamente la ausencia de una regla orientada al margen a lo largo de todo el período evaluado.</p>
+<ol start="2">
+<li>
+<p><strong>Aplicación Global y Ciega de Cupones Promocionales:</strong>
+   El 38,65 % de las órdenes totales incluye un cupón de descuento. Estos cupones se deducen a nivel de canasta general sin evaluar la composición de rentabilidad de los artículos adquiridos, restando en promedio <strong>68 BDT de margen neto por pedido</strong> (generando una contribución promedio de 615 BDT en órdenes con cupón, frente a 653 BDT en órdenes sin cupón).</p>
+</li>
+<li>
+<p><strong>Inconsistencias y Fuga de Reglas de Negocio en Cupones:</strong>
+   Los controles operativos del sistema de ventas evidencian vulnerabilidades críticas de gobernanza: el cupón <code>EID50</code> fue redimido fuera de su período de vigencia en el 94,4 % de sus aplicaciones; el cupón <code>VIP100</code> se concedió por debajo del importe mínimo de compra requerido en el 18,7 % de las transacciones; y la totalidad de los códigos promocionales vigentes sobrepasó el límite máximo de usos autorizados.</p>
+</li>
+<li>
+<p><strong>Homogeneidad de Demanda que Invalida la Política Actual:</strong>
+   A diferencia de lo que justificaría una estrategia de liquidación o atracción comercial selectiva, el volumen de ventas se distribuye de manera estrictamente plana entre los 20 productos de la empresa (cada uno concentra aproximadamente el 5 % de las ventas totales, oscilando estrechamente entre 248.416 y 250.952 unidades vendidas, con un coeficiente de variación de apenas 0,26 %). Pruebas de hipótesis inferenciales (ANOVA con $p = 0,819$ y Kruskal-Wallis con $p = 0,908$) confirman que a lo largo del año no existen diferencias estadísticamente significativas en la demanda de los productos. Por consiguiente, la asignación diferenciada de descuentos carece de fundamento operativo o de respuesta diferencial de mercado.</p>
+</li>
+</ol>
+<h4>Tabla 1. Evidencia Cuantitativa del Período Analizado (162 Días — Semestre Base $S_0$) y Desalineación Estructural</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Indicador Clave</th>
+<th style="text-align: left;">Valor Observado (Semestre Base $S_0$)</th>
+<th style="text-align: left;">Interpretación Diagnóstica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Costo Total de Descuentos s/ Subtotal Neto</strong></td>
+<td style="text-align: left;"><strong>7,24 %</strong> (78.843.704 BDT)</td>
+<td style="text-align: left;">Absorción desproporcionada del ingreso bruto de ventas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Margen Bruto Global (Pre-cupón s/ Subtotal Neto)</strong></td>
+<td style="text-align: left;"><strong>51,84 %</strong></td>
+<td style="text-align: left;">Referencia operativa antes de aplicar cupones (564,55M BDT)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Margen Bruto Global (Post-cupón s/ Ventas Netas)</strong></td>
+<td style="text-align: left;"><strong>50,64 %</strong></td>
+<td style="text-align: left;">Base real auditada con COGS (538,09M BDT); meta $S_1$: $\ge$ 51,75 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Productos con Descuento de Línea</strong></td>
+<td style="text-align: left;">9 de 20 productos (tasas: 6,7 % a 11,1 %)</td>
+<td style="text-align: left;">Concentración arbitraria sin criterio de rotación</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Descuento en Producto de Alto Margen</strong></td>
+<td style="text-align: left;">11,1 % (<em>Blue Lagoon Mocktail</em>, margen lista: 68,72 %)</td>
+<td style="text-align: left;">Erosión de margen en un artículo de Tramo 3 ($\ge$ 60 %)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Descuento en Producto de Menor Margen</strong></td>
+<td style="text-align: left;">0,0 % (<em>Strawberry Cream Shake</em>)</td>
+<td style="text-align: left;">Nulo incentivo en productos con alto costo relativo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Participación de Órdenes con Cupón</strong></td>
+<td style="text-align: left;"><strong>38,65 %</strong> (386.495 órdenes)</td>
+<td style="text-align: left;">Alta penetración promocional sin segmentación de canasta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pérdida de Margen por Orden con Cupón</strong></td>
+<td style="text-align: left;"><strong>-68 BDT</strong> por pedido</td>
+<td style="text-align: left;">Reducción de 653 BDT a 615 BDT por transacción</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Correlación Descuento vs. Margen ($r$)</strong></td>
+<td style="text-align: left;"><strong>$r = -0,19$</strong> ($p = 0,415$)</td>
+<td style="text-align: left;">Desalineación estructural: no existe correlación positiva</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pruebas de Variación de Demanda</strong></td>
+<td style="text-align: left;">ANOVA: $p = 0,819$ | Kruskal-Wallis: $p = 0,908$</td>
+<td style="text-align: left;">Demanda homogénea en el período; ningún producto justifica trato preferencial</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.3 Consecuencias de la Inacción (Pronóstico del Problema)</h3>
+<p>De mantenerse el esquema actual de descuentos para el ciclo venidero:</p>
+<ul>
+<li><strong>Concentración de Pérdidas:</strong> Los productos con margen a lista inferior al 60 % (fuera del Tramo 3) continuarán absorbiendo la mayor parte del gasto en descuentos de línea, subsidiando ineficiencias de costo.</li>
+<li><strong>Sobrecosto Financiero:</strong> La empresa continuará incurriendo en una fuga de margen de al menos <strong>24,39 millones de BDT semestrales</strong> respecto a la meta institucional de situar el gasto promocional en un máximo del 5,00 % del subtotal neto.</li>
+<li><strong>Estancamiento del Margen Operativo:</strong> El margen bruto post-cupón permanecerá confinado en torno al 50,64 % (EBIT de 24,64 %), imposibilitando alcanzar la meta financiera de al menos 51,75 % para el próximo semestre de gestión.</li>
+</ul>
+<h3>1.4 Árbol del Problema</h3>
+<pre class="tree-box"><code>                                      EFECTOS / CONSECUENCIAS
+ ┌────────────────────────────────────────────────────────────────────────────────────────┐
+ │ • Margen bruto post-cupón deprimido (50,64 %) por debajo del potencial (meta: ≥51,75 %)│
+ │ • Sobrecosto semestral recurrente de 24,39 millones de BDT en promociones ciegas       │
+ │ • Reducción directa de 68 BDT de margen por cada orden que aplica cupón                │
+ └───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                             │
+                                     PROBLEMA CENTRAL
+ ┌───────────────────────────────────────────┴────────────────────────────────────────────┐
+ │  POLÍTICA DE DESCUENTOS Y PROMOCIONES DESALINEADA DE LA RENTABILIDAD POR PRODUCTO      │
+ │                     EN LAS SUCURSALES DE JUICE CORNER BD                               │
+ └───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                             │
+                                      CAUSAS RAÍCES
+ ┌───────────────────────────────────────────┴────────────────────────────────────────────┐
+ │ 1. Asignación arbitraria de descuentos de línea sin ponderación del margen unitario.   │
+ │ 2. Cupones promocionales genéricos aplicados a canasta completa sin discriminar mix.   │
+ │ 3. Falta de controles de negocio en cupones (fuga de fechas, montos mínimos y cupos).  │
+ │ 4. Inexistencia de un modelo analítico de simulación de escenarios de optimización.   │
+ └────────────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr>
+<h2>2. FORMULACIÓN DEL PROBLEMA</h2>
+<h3>2.1 Pregunta General de Investigación</h3>
+<blockquote>
+<p><strong>¿Cómo puede un modelo de análisis y simulación de escenarios reducir la pérdida de margen ocasionada por el otorgamiento de descuentos desalineados con la rentabilidad de los 20 productos de Juice Corner BD, manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta, durante su próximo semestre de operación ($S_1$) en Dhaka, Bangladesh, a partir del análisis del semestre base de 162 días observado ($S_0$)?</strong></p>
+</blockquote>
+<hr>
+<h2>3. OBJETIVOS DE LA INVESTIGACIÓN</h2>
+<h3>3.1 Objetivo General</h3>
+<p><strong>Diseñar, mediante un modelo de análisis y simulación de escenarios, una política de descuentos para los 20 productos de Juice Corner BD, basada en el análisis del semestre base de 162 días de operación comercial (1.000.000 de órdenes transaccionales, $S_0$), que permita, en el próximo semestre de operación de la empresa ($S_1$), alcanzar las nuevas metas de reducir la proporción de descuentos otorgados del 7,24 % al 5,00 % o menos del subtotal neto y aumentar el margen bruto global post-cupón del 50,64 % al 51,75 % o más (manteniendo el piso mínimo de 50,50 % y un EBIT superior al 24,64 %), manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta.</strong></p>
+<h3>3.2 Objetivos Específicos</h3>
+<ol>
+<li><strong>OE1. Diagnosticar</strong> la estructura histórica de descuentos (de línea y por cupones) y el margen de contribución individual de los 20 productos a partir de las 1.000.000 de órdenes correspondientes al período de 162 días analizado (11/01/2026 al 21/06/2026).<ul>
+<li><em>Entregable:</em> Tabla consolidada de línea base con indicadores de venta, descuentos y márgenes unitarios del período evaluado.</li>
+</ul>
+</li>
+<li><strong>OE2. Construir</strong> un repositorio dimensional Data Warehouse (esquema estrella con 1 tabla de hechos <code>FACT_VENTAS</code> y 7 tablas de dimensiones) que garantice la consolidación, gobernanza e integridad contable de las transacciones analizadas.<ul>
+<li><em>Entregable:</em> Base de datos relacional analítica validada con 0 inconsistencias en la auditoría de cuadre contable.</li>
+</ul>
+</li>
+<li><strong>OE3. Contrastar</strong> estadísticamente la homogeneidad de la demanda diaria por producto a lo largo del período y la correlación existente entre la tasa de descuento otorgada y el margen de ganancia a lista.<ul>
+<li><em>Entregable:</em> Informe de pruebas estadísticas inferenciales (ANOVA, Kruskal-Wallis, Chi-cuadrado, Pearson y Spearman) con niveles de significancia ($\alpha = 0,05$).</li>
+</ul>
+</li>
+<li><strong>OE4. Estimar</strong> la sensibilidad de la demanda y determinar el umbral de caída de volumen de equilibrio ante variaciones de descuento por canal, sucursal y producto, calibrado con la serie del año analizado.<ul>
+<li><em>Entregable:</em> Modelo cuantitativo de elasticidad y matriz de límites de tolerancia de volumen para proyecciones semestrales.</li>
+</ul>
+</li>
+<li><strong>OE5. Simular</strong> escenarios de asignación promocional (línea base histórica, reasignación moderada y optimización lineal orientada a margen) bajo volumen y carta constantes para el próximo semestre de operación.<ul>
+<li><em>Entregable:</em> Matriz comparativa de desempeño financiero y KPIs proyectados para el próximo semestre.</li>
+</ul>
+</li>
+<li><strong>OE6. Proponer</strong> la política definitiva de descuentos diferenciados y la reglamentación estricta de cupones que garantice el cumplimiento de las nuevas metas (descuentos $\le 5,00 \%$ y margen bruto post-cupón $\ge 51,75 \%$) en el próximo semestre de operación de la empresa.<ul>
+<li><em>Entregable:</em> Manual normativo de políticas comerciales, reglas de validación de cupones y programa de incentivos alineado al margen.</li>
+</ul>
+</li>
+</ol>
+<h3>3.3 Matriz de Operacionalización SMART</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Objetivo</th>
+<th style="text-align: left;">S (Específico)</th>
+<th style="text-align: left;">M (Medible)</th>
+<th style="text-align: left;">A (Alcanzable)</th>
+<th style="text-align: left;">R (Relevante)</th>
+<th style="text-align: left;">T (Temporal)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>General</strong></td>
+<td style="text-align: left;">Política integral de descuentos alineada al margen por producto.</td>
+<td style="text-align: left;">Costo de descuento $\le 5,00\%$; margen bruto post-cupón $\ge 51,75\%$; correlación $r &gt; 0$.</td>
+<td style="text-align: left;">Demanda plana comprobada y volumen constante; mejora de +1,11 pp de margen.</td>
+<td style="text-align: left;">Corrige la principal causa de fuga de rentabilidad operativa.</td>
+<td style="text-align: left;">Próximo semestre de operación de la empresa ($S_1$).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OE1</strong></td>
+<td style="text-align: left;">Diagnóstico de línea base transaccional y rentabilidad.</td>
+<td style="text-align: left;">1.000.000 órdenes analizadas; 7,24 % costo de descuento; 50,64 % margen bruto post-cupón (24,64 % EBIT).</td>
+<td style="text-align: left;">Datos transaccionales completos disponibles y validados.</td>
+<td style="text-align: left;">Base empírica indispensable de comparación histórica.</td>
+<td style="text-align: left;">Semestre base observado ($S_0$: 162 días).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OE2</strong></td>
+<td style="text-align: left;">Data Warehouse con esquema dimensional en estrella.</td>
+<td style="text-align: left;">2.498.660 hechos consolidados; subtotal 1.089.008.540 BDT; 0 descuadres.</td>
+<td style="text-align: left;">Infraestructura SQL Server y procesos ETL optimizados.</td>
+<td style="text-align: left;">Garantiza veracidad y trazabilidad única de la información.</td>
+<td style="text-align: left;">Semestre base observado ($S_0$: 162 días).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OE3</strong></td>
+<td style="text-align: left;">Contraste inferencial de demanda y política actual.</td>
+<td style="text-align: left;">Pruebas paramétricas y no paramétricas al 95 % de confianza ($\alpha=0,05$).</td>
+<td style="text-align: left;">Scripts automatizados ejecutados en lenguaje R.</td>
+<td style="text-align: left;">Demuestra la arbitrariedad empírica del modelo comercial en el período.</td>
+<td style="text-align: left;">Semestre base observado ($S_0$: 162 días).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OE4</strong></td>
+<td style="text-align: left;">Modelación de elasticidad y caída de volumen de equilibrio.</td>
+<td style="text-align: left;">Coeficientes de sensibilidad e intervalo de tolerancia de caída de volumen.</td>
+<td style="text-align: left;">Métodos estadísticos y programación matemática formal.</td>
+<td style="text-align: left;">Calibra el riesgo comercial para la toma de decisiones del nuevo semestre.</td>
+<td style="text-align: left;">Parámetros de $S_0$ proyectados al próximo semestre ($S_1$).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OE5</strong></td>
+<td style="text-align: left;">Simulación de escenarios comerciales proyectados.</td>
+<td style="text-align: left;">Proyección cuantitativa de BDT, porcentaje de descuento y margen en 3 modelos.</td>
+<td style="text-align: left;">Modelo de programación lineal bajo volumen constante.</td>
+<td style="text-align: left;">Permite seleccionar el escenario óptimo con rigor científico.</td>
+<td style="text-align: left;">Próximo semestre de operación (S1).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OE6</strong></td>
+<td style="text-align: left;">Formulación de la política definitiva de descuentos.</td>
+<td style="text-align: left;">Costo final $\le 5,00\%$ y margen bruto post-cupón $\ge 51,75\%$ demostrados en simulación.</td>
+<td style="text-align: left;">Ahorro semestral de hasta 24,39 millones de BDT.</td>
+<td style="text-align: left;">Constituye la solución gerencial definitiva al problema central.</td>
+<td style="text-align: left;">Próximo semestre de operación (S1).</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.4 Horizonte Temporal de Evaluación y Nuevas Metas Semestrales</h3>
+<p>En el diseño metodológico, <strong>se analizó el período de 162 días de operación (11/01/2026 al 21/06/2026, semestre base $S_0$) para lograr nuevas metas para el próximo semestre ($S_1$)</strong>. De esta manera, las conjeturas de comportamiento y costos se fundamentan en el registro transaccional real sin alteraciones, proyectando de forma realista el cumplimiento de las metas bajo condiciones constantes de volumen y carta comercial.</p>
+<h4>Tabla 2. Matriz de Nuevas Metas: Semestre Base Analizado ($S_0$) vs. Proyección para el Próximo Semestre ($S_1$)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Indicador Clave de Rendimiento</th>
+<th style="text-align: left;">Período Base ($S_0$: 162 Días / Política Actual)</th>
+<th style="text-align: left;">Próximo Semestre ($S_1$): Nuevas Metas</th>
+<th style="text-align: left;">Criterio de Logro para el Próximo Semestre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Volumen de Órdenes</strong></td>
+<td style="text-align: left;">1.000.000</td>
+<td style="text-align: left;">1.000.000</td>
+<td style="text-align: left;">Mantenimiento de volumen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unidades Físicas Vendidas</strong></td>
+<td style="text-align: left;">4.995.377</td>
+<td style="text-align: left;">4.995.377</td>
+<td style="text-align: left;">Mantenimiento de volumen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Costo de Descuentos (% Subtotal)</strong></td>
+<td style="text-align: left;"><strong>7,24 %</strong></td>
+<td style="text-align: left;"><strong>$\le$ 5,00 %</strong></td>
+<td style="text-align: left;">Reducción $\ge$ 2,24 puntos porcentuales</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Monto de Descuentos Proyectado</strong></td>
+<td style="text-align: left;">78.843.704 BDT</td>
+<td style="text-align: left;"><strong>$\le$ 54.450.427 BDT</strong></td>
+<td style="text-align: left;">Ahorro semestral $\ge$ 24,39M BDT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Margen Bruto Global (Post-cupón)</strong></td>
+<td style="text-align: left;"><strong>50,64 %</strong></td>
+<td style="text-align: left;"><strong>$\ge$ 51,75 %</strong></td>
+<td style="text-align: left;">Crecimiento $\ge$ 1,11 puntos porcentuales</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Alineación Descuento vs. Margen</strong></td>
+<td style="text-align: left;">$r = -0,19$ (desalineada)</td>
+<td style="text-align: left;"><strong>Positiva ($r &gt; 0$)</strong></td>
+<td style="text-align: left;">Incentivo a productos rentables</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>4. JUSTIFICACIÓN Y DELIMITACIÓN DE LA INVESTIGACIÓN</h2>
+<h3>4.1 Justificación Teórica y Metodológica</h3>
+<p>Desde la perspectiva teórica, la fijación y otorgamiento de descuentos comerciales no debe concebirse como un recurso promocional indiscriminado, sino como una herramienta de optimización microeconómica supeditada al margen de contribución marginal. Metodológicamente, la investigación aporta un marco riguroso de analítica prescriptiva que enlaza la minería de datos transaccionales del período base de 162 días (Data Warehouse y ETL), la contrastación estadística inferencial y la simulación matemática de escenarios bajo condiciones operativas reales.</p>
+<h3>4.2 Justificación Práctica y Económica</h3>
+<p>La investigación responde a una necesidad crítica de gestión financiera en Juice Corner BD. El análisis del semestre base ($S_0$) permite fijar metas precisas para el próximo semestre ($S_1$) que recuperan al menos 24,39 millones de BDT en margen operativo, sin recurrir a incrementos en los precios de venta al público ni requerir inversiones en infraestructura de capital.</p>
+<h3>4.3 Delimitación de la Investigación</h3>
+<ul>
+<li><strong>Delimitación Espacial:</strong> Exclusivamente circunscrita a las tres sucursales operativas de la cadena Juice Corner BD en la ciudad de Dhaka, Bangladesh.</li>
+<li><strong>Delimitación Temporal:</strong> Se analizó el período histórico de <strong>162 días de operación</strong> (11 de enero al 21 de junio de 2026, ~5,5 meses / semestre base $S_0$) para proyectar metas al <strong>próximo semestre operativo de la empresa ($S_1$)</strong>.</li>
+<li><strong>Delimitación Operativa y de Alcance:</strong> La investigación interviene única y estrictamente en las reglas de asignación de descuentos por producto y la gobernanza de cupones. Quedan explícitamente fuera del alcance variaciones en los precios de lista de la carta, modificación en recetas de insumos o cambios en la oferta de productos del menú.</li>
+</ul>
+<hr>
+<h2>5. MARCO METODOLÓGICO</h2>
+<h3>5.1 Enfoque Metodológico: Cuantitativo</h3>
+<p>La investigación adopta un enfoque eminentemente <strong>cuantitativo</strong>. Se basa en un razonamiento formal deductivo que parte de los principios económicos de maximización de margen para contrastarlos frente al comportamiento empírico de un registro transaccional masivo de 1.000.000 de órdenes correspondientes al semestre base analizado ($S_0$: 162 días). La recolección y procesamiento se efectúa sobre datos numéricos estructurados, aplicando pruebas estadísticas inferenciales con un nivel de significancia prefijado de $\alpha = 0,05$.</p>
+<h3>5.2 Diseño de la Investigación: No Experimental y Transversal Analítico</h3>
+<ul>
+<li><strong>No Experimental:</strong> Las variables operativas (precios de venta, costos de insumos, frecuencias de compra y descuentos) se analizan en su condición natural histórica registrada durante el período de estudio ($S_0$), sin manipulación deliberada sobre el mercado físico. Los efectos de las nuevas directrices se evalúan a través de modelos computacionales de simulación.</li>
+<li><strong>Transversal Analítico:</strong> Se analiza la serie histórica de 162 días de forma consolidada por producto, canal y sucursal, evaluando el semestre base ($S_0$) para proyectar y alcanzar con certidumbre las nuevas metas del próximo semestre de operación ($S_1$).</li>
+</ul>
+<h3>5.3 Tipo y Alcance de la Investigación: Correlacional y Explicativo</h3>
+<ul>
+<li><strong>Alcance Correlacional:</strong> Evalúa el grado de asociación cuantitativa entre el porcentaje de descuento asignado a cada ítem y su respectivo margen de contribución a lo largo del período analizado ($S_0$), midiendo la dispersión y el sentido del coeficiente de Pearson y Spearman.</li>
+<li><strong>Alcance Explicativo:</strong> Determina las causas estructurales que originan la erosión de beneficios (descuentos desalineados, canibalización por cupones ciegos y demanda homogénea no reactiva) y cuantifica formalmente el impacto marginal que la nueva política ejercerá para alcanzar las metas del próximo semestre.</li>
+</ul>
+<h3>5.4 Sistema de Hipótesis</h3>
+<h4>Hipótesis de Investigación ($H_i$)</h4>
+<blockquote>
+<p><strong>$H_i$:</strong> El diseño y aplicación de una política de descuentos comerciales alineada con el margen bruto por producto, sustentada en el análisis del semestre base de 162 días ($S_0$), permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen bruto global post-cupón de Juice Corner BD al 51,75 % o más (desde el 50,64 % actual), manteniendo constantes el volumen de unidades vendidas, los precios de lista y la carta comercial durante el próximo semestre de operación ($S_1$).</p>
+</blockquote>
+<h4>Hipótesis Nula ($H_0$)</h4>
+<blockquote>
+<p><strong>$H_0$:</strong> Ninguna política de descuentos comerciales estructurada a partir del margen bruto permite reducir el costo de descuentos al 5,00 % o menos y elevar simultáneamente el margen bruto global post-cupón al 51,75 % o más bajo condiciones de volumen y carta constantes en el próximo semestre.</p>
+</blockquote>
+<h4>Hipótesis Estadísticas Secundarias</h4>
+<ol>
+<li><strong>Correlación Descuento - Margen:</strong><ul>
+<li>$H_{0,1}: \rho = 0$ (No existe correlación lineal entre la tasa de descuento de línea y el margen de contribución del producto).</li>
+<li><em>Resultado empírico:</em> $r = -0,19$ ($p = 0,415$). No se rechaza $H_0$; se corrobora que la política del período analizado ($S_0$) no premia la rentabilidad.</li>
+</ul>
+</li>
+<li><strong>Homogeneidad de Demanda entre Productos:</strong><ul>
+<li>$H_{0,2}: \mu_1 = \mu_2 = \dots = \mu_{20}$ (El volumen de unidades vendidas es idéntico entre los 20 productos de la carta).</li>
+<li><em>Resultado empírico:</em> ANOVA $F = 0,695, p = 0,819$; Kruskal-Wallis $\chi^2 = 10,75, p = 0,908$. No se rechaza $H_0$; la demanda es uniforme y no sustenta descuentos diferenciales por rotación.</li>
+</ul>
+</li>
+</ol>
+<h3>5.5 Métodos, Técnicas e Instrumentos de Investigación</h3>
+<ul>
+<li><strong>Métodos Teóricos:</strong><ul>
+<li><em>Método Hipotético-Deductivo:</em> Planteamiento de conjeturas de rentabilidad y contrastación cuantitativa con la evidencia empírica del semestre base analizado ($S_0$).</li>
+<li><em>Método Analítico-Sintético:</em> Descomposición de la transaccionalidad por niveles (producto, cupón, canal, sucursal) y posterior síntesis en un modelo normativo semestral.</li>
+</ul>
+</li>
+<li><strong>Técnicas y Herramientas Tecnológicas:</strong><ul>
+<li><em>Extracción, Transformación y Carga (ETL):</em> Procedimientos automatizados en scripts PowerShell (.NET <code>SqlBulkCopy</code>) y paquetes SSIS para ingesta masiva de datos.</li>
+<li><em>Almacenamiento y Modelado Dimensional:</em> Microsoft SQL Server, estructurado bajo arquitectura de Data Warehouse dimensional (esquema en estrella).</li>
+<li><em>Análisis Estadístico e Inferencia:</em> Entorno RStudio / Lenguaje R para ejecución de pruebas inferenciales y modelado correlacional.</li>
+<li><em>Optimización y Simulación:</em> Modelos de programación lineal determinista para la calibración de metas del próximo semestre.</li>
+</ul>
+</li>
+</ul>
+<h3>5.6 Población, Censo y Fuentes de Información</h3>
+<ul>
+<li><strong>Población Objeto de Estudio:</strong> Finita y exhaustiva, constituida por la totalidad del registro transaccional del semestre base ($S_0$: 162 días): <strong>1.000.000 de órdenes de compra</strong>, <strong>2.498.660 líneas de pedido</strong>, <strong>20 artículos de menú</strong>, <strong>3 sucursales comerciales</strong> y <strong>6 cupones promocionales</strong>.</li>
+<li><strong>Criterio Muestral:</strong> Censo poblacional completo (100 % de los registros procesados), garantizando la total representatividad de la dinámica comercial del período.</li>
+<li><strong>Fuentes de Información:</strong> Base de datos transaccional secundaria de restaurante y delivery (bases validadas <code>JuiceCorner_OLTP</code> y <code>JuiceCorner_DW</code>).</li>
+</ul>
+<hr>
+<h2>6. REFERENCIAS BIBLIOGRÁFICAS</h2>
+<ul>
+<li>Bernal, C. A. (2016). <em>Metodología de la investigación: Administración, economía, humanidades y ciencias sociales</em> (4.ª ed.). Pearson Educación de Colombia.</li>
+<li>Hernández-Sampieri, R., Fernández-Collado, C., &amp; Baptista-Lucio, P. (2014). <em>Metodología de la investigación</em> (6.ª ed.). McGraw-Hill Education.</li>
+<li>Kimball, R., &amp; Ross, M. (2013). <em>The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling</em> (3rd ed.). John Wiley &amp; Sons.</li>
+<li>thesohanur. (s. f.). <em>Restaurant &amp; Food Delivery Relational Database</em> [Conjunto de datos]. Kaggle. https://www.kaggle.com/datasets/thesohanur/restaurant-and-food-delivery-relational-database</li>
+<li>Universidad Privada del Valle. (2026). <em>Guía de aprendizaje. Capítulo I – Marco introductorio</em>. Departamento de Ingeniería de Sistemas e Informática.</li>
+</ul>
   </div>
 </body>
 </html>
