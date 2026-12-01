@@ -21,8 +21,8 @@ La rentabilidad operativa de Juice Corner BD se encuentra severamente erosionada
 El análisis cuantitativo de los registros históricos pone de manifiesto cuatro distorsiones fundamentales:
 
 1. **Desalineación Crítica entre Descuento y Margen por Producto:**
-   No existe una relación positiva entre el descuento concedido y el margen de ganancia del producto. El producto con mayor margen de contribución de toda la carta (*Blue Lagoon Mocktail*, con un margen unitario de 94,2 %) recibe la tasa de descuento de línea más agresiva de la empresa (11,1 %). Por el contrario, el producto con el margen más reducido (*Strawberry Cream Shake*, con apenas un 14,4 % de margen) no recibe beneficio promocional alguno (0,0 %).
-   La correlación de Pearson calculada entre la tasa de descuento otorgada y el margen a precio de lista es negativa y no significativa (*r* = −0,19; *p* = 0,415), lo que descarta que la política histórica premie la rentabilidad. Los productos con descuento registran un margen medio a precio de lista de 60,0 %, frente a 69,1 % en los productos sin descuento.
+   No existe una relación positiva entre el descuento concedido y el margen de ganancia del producto. Productos de alto margen en la carta (como *Blue Lagoon Mocktail*, con un margen a lista auditado de 68,72 % y efectivo de 64,81 %) reciben tasas de descuento de línea agresivas (11,1 %, equivalente a 4.996.080 BDT), mientras que productos de menor margen (como *Strawberry Cream Shake*, 39,23 % de margen auditado) no reciben beneficio promocional alguno (0,0 %).
+   La correlación de Pearson entre la tasa de descuento otorgada y el margen a precio de lista resulta negativa y no significativa en la base de costos original de R (*r* = −0,19; *p* = 0,415), y prácticamente nula con el COGS auditado de Etapa 1 (*r* = +0,0045; *p* = 0,9851), descartando que la política histórica premie la rentabilidad. Los productos con descuento registran un margen medio a lista auditado de 54,47 %, frente a 56,22 % en los productos sin descuento.
 
 2. **Aplicación Global y Ciega de Cupones Promocionales:**
    El 38,65 % de las órdenes totales (386.527 órdenes) incluye un cupón de descuento. Estos cupones se deducen a nivel de canasta general sin evaluar la composición de rentabilidad de los artículos adquiridos, restando en promedio **68 BDT de margen neto por pedido**, con una contribución promedio de 615 BDT en órdenes con cupón frente a 653 BDT en órdenes sin cupón.
@@ -38,32 +38,32 @@ El análisis cuantitativo de los registros históricos pone de manifiesto cuatro
 | Indicador Clave | Valor Observado (Línea Base S0) | Interpretación Diagnóstica |
 | :--- | :--- | :--- |
 | **Costo Total de Descuentos s/ Subtotal Neto** | **7,24 %** (78.843.704 BDT) | Absorción desproporcionada del ingreso bruto de ventas |
-| **Margen de Contribución Global (Pre-cupón)** | **61,1 %** | Por debajo del umbral corporativo objetivo (≥ 62,0 %) |
-| **Margen de Contribución Global (Post-cupón)** | **60,1 %** | Pérdida adicional de 1,0 punto porcentual por promociones globales |
+| **Margen Bruto Global (Pre-cupón s/ Subtotal Neto)** | **51,84 %** | Referencia operativa antes de aplicar cupones (564,55M BDT) |
+| **Margen Bruto Global (Post-cupón s/ Ventas Netas)** | **50,64 %** | Base real auditada con COGS (538,09M BDT); meta S1: ≥ 51,75 % |
 | **Productos con Descuento de Línea** | 9 de 20 productos (tasas: 6,7 % a 11,1 %) | Concentración arbitraria sin criterio de rotación |
-| **Descuento en Producto de Mayor Margen** | 11,1 % (*Blue Lagoon Mocktail*, margen: 94,2 %) | Máxima erosión en el artículo más rentable |
-| **Descuento en Producto de Menor Margen** | 0,0 % (*Strawberry Cream Shake*, margen: 14,4 %) | Nulo incentivo en productos con alto costo relativo |
+| **Descuento en Producto de Alto Margen** | 11,1 % (*Blue Lagoon Mocktail*, margen lista: 68,72 %) | Erosión de margen en un artículo de Tramo 3 (≥ 60 %) |
+| **Descuento en Producto de Menor Margen** | 0,0 % (*Strawberry Cream Shake*) | Nulo incentivo en productos con alto costo relativo |
 | **Participación de Órdenes con Cupón** | **38,65 %** (386.527 órdenes) | Alta penetración promocional sin segmentación de canasta |
 | **Pérdida de Margen por Orden con Cupón** | **−68 BDT** por pedido | Reducción de 653 BDT a 615 BDT por transacción |
-| **Correlación Descuento vs. Margen (*r*)** | ***r* = −0,19** (*p* = 0,415) | Desalineación estructural: no existe correlación positiva |
+| **Correlación Descuento vs. Margen (*r*)** | ***r* = −0,19** (base R; *p* = 0,415) / ***r* = +0,0045** (auditado; *p* = 0,985) | Desalineación estructural: no existe correlación positiva |
 | **Pruebas de Variación de Demanda** | ANOVA: *p* = 0,819 \| Kruskal-Wallis: *p* = 0,908 | Demanda homogénea; ningún producto justifica trato preferencial |
 
-*Fuente: Elaboración propia con datos de thesohanur (s. f.). El margen se calcula como (precio de lista − costo de ingredientes) ÷ precio de lista.*
+*Fuente: Elaboración propia con datos de thesohanur (s. f.) y auditoría de insumos Etapa 1. El margen unitario auditado incorpora ingredientes, 12 % de merma en frescos y empaque mayorista.*
 
 ### 1.3 Consecuencias de la Inacción (Pronóstico del Problema)
 
 De mantenerse el esquema actual de descuentos:
 
-- **Concentración de Pérdidas:** Los 7 productos con margen de contribución inferior al 70 % continuarán absorbiendo 42,4 millones de BDT en descuentos, lo que representa el 81 % del gasto en descuentos de línea y el 54 % del costo total de promociones, subsidiando ineficiencias de costo.
+- **Concentración de Pérdidas:** Los productos con margen a lista inferior al 60 % (fuera del Tramo 3) continuarán absorbiendo la mayor parte del gasto en descuentos de línea, subsidiando ineficiencias de costo.
 - **Sobrecosto Financiero:** La empresa continuará incurriendo en un exceso de gasto promocional de al menos **24,39 millones de BDT semestrales** respecto al estándar de mercado y a la meta institucional del 5,00 % del subtotal neto.
-- **Estancamiento del Margen Operativo:** El margen de contribución global permanecerá confinado en torno al 60,1 % – 61,1 %, imposibilitando alcanzar la meta financiera mínima del 62,00 % requerida para la sostenibilidad y expansión de las sucursales.
+- **Estancamiento del Margen Operativo:** El margen bruto post-cupón permanecerá confinado en torno al 50,64 % (EBIT de 24,64 %), imposibilitando alcanzar la meta financiera mínima del 51,75 % requerida para la sostenibilidad y expansión de las sucursales.
 
 ### 1.4 Árbol del Problema
 
 ```
                                       EFECTOS / CONSECUENCIAS
  ┌────────────────────────────────────────────────────────────────────────────────────────┐
- │ • Margen global deprimido (61,1 %) por debajo del potencial financiero (meta: ≥62,0 %) │
+ │ • Margen bruto post-cupón deprimido (50,64 %) por debajo del potencial (meta: ≥51,75 %)│
  │ • Sobrecosto semestral de 24,39 millones de BDT en promociones no justificadas             │
  │ • Reducción directa de 68 BDT de margen por cada orden que aplica cupón                │
  └───────────────────────────────────────────┬────────────────────────────────────────────┘
@@ -97,7 +97,7 @@ De mantenerse el esquema actual de descuentos:
 
 ### 3.1 Objetivo General
 
-**Diseñar, mediante un modelo de análisis y simulación de escenarios, una política de descuentos para los 20 productos de Juice Corner BD, basada en el análisis de 1.000.000 de órdenes transaccionales, que permita, en el próximo semestre de operación de la empresa (S1), reducir la proporción de descuentos otorgados del 7,24 % al 5,00 % o menos del subtotal neto y aumentar el margen de contribución global del 61,1 % al 62,0 % o más, manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta.**
+**Diseñar, mediante un modelo de análisis y simulación de escenarios, una política de descuentos para los 20 productos de Juice Corner BD, basada en el análisis de 1.000.000 de órdenes transaccionales, que permita, en el próximo semestre de operación de la empresa (S1), reducir la proporción de descuentos otorgados del 7,24 % al 5,00 % o menos del subtotal neto y aumentar el margen bruto global post-cupón del 50,64 % al 51,75 % o más (manteniendo el piso mínimo de 50,50 % y un EBIT superior al 24,64 %), manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta.**
 
 ### 3.2 Objetivos Específicos
 
@@ -111,7 +111,7 @@ De mantenerse el esquema actual de descuentos:
    - *Entregable:* Modelo cuantitativo de elasticidad y matriz de límites de tolerancia de volumen de venta.
 5. **OE5. Simular** escenarios de asignación promocional (línea base actual, reasignación moderada y optimización lineal orientada a margen) bajo volumen y carta constantes para el siguiente semestre operativo (S1).
    - *Entregable:* Matriz comparativa de desempeño financiero y KPIs proyectados por escenario evaluado.
-6. **OE6. Proponer** la política definitiva de descuentos diferenciados y la reglamentación estricta de cupones que satisfaga simultáneamente el costo de descuentos ≤ 5,00 % y un margen global ≥ 62,00 %.
+6. **OE6. Proponer** la política definitiva de descuentos diferenciados y la reglamentación estricta de cupones que satisfaga simultáneamente el costo de descuentos ≤ 5,00 % y un margen bruto post-cupón ≥ 51,75 %.
    - *Entregable:* Manual de políticas comerciales, reglas de validación de cupones y programa de incentivos alineado al margen.
 
 ### 3.3 Matriz de Operacionalización SMART
@@ -120,13 +120,13 @@ De mantenerse el esquema actual de descuentos:
 
 | Objetivo | S (Específico) | M (Medible) | A (Alcanzable) | R (Relevante) | T (Temporal) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **General** | Política integral de descuentos alineada al margen por producto. | Costo de descuento ≤ 5,00 %; margen global ≥ 62,00 %; correlación *r* > 0. | Demanda plana demostrada y volumen constante; ajuste de 0,9 pp de margen. | Corrige la principal causa de fuga de rentabilidad operativa. | Próximo semestre de operación de la empresa (S1). |
-| **OE1** | Diagnóstico de línea base transaccional y rentabilidad. | 1.000.000 órdenes analizadas; 7,24 % costo de descuento; 61,1 % margen. | Datos transaccionales completos disponibles y validados. | Base empírica indispensable de comparación y evaluación. | Semestre base observado (S0: 162 días). |
+| **General** | Política integral de descuentos alineada al margen por producto. | Costo de descuento ≤ 5,00 %; margen bruto post-cupón ≥ 51,75 %; correlación *r* > 0. | Demanda plana demostrada y volumen constante; mejora de +1,11 pp de margen. | Corrige la principal causa de fuga de rentabilidad operativa. | Próximo semestre de operación de la empresa (S1). |
+| **OE1** | Diagnóstico de línea base transaccional y rentabilidad. | 1.000.000 órdenes analizadas; 7,24 % costo de descuento; 50,64 % margen bruto post-cupón (24,64 % EBIT). | Datos transaccionales completos disponibles y validados. | Base empírica indispensable de comparación y evaluación. | Semestre base observado (S0: 162 días). |
 | **OE2** | Data Warehouse con esquema dimensional en estrella. | 2.498.660 hechos consolidados; subtotal 1.089.008.540 BDT; 0 descuadres. | Infraestructura SQL Server y procesos ETL optimizados. | Garantiza veracidad y trazabilidad única de la información. | Semestre base observado (S0: 162 días). |
 | **OE3** | Contraste inferencial de demanda y política actual. | Pruebas paramétricas y no paramétricas al 95 % de confianza (α = 0,05). | Scripts automatizados ejecutados en lenguaje R. | Demuestra la arbitrariedad empírica del modelo comercial actual. | Semestre base observado (S0: 162 días). |
 | **OE4** | Modelación de elasticidad y caída de volumen de equilibrio. | Coeficientes de sensibilidad e intervalo de tolerancia de caída de volumen. | Métodos estadísticos y programación matemática formal. | Calibra el riesgo comercial de reducción de descuentos. | Parámetros de S0 proyectados a S1. |
 | **OE5** | Simulación de escenarios comerciales proyectados. | Proyección cuantitativa de BDT, porcentaje de descuento y margen en 3 modelos. | Modelo de programación lineal bajo volumen constante. | Permite seleccionar el escenario óptimo con base científica. | Próximo semestre de operación (S1). |
-| **OE6** | Formulación de la política definitiva de descuentos. | Costo final ≤ 5,00 % y margen ≥ 62,00 % demostrados en simulación. | Ahorro semestral de hasta 24,39 millones de BDT. | Constituye la solución gerencial definitiva al problema central. | Próximo semestre de operación (S1). |
+| **OE6** | Formulación de la política definitiva de descuentos. | Costo final ≤ 5,00 % y margen bruto post-cupón ≥ 51,75 % demostrados en simulación. | Ahorro semestral de hasta 24,39 millones de BDT. | Constituye la solución gerencial definitiva al problema central. | Próximo semestre de operación (S1). |
 
 *Fuente: Elaboración propia.*
 
@@ -136,14 +136,14 @@ El desempeño de la política propuesta se evalúa en el marco temporal de la em
 
 #### Tabla 3. Matriz de Metas de Desempeño: Semestre Base Observado (S0) vs. Proyección Semestral (S1)
 
-| Indicador Clave de Rendimiento | S0 Observado (Línea Base Histórica) | S1 Inacción (Política Actual Replicada) | S1 Meta (Política Propuesta) | Criterio de Éxito |
-| :--- | :--- | :--- | :--- | :--- |
-| **Volumen de Órdenes** | 1.000.000 | 1.000.000 | 1.000.000 | Constante |
-| **Unidades Físicas Vendidas** | 4.995.377 | 4.995.377 | 4.995.377 | Constante |
-| **Costo de Descuentos (% Subtotal)** | **7,24 %** | **7,24 %** | **≤ 5,00 %** | Reducción ≥ 2,24 pp |
-| **Monto de Descuentos (Período)** | 78.843.704 BDT | 78.843.704 BDT | **≤ 54.450.427 BDT** | Ahorro ≥ 24,39M BDT |
-| **Margen de Contribución Global** | **61,1 %** | **61,1 %** | **≥ 62,0 %** | Incremento ≥ 0,9 pp |
-| **Correlación Descuento vs. Margen** | *r* = −0,19 | *r* = −0,19 | **Positiva (*r* > 0)** | Alineación económica |
+| Indicador Clave de Rendimiento | S0 Observado (Línea Base / Política Actual) | S1 Meta (Política Propuesta) | Criterio de Éxito |
+| :--- | :--- | :--- | :--- |
+| **Volumen de Órdenes** | 1.000.000 | 1.000.000 | Constante |
+| **Unidades Físicas Vendidas** | 4.995.377 | 4.995.377 | Constante |
+| **Costo de Descuentos (% Subtotal)** | **7,24 %** | **≤ 5,00 %** | Reducción ≥ 2,24 pp |
+| **Monto de Descuentos (Período)** | 78.843.704 BDT | **≤ 54.450.427 BDT** | Ahorro ≥ 24,39M BDT |
+| **Margen Bruto Global (Post-cupón)** | **50,64 %** | **≥ 51,75 %** | Incremento ≥ 1,11 pp |
+| **Correlación Descuento vs. Margen** | *r* = −0,19 *(base R)* / +0,0045 *(auditado)* | **Positiva (*r* > 0)** | Alineación económica |
 
 *Fuente: Elaboración propia con base en la línea base verificada con los datos (Tabla 12).*
 
@@ -187,11 +187,11 @@ La investigación adopta un enfoque eminentemente **cuantitativo**. Se basa en u
 
 #### Hipótesis de Investigación (*H<sub>i</sub>*)
 
-> ***H<sub>i</sub>:*** El diseño y aplicación de una política de descuentos comerciales alineada con el margen de contribución por producto permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen de contribución global de Juice Corner BD al 62,00 % o más, manteniendo constantes el volumen de unidades vendidas, los precios de lista y la carta comercial durante el próximo semestre de operación (S1).
+> ***H<sub>i</sub>:*** El diseño y aplicación de una política de descuentos comerciales alineada con el margen bruto por producto permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen bruto global post-cupón de Juice Corner BD al 51,75 % o más (desde el 50,64 % actual), manteniendo constantes el volumen de unidades vendidas, los precios de lista y la carta comercial durante el próximo semestre de operación (S1).
 
 #### Hipótesis Nula (*H<sub>0</sub>*)
 
-> ***H<sub>0</sub>:*** Ninguna política de descuentos comerciales estructurada a partir del margen de contribución permite reducir el costo de descuentos al 5,00 % o menos y elevar simultáneamente el margen global al 62,00 % o más bajo condiciones de volumen y carta constantes.
+> ***H<sub>0</sub>:*** Ninguna política de descuentos comerciales estructurada a partir del margen bruto permite reducir el costo de descuentos al 5,00 % o menos y elevar simultáneamente el margen bruto global post-cupón al 51,75 % o más bajo condiciones de volumen y carta constantes.
 
 #### Hipótesis Estadísticas Secundarias
 
@@ -393,15 +393,15 @@ Este capítulo desarrolla el tercer objetivo específico (OE3) y corresponde a l
 
 El análisis se realizó en R sobre las 1.000.000 de órdenes y 2.498.660 líneas de pedido del dataset original de 162 días (del 11 de enero al 21 de junio de 2026; thesohanur, s. f.). Antes de analizar se comprobó que los datos cuadran: las identidades contables de cada orden (subtotal, descuentos y total) se cumplen en el 100 % de los registros y no hay líneas sin orden. Las pruebas usan un nivel de significancia α = 0,05. Como con un millón de órdenes casi cualquier diferencia resulta significativa, cada prueba se acompaña de un tamaño de efecto (V de Cramér, η² o *d* de Cohen) y se interpreta la relevancia práctica, no solo el valor *p*. Los análisis diarios se realizan sobre la serie completa de 160 días completos, excluyendo el primer y el último día por estar incompletos.
 
-La Tabla 11 define los indicadores que se recalculan al cierre de cada fase. El margen global se mide antes de cupones y los cupones se cuentan en el costo de descuentos, para no contarlos dos veces.
+La Tabla 11 define los indicadores clave que se recalculan al cierre de cada fase, armonizados con la auditoría de costos Etapa 1 (COGS real con merma y empaque; margen bruto global medido después de cupones sobre ventas netas: 50,64 %, equivalente a 49,41 % sobre subtotal neto).
 
 #### Tabla 11. Indicadores clave del proyecto
 
 | KPI | Fórmula | Línea base | Meta | Verificación |
 | :--- | :--- | :--- | :--- | :--- |
 | Costo de descuentos | (Descuentos de línea + descuentos por cupón) ÷ subtotal neto × 100 | 7,24 % | 5 % o menos | Fases 4 y 5 |
-| Margen de contribución global | (Ventas netas − costo de ingredientes) ÷ ventas netas × 100, antes de cupones | 61,1 % | 62 % o más | Fases 4 y 5 |
-| Alineación descuento–margen | Correlación de Pearson entre la tasa de descuento y el margen a precio de lista de los 20 productos | −0,19 | Positiva (mayor que 0) | Fases 3 y 5 |
+| Margen bruto global (post-cupón) | (Ventas netas − COGS real auditado) ÷ ventas netas × 100 | 50,64 % *(49,41 % s/ subtotal)* | 51,75 % o más *(piso 50,50 % s/ subtotal)* | Fases 4 y 5 |
+| Alineación descuento–margen | Correlación de Pearson entre la tasa de descuento y el margen a precio de lista de los 20 productos | −0,19 *(base R)* / +0,0045 *(auditado)* | Positiva (mayor que 0) | Fases 3 y 5 |
 
 *Fuente: Elaboración propia. Subtotal neto: ventas después del descuento de línea.*
 
@@ -419,13 +419,13 @@ La Tabla 12 recalcula las cifras de la línea base y confirma los valores del Ca
 | Descuento de línea (BDT) | 52.376.310 |
 | Descuento por cupón (BDT) | 26.467.394 |
 | Costo de descuentos sobre el subtotal neto | 7,24 % |
-| Margen de contribución global (antes de cupón) | 61,07 % |
-| Margen de contribución global (después de cupón) | 60,10 % |
+| Margen bruto global (antes de cupón s/ subtotal neto) | 51,84 % |
+| Margen bruto global (después de cupón s/ ventas netas) | 50,64 % |
 | Órdenes con cupón | 38,65 % |
 
 *Fuente: Elaboración propia con datos de thesohanur (s. f.). Sobre las ventas a precio de lista (1.141.384.850 BDT), el costo de descuentos es 6,91 %.*
 
-Los 20 productos venden prácticamente lo mismo: entre 248.416 y 250.952 unidades, con un coeficiente de variación de 0,26 % (Figura 3). En cambio, sus márgenes a precio de lista van de 14,4 % a 94,2 % y el descuento de línea reduce el margen de los 9 productos que lo reciben (Figura 4). El ticket medio por orden es 1.089 BDT (mediana de 1.040), con entre 1 y 4 líneas por orden en proporciones iguales (≈ 25 % cada una).
+Los 20 productos venden prácticamente lo mismo: entre 248.416 y 250.952 unidades, con un coeficiente de variación de 0,26 % (Figura 3). En cambio, sus márgenes a precio de lista auditados varían ampliamente entre 39,23 % (*Strawberry Cream Shake*) y 71,16 % (*Pure Mango Splash*, superando el 60 % en los 7 productos del Tramo 3), y el descuento de línea reduce el margen efectivo de los 9 productos que lo reciben (Figura 4). El ticket medio por orden es 1.089 BDT (mediana de 1.040), con entre 1 y 4 líneas por orden en proporciones iguales (≈ 25 % cada una).
 
 #### Figura 3. Unidades vendidas por producto
 
@@ -437,37 +437,37 @@ Los 20 productos venden prácticamente lo mismo: entre 248.416 y 250.952 unidade
 
 ![Margen de contribución por producto](../img/figura4_margen.png)
 
-*Fuente: Elaboración propia en R con datos de thesohanur (s. f.).*
+*Fuente: Elaboración propia en R con los costos de ingredientes del dataset original de thesohanur (s. f.), previos a la auditoría de merma y empaque de Etapa 1.*
 
 ## 3.3 Relaciones y Patrones
 
-**Descuentos y margen.** El descuento de línea es un precio rebajado fijo: afecta al 100 % de las líneas de 9 productos durante todo el periodo y equivale a la diferencia entre el precio y el precio con descuento de la tabla de productos. No es una promoción puntual y tampoco coincide con las promociones registradas: 3 productos tienen descuento sin promoción y 6 tienen promoción registrada sin descuento aplicado. La Tabla 13 muestra el descuento por producto.
+**Descuentos y margen.** El descuento de línea es un precio rebajado fijo: afecta al 100 % de las líneas de 9 productos durante todo el periodo y equivale a la diferencia entre el precio y el precio con descuento de la tabla de productos. No es una promoción puntual y tampoco coincide con las promociones registradas: 3 productos tienen descuento sin promoción y 6 tienen promoción registrada sin descuento aplicado. La Tabla 13 muestra el descuento por producto sobre la base auditada oficial de Etapa 1.
 
-#### Tabla 13. Descuento de línea por producto
+#### Tabla 13. Descuento de línea por producto (COGS auditado Etapa 1)
 
 | Producto | Margen a lista | Tasa de descuento | Descuento total (BDT) | Descuento ÷ margen unitario |
 | :--- | :--- | :--- | :--- | :--- |
-| Blue Lagoon Mocktail | 94,2 % | 11,1 % | 4.996.080 | 12 % |
-| Pure Mango Splash | 77,4 % | 11,1 % | 4.987.060 | 14 % |
-| Orange Citrus Detox | 67,5 % | 10,0 % | 4.980.260 | 15 % |
-| Caesar Salad with Chicken | 65,0 % | 9,4 % | 7.477.950 | 14 % |
-| Oreo Crunch Shake | 63,0 % | 8,0 % | 4.987.860 | 13 % |
-| Vanilla Bean Milkshake | 53,8 % | 10,0 % | 4.968.320 | 19 % |
-| Club Sandwich Deluxe | 52,3 % | 6,7 % | 4.990.840 | 13 % |
-| Avocado Banana Energy | 41,4 % | 10,7 % | 7.492.200 | 26 % |
-| Berry Blast Smoothie | 25,5 % | 10,0 % | 7.495.740 | 39 % |
+| Pure Mango Splash | 71,16 % | 11,1 % | 4.987.060 | 15,6 % |
+| Blue Lagoon Mocktail | 68,72 % | 11,1 % | 4.996.080 | 16,2 % |
+| Orange Citrus Detox | 60,22 % | 10,0 % | 4.980.260 | 16,6 % |
+| Oreo Crunch Shake | 50,40 % | 8,0 % | 4.987.860 | 15,9 % |
+| Vanilla Bean Milkshake | 50,25 % | 10,0 % | 4.968.320 | 19,9 % |
+| Berry Blast Smoothie | 50,23 % | 10,0 % | 7.495.740 | 19,9 % |
+| Avocado Banana Energy | 49,36 % | 10,7 % | 7.492.200 | 21,7 % |
+| Caesar Salad with Chicken | 49,27 % | 9,4 % | 7.477.950 | 19,0 % |
+| Club Sandwich Deluxe | 40,63 % | 6,7 % | 4.990.840 | 16,4 % |
 
-*Fuente: Elaboración propia con datos de thesohanur (s. f.). El descuento por unidad se compara con el margen unitario a precio de lista.*
+*Fuente: Elaboración propia con datos de thesohanur (s. f.) y COGS auditado de Etapa 1 (`productos_oficiales_s0.csv`). El descuento por unidad se compara con el margen unitario a precio de lista.*
 
-La correlación entre la tasa de descuento y el margen a precio de lista de los 20 productos es negativa pero no significativa (Pearson *r* = −0,19, *p* = 0,415; Spearman ρ = −0,21, *p* = 0,373), como muestra la Figura 5. Con solo 20 productos la prueba tiene poca potencia, por lo que lo correcto es concluir que no existe alineación entre descuento y margen, no que haya una relación inversa demostrada. Los productos con descuento tienen un margen medio a lista de 60,0 %, frente a 69,1 % de los que no tienen. El descuento pesa más donde el margen es menor: en Berry Blast Smoothie consume el 39 % de su margen unitario y en Avocado Banana Energy el 26 %, mientras que en Blue Lagoon Mocktail consume el 12 %.
+La correlación entre la tasa de descuento y el margen a precio de lista de los 20 productos no muestra alineación positiva ni significancia estadística: sobre el costo original del dataset en R (Figura 5) es negativa no significativa (Pearson *r* = −0,19, *p* = 0,415; Spearman ρ = −0,21, *p* = 0,373), y con el COGS auditado de Etapa 1 es prácticamente nula (*r* = +0,0045, *p* = 0,9851; ρ = +0,0742, *p* = 0,7558). Con solo 20 productos la prueba tiene poca potencia, por lo que la conclusión robusta bajo ambas bases es que no existe alineación entre descuento y margen. En la base auditada, los productos con descuento tienen un margen medio a lista de 54,47 %, frente a 56,22 % de los que no tienen, y el descuento absorbe entre 19,0 % y 21,7 % del margen unitario en *Avocado Banana Energy*, *Berry Blast Smoothie*, *Vanilla Bean Milkshake* y *Caesar Salad with Chicken*.
 
 #### Figura 5. Tasa de descuento y margen a precio de lista por producto
 
 ![Tasa de descuento y margen a precio de lista](../img/figura5_dispersion.png)
 
-*Fuente: Elaboración propia en R con datos de thesohanur (s. f.). Cada punto es un producto; su tamaño refleja las unidades vendidas.*
+*Fuente: Elaboración propia en R con los costos de ingredientes del dataset original (base R; en la base auditada Etapa 1 *r* = +0,0045, *p* = 0,9851). Cada punto es un producto; su tamaño refleja las unidades vendidas.*
 
-Los descuentos aplicados a los 7 productos con margen a lista menor a 70 % suman 42,4 millones de BDT. Eso equivale al 81 % del descuento de línea y al 54 % del costo total de descuentos. Es una cota superior del ahorro posible, porque supone que el volumen no cambia al retirar el descuento.
+Con el COGS auditado de Etapa 1, los descuentos de línea aplicados a los 6 productos fuera del Tramo 3 (margen a lista menor a 60 %) suman **37.412.910 BDT** (el 71,4 % del descuento de línea y el 47,5 % del costo total promocional); si se evalúa bajo el umbral del 70 %, 8 productos suman **47.389.250 BDT** (90,5 % del descuento de línea). *(Nota: en la estimación previa de R sin merma ni empaque, 7 productos bajo 70 % sumaban 42,4 millones de BDT.)* Es una cota superior del ahorro posible, porque supone que el volumen no cambia al retirar el descuento.
 
 **Cupones.** Los seis cupones se usan casi igual (unas 64.000 órdenes cada uno) y su uso es independiente de la sucursal (*p* = 0,809) y del tipo de orden (*p* = 0,568). Además, los cupones no cumplen sus propias reglas (Tabla 14): los cinco que tienen límite de usos lo superan por mucho y todos superan su límite por cliente. `EID50`, marcado como inactivo, se usa fuera de vigencia en el 94,4 % de sus órdenes, y `VIP100` se aplica a canastas por debajo de su monto mínimo en el 18,7 %.
 
@@ -484,7 +484,7 @@ Los descuentos aplicados a los 7 productos con margen a lista menor a 70 % suman
 
 *Fuente: Elaboración propia con datos de thesohanur (s. f.). Las órdenes con cupón se comparan con el monto mínimo y la vigencia definidos en la tabla de cupones; el monto mínimo se evalúa sobre el subtotal antes del descuento de línea.*
 
-Las órdenes con cupón tienen un ticket medio de 1.121 BDT frente a 1.069 BDT sin cupón (*d* de Cohen ≈ 0,09). La diferencia es pequeña y se explica en parte porque los cupones exigen un monto mínimo, no porque el cupón haga gastar más. Cada orden con cupón resta en promedio 68 BDT de contribución, de modo que la contribución media por orden es 615 BDT con cupón y 653 BDT sin él. Tampoco hay evidencia de que el cupón cambie la mezcla de productos (V de Cramér = 0,0077). Por último, los 5.000 clientes usan cupón en cerca del 39 % de sus aproximadamente 200 órdenes, con una dispersión igual a la que produciría el azar (0,034 observada y 0,035 esperada), por lo que no hay segmentos de clientes que concentren el uso de cupones.
+Las órdenes con cupón tienen un ticket medio de 1.121 BDT frente a 1.069 BDT sin cupón (*d* de Cohen ≈ 0,09). La diferencia es pequeña y se explica en parte porque los cupones exigen un monto mínimo, no porque el cupón haga gastar más. En el modelo de regresión ejecutado en R (sobre los costos de ingredientes del dataset), cada orden con cupón resta en promedio 68 BDT de contribución, de modo que la contribución media por orden es 615 BDT con cupón y 653 BDT sin él. Tampoco hay evidencia de que el cupón cambie la mezcla de productos (V de Cramér = 0,0077). Por último, los 5.000 clientes usan cupón en cerca del 39 % de sus aproximadamente 200 órdenes, con una dispersión igual a la que produciría el azar (0,034 observada y 0,035 esperada), por lo que no hay segmentos de clientes que concentren el uso de cupones.
 
 **Demanda y tiempo.** La mezcla de productos no cambia de forma relevante por sucursal, tipo de orden, mes ni uso de cupón (V de Cramér entre 0,0025 y 0,0077), y las órdenes diarias no muestran tendencia, efecto del día de la semana ni autocorrelación (*p* > 0,05 en todos los casos).
 
@@ -501,7 +501,7 @@ La Tabla 15 resume las pruebas realizadas, su resultado y la decisión que se to
 | ¿La mezcla cambia por sucursal, tipo de orden, mes o cupón? | χ² de independencia y V de Cramér | V entre 0,0025 y 0,0077 | Asociación despreciable |
 | ¿El ticket difiere entre sucursales o tipos de orden? | ANOVA, Kruskal-Wallis y Welch | *p* = 0,267; *p* = 0,235; *p* = 0,069 | No hay diferencias |
 | ¿Hay tendencia o estacionalidad diaria? | Regresión, Kruskal-Wallis y Ljung-Box | *p* = 0,307; *p* = 0,641; *p* = 0,275 | No hay patrón |
-| ¿El descuento sigue al margen? | Correlación de Pearson y Spearman | *r* = −0,19, *p* = 0,415; ρ = −0,21, *p* = 0,373 | No hay alineación |
+| ¿El descuento sigue al margen? | Correlación de Pearson y Spearman | Base R: *r* = −0,19, *p* = 0,415; ρ = −0,21, *p* = 0,373<br>COGS auditado: *r* = +0,0045, *p* = 0,985; ρ = +0,074, *p* = 0,756 | No hay alineación |
 | ¿El uso de cupón depende de la sucursal o del tipo de orden? | χ² de independencia | *p* = 0,809; *p* = 0,568 | Es independiente |
 | ¿Con cupón se gasta más? | Welch y *d* de Cohen | Diferencia de 52 BDT; *d* ≈ 0,09 | Efecto pequeño |
 
@@ -509,13 +509,15 @@ La Tabla 15 resume las pruebas realizadas, su resultado y la decisión que se to
 
 ## 3.5 Interpretación de Resultados
 
-Los resultados respaldan el problema planteado y precisan dónde actuar. Primero, la demanda es plana y homogénea: no hay un producto, una sucursal ni un tipo de orden que justifique descuentos distintos, así que una sola regla de descuentos sirve para las tres sucursales. Segundo, el descuento no sigue al margen (*r* = −0,19) y más de la mitad del costo total de descuentos (54 %) se concentra en productos con margen a lista menor a 70 %. Tercero, los cupones se reparten al azar, no cumplen sus propias reglas y no muestran un beneficio en ventas ni en mezcla, por lo que hacer cumplir las reglas ya definidas es la palanca más inmediata.
+Los resultados respaldan el problema planteado y precisan dónde actuar. Primero, la demanda es plana y homogénea: no hay un producto, una sucursal ni un tipo de orden que justifique descuentos distintos, así que una sola regla de descuentos sirve para las tres sucursales. Segundo, el descuento no sigue al margen (*r* = −0,19 en base R; *r* = +0,0045 con COGS auditado) y el **71,4 % del descuento de línea** (37,41 millones de BDT) se concentra en productos fuera del Tramo 3 (margen a lista menor a 60 %). Tercero, los cupones se reparten al azar, no cumplen sus propias reglas y no muestran un beneficio en ventas ni en mezcla, por lo que hacer cumplir las reglas ya definidas es la palanca más inmediata.
 
-Con esto quedan verificadas las líneas base del Capítulo I (costo de descuentos de 7,24 % y margen de contribución de 61,1 %) y se fija la del tercer KPI: la correlación descuento–margen parte de *r* = −0,19, con meta positiva. Conviene mantener una sola definición de los indicadores: el margen es de 60,1 % si se incluyen los cupones, y el costo de descuentos es de 6,91 % si se mide sobre las ventas a precio de lista.
+Con esto quedan verificadas las líneas base del Capítulo I (costo de descuentos de 7,24 % y margen bruto post-cupón de 50,64 %) y se fija la del tercer KPI: la correlación descuento–margen parte sin alineación positiva, con meta *r* > 0. Conviene mantener una sola definición de los indicadores: el margen bruto es de 50,64 % en base post-cupón sobre ventas netas (49,41 % sobre subtotal neto y 51,84 % pre-cupón sobre subtotal neto), y el costo de descuentos es de 6,91 % si se mide sobre las ventas a precio de lista.
 
 Las conclusiones del análisis exploratorio tienen límites. Los datos son sintéticos y cubren una ventana continua de 162 días (enero a junio de 2026, ~5,5 meses), lo que no sustituye un historial anual completo ni de varios años, y la correlación simple usa solo 20 productos y tiene poca potencia. Además, las pruebas descriptivas por sí solas no miden la respuesta causal de la demanda ante cambios en el descuento; por ello, el **apartado 3.6** estima formalmente la elasticidad-precio y de descuentos mediante un modelo econométrico MCO sobre 19.440 observaciones de panel y calcula el umbral de caída de volumen de equilibrio (**7,70 %**), dejando para la **Fase 5** la resolución del programa lineal de optimización (escenario E3) y la reglamentación operativa de cupones.
 
 ## 3.6 Modelización Empresarial
+
+> **Nota metodológica de base de costos:** La estimación econométrica de elasticidades (Tablas 16 y 17) utiliza precios, descuentos y cantidades vendidas, por lo que es invariante al costo de insumos. En cambio, la simulación financiera de escenarios (Tablas 18 y 19) conserva los márgenes originales del dataset de Kaggle empleados durante la Fase 4 (61,07 % pre-cupón / 58,64 % post-cupón s/ subtotal neto tras línea); su recalibración sobre el COGS real auditado de Etapa 1 (51,84 % pre-cupón / 49,41 % post-cupón s/ subtotal neto / 50,64 % s/ ventas netas) forma parte de la optimización lineal en Fase 5 (Escenario E3).
 
 La modelización convierte los patrones del análisis exploratorio en parámetros y usa esos parámetros para simular políticas de descuento. Se estimó un modelo log-lineal de demanda por mínimos cuadrados ordinarios (MCO), con errores estándar robustos a la heterocedasticidad, y con él se construyeron tres escenarios: la mezcla actual (E1), una reasignación moderada (E2) y la mezcla optimizada que se resolverá por programación lineal en la Fase 5 (E3).
 
@@ -598,16 +600,16 @@ El escenario E2 aplica una regla simple sobre el margen unitario a precio de lis
 | Descuento total (BDT) | 78.843.704 | 25.538.812 | ≤ 54.450.427 |
 | Costo de descuentos (% de ventas netas) | 7,24 % | 2,26 % | ≤ 5,00 % |
 | Margen antes de cupón (BDT) | 665.035.834 | 705.569.266 | — |
-| Margen antes de cupón (%) | 61,07 % | 62,47 % | ≥ 62,00 % |
+| Margen antes de cupón (%) | 61,07 % | 62,47 % | — *(recalibrado Etapa 1)* |
 | Margen después de cupón (BDT) | 638.568.440 | 691.873.331 | — |
-| Margen después de cupón (%) | 58,64 % | 61,25 % | — |
-| Ahorro frente a E1 (BDT) | — | 53.304.892 | — |
+| Margen después de cupón (%) | 58,64 % | 61,25 % | ≥ 51,75 % *(s/ ventas netas; piso 50,50 % s/ subtotal)* |
+| Ahorro frente a E1 (BDT) | — | 53.304.892 | ≥ 24.393.277 *(meta S1)* |
 
-*Fuente: Elaboración propia. El costo de descuentos se calcula sobre las ventas netas del descuento de línea de cada escenario; sobre precio de lista, E1 equivale a 6,91 % y E2 a 2,24 %.*
+*Fuente: Elaboración propia sobre la base MCO original (COGS del dataset sin merma ni empaque; en Etapa 1 la línea base auditada es 51,84 % pre-cupón / 49,41 % post-cupón s/ subtotal). El costo de descuentos se calcula sobre el subtotal neto tras descuento de línea de cada escenario; sobre precio de lista, E1 equivale a 6,91 % y E2 a 2,24 %.*
 
 Con esa regla, el costo de descuentos cae de 7,24 % a 2,26 % y el margen después de cupón sube de 58,64 % a 61,25 %. El ahorro es 53,30 millones de BDT, muy superior al mínimo de 24,39 millones que exige la meta de 5 % (78,84 − 54,45 millones), porque E2 retira descuentos completos en lugar de recortarlos hasta el límite.
 
-Conviene separar las dos metas del Capítulo I. El KPI de margen se define antes de cupones: con esa definición, E1 parte de 61,07 % y E2 llega a 62,47 %, de modo que E2 ya cumple el objetivo de 62 % y también el de 5 % de costo. La cifra de 61,25 % de la tabla es la misma realidad medida después de restar el cupón, y es la que se compara con el 58,64 % de E1. E3 no repite ese ejercicio: es el programa lineal que maximiza el margen sujeto a volumen constante, costo de descuentos de 5 % o menos y límites de demanda por producto, y se resolverá en la Fase 5. La meta de 64 % que plantearon las orientaciones de la asignatura exige, además de recortar descuentos, reasignar la mezcla de volumen.
+Conviene distinguir la referencia histórica MCO de la línea base vigente: en la simulación de Fase 4 sobre costos originales del dataset, E1 parte de 61,07 % antes de cupón (58,64 % tras cupones s/ subtotal neto) y E2 llega a 62,47 % pre-cupón (61,25 % tras cupones). Tras la auditoría de costos Etapa 1, el Capítulo I fija el KPI oficial después de cupones sobre ventas netas (50,64 % → ≥ 51,75 %; equivalente a 49,41 % → piso ≥ 50,50 % sobre subtotal neto). E3 no repite ese ejercicio heurístico: es el programa lineal que maximiza el margen sobre la base auditada sujeto a volumen constante, costo de descuentos ≤ 5,00 % y límites por producto, y se resolverá en la Fase 5. La meta de 64 % planteada originalmente en las orientaciones de la asignatura exigía, además de recortar descuentos, reasignar la mezcla de volumen.
 
 ### 3.6.6 Análisis de sensibilidad
 
@@ -643,11 +645,11 @@ Las cinco orientaciones de Modelización Empresarial I se contrastaron con los r
 
 | Orientación | Resultado del modelo | Estado |
 | :--- | :--- | :--- |
-| Si la elasticidad es baja en productos de alto margen, se pueden recortar descuentos sin perder volumen | β<sub>1</sub> = −0,0792 (p < 0,001). Blue Lagoon, con 94,2 % de margen, recibe el mayor descuento (11,1 %); retirarlo reduciría sus ventas cerca de 1 %. | Confirmado |
+| Si la elasticidad es baja en productos de alto margen, se pueden recortar descuentos sin perder volumen | β<sub>1</sub> = −0,0792 (p < 0,001). Blue Lagoon (68,72 % de margen auditado; 94,2 % en base original) recibe el mayor descuento (11,1 %); retirarlo reduciría sus ventas cerca de 1 %. | Confirmado |
 | Si delivery es significativo, diseñar promociones solo para ese canal | δ<sub>1</sub> = +0,2009 (p < 0,001): el domicilio vende 22,3 % más unidades que el salón. | Confirmado |
 | Si alguna sucursal es significativa, diferenciar promociones por local | γ<sub>2</sub> y γ<sub>3</sub> no significativas (p = 0,323 y p = 0,227). | No aplica |
-| Usar los parámetros estimados para simular escenarios con volumen constante | E1, E2 y E3 construidos; E2 libera 53,30 millones de BDT. | Completado |
-| Reasignar la mezcla para llevar el margen de 61,1 % a 64 % | E2 llega a 62,47 % antes de cupón solo con descuentos; el 64 % exige reasignar mezcla. | Parcial |
+| Usar los parámetros estimados para simular escenarios con volumen constante | E1, E2 y E3 construidos; E2 libera 53,30 millones de BDT *(sobre base MCO original)*. | Completado |
+| Reasignar la mezcla para llevar el margen de 61,1 % a 64 % *(meta exploratoria previa)* | En la base MCO original, E2 llega a 62,47 % antes de cupón solo con descuentos; el 64 % exige reasignar mezcla. *(Meta vigente Etapa 1: ≥ 51,75 % post-cupón s/ ventas netas).* | Parcial |
 
 *Fuente: Elaboración propia con base en las orientaciones de Modelización Empresarial I y los resultados del modelo.*
 
