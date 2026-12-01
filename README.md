@@ -53,7 +53,8 @@ Toda la arquitectura, ingeniería de datos, modelado analítico y código ejecut
 > 1. **Cima y Marco Metodológico:** [`Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md`](Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md) (y [`Capitulo_I_Marco_Introductorio_Limpio.html`](Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.html)) define la formulación académica, el árbol del problema, las hipótesis y los objetivos específicos OE1 a OE6.
 > 2. **Informe Consolidado Vigente (Fases 1 a 4):** [`Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.docx`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.docx) (y [`.md`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) / [`.html`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.html)) es el documento consolidado vigente (Capítulos I a III) que agrupa las evidencias y resultados de las Fases 1, 2, 3 y 4 (MCO). *(Histórico anterior Fases 1–3: `Avance.docx`.)*
 > 3. **Avance y Bases por Materia:** [`Docs/AVANCE_POR_MATERIAS.md`](Docs/AVANCE_POR_MATERIAS.md) centraliza el estado de avance y fundamentos teóricos por asignatura (Ingeniería de Datos, Estadística, Modelización MCO, Optimización y Finanzas/Marketing).
-> 4. **Horizonte de Análisis:** Todos los análisis (OLTP, DW, R y MCO) se ejecutaron directamente sobre el dataset original de Kaggle sin modificar: **162 días de operación** (11 de enero al 21 de junio de 2026, ~5,5 meses / semestre base $S_0$), para proyectar y calibrar las metas del próximo semestre ($S_1$).
+> 4. **Base Financiera Etapa 1:** [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md) y [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) consolidan el COGS auditado, el estado de resultados $S_0$ y la meta $S_1$.
+> 5. **Horizonte de Análisis:** Todos los análisis (OLTP, DW, R y MCO) se ejecutaron directamente sobre el dataset original de Kaggle sin modificar: **162 días de operación** (11 de enero al 21 de junio de 2026, ~5,5 meses / semestre base $S_0$), para proyectar y calibrar las metas del próximo semestre ($S_1$).
 
 ---
 
@@ -64,8 +65,8 @@ Toda la arquitectura, ingeniería de datos, modelado analítico y código ejecut
 El universo analizado comprende **1.000.000 de órdenes transaccionales**, **2.498.660 líneas de detalle** y **4.995.377 unidades físicas comercializadas**, correspondientes a **162 días continuos de operación** (11 de enero al 21 de junio de 2026, ~5,5 meses / período base $S_0$) sobre el dataset original sin modificar, para establecer con solidez las metas de rentabilidad del próximo semestre ($S_1$).
 
 ### Diagnóstico de la Situación Problemática
-La rentabilidad operativa de Juice Corner BD se encuentra severamente erosionada debido a una política de descuentos empírica y desalineada del margen de contribución. Actualmente destina el **7,24 % de su subtotal neto a descuentos** (78.843.704 BDT: 52,35M en descuentos directos de línea y 26,49M en cupones promocionales):
-- **Desalineación Crítica:** Existe una correlación negativa ($r = -0,19; p = 0,415$) entre tasa de descuento y margen del producto. El ítem con mayor margen (*Blue Lagoon Mocktail*, 94,2 %) recibe el descuento más alto (11,1 %), mientras que el de menor margen (*Strawberry Cream Shake*, 14,4 %) no recibe beneficio alguno.
+La rentabilidad operativa de Juice Corner BD se encuentra severamente erosionada debido a una política de descuentos empírica y desalineada del margen de contribución. Actualmente destina el **7,24 % de su subtotal neto a descuentos** (78.843.704 BDT: 52.376.310 en descuentos directos de línea y 26.467.394 en cupones promocionales):
+- **Desalineación Crítica:** La correlación entre tasa de descuento y margen es negativa pero no significativa en la base original ($r = -0,19; p = 0,415$); con el COGS auditado se vuelve prácticamente nula ($r = +0,0045; p = 0,9851$). El problema no es estadístico sino de asignación: *Blue Lagoon Mocktail* (68,72 % de margen de lista) recibe el descuento más alto (11,1 %), mientras que *Strawberry Cream Shake* (39,23 %) no recibe beneficio alguno.
 - **Cupones Ciegos y Fuga de Reglas:** El 38,65 % de las órdenes utiliza cupón, deduciéndose sobre la canasta completa sin discriminar mix y restando en promedio **68 BDT de margen por pedido**. Además, cupones como `EID50` se aplicaron fuera de vigencia en el 94,4 % de sus usos y `VIP100` bajo el monto mínimo en el 18,7 %.
 - **Homogeneidad de Demanda:** Los 20 productos venden prácticamente el mismo volumen (~5 % de la mezcla cada uno, CV = 0,26 %, ANOVA $p = 0,819$). Ningún producto justifica descuentos diferenciados por rotación.
 - **Consecuencia Financiera:** La empresa incurre en un sobrecosto semestral de al menos **24,39 millones de BDT** respecto a la meta corporativa del 5,00 % del subtotal neto.
@@ -75,7 +76,7 @@ La rentabilidad operativa de Juice Corner BD se encuentra severamente erosionada
 ## 2. Objetivos de la Investigación y Sistema de Hipótesis
 
 ### Objetivo General
-Diseñar, mediante un modelo de análisis y simulación de escenarios, una política de descuentos para los 20 productos de Juice Corner BD que permita, en el próximo período operativo de la empresa, reducir la proporción de descuentos del **7,24 % al 5,00 % o menos** del subtotal neto y aumentar el margen de contribución global del **61,1 % al 62,0 % o más**, manteniendo constantes el volumen de unidades vendidas, los precios de lista y la composición de la carta.
+Diseñar, mediante un modelo de análisis y simulación de escenarios, una política de descuentos para los 20 productos de Juice Corner BD que permita, en el próximo período operativo de la empresa, reducir la proporción de descuentos del **7,24 % al 5,00 % o menos** del subtotal neto y elevar el margen bruto post-cupón del **49,41 % al 50,50 % o más** (EBIT ≥25,00 % de ventas netas), manteniendo constantes el volumen de unidades vendidas, los precios de lista y la composición de la carta.
 
 ### Objetivos Específicos (OE1 a OE6)
 1. **OE1. Diagnosticar** la estructura histórica de descuentos (de línea y por cupones) y el margen de contribución individual de los 20 productos a partir de 1.000.000 de órdenes.
@@ -83,11 +84,11 @@ Diseñar, mediante un modelo de análisis y simulación de escenarios, una polí
 3. **OE3. Contrastar** estadísticamente la homogeneidad de la demanda diaria y la correlación existente entre la tasa de descuento otorgada y el margen a precio de lista ($\alpha = 0,05$).
 4. **OE4. Estimar** la sensibilidad de la demanda y determinar el umbral de caída de volumen de equilibrio ante variaciones de descuento por canal, sucursal y categoría.
 5. **OE5. Simular** escenarios de asignación promocional (línea base actual, reasignación moderada y optimización lineal orientada a margen) bajo volumen y carta constantes.
-6. **OE6. Proponer** la política definitiva de descuentos diferenciados y la reglamentación estricta de cupones que satisfaga simultáneamente el costo de descuentos $\le 5,00 \%$ y un margen global $\ge 62,00 \%$.
+6. **OE6. Proponer** la política definitiva de descuentos diferenciados y la reglamentación estricta de cupones que satisfaga simultáneamente el costo de descuentos $\le 5,00 \%$, un margen bruto post-cupón $\ge 50,50 \%$ y un EBIT $\ge 25,00 \%$ de ventas netas.
 
 ### Sistema de Hipótesis
-- **Hipótesis de Investigación ($H_i$):** El diseño y aplicación de una política de descuentos comerciales alineada con el margen de contribución por producto permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen de contribución global al 62,00 % o más, manteniendo constantes el volumen, precios y carta comercial.
-- **Hipótesis Nula ($H_0$):** Ninguna política de descuentos estructurada a partir del margen permite reducir el costo al 5,00 % o menos y elevar el margen al 62,00 % o más bajo condiciones de volumen y carta constantes.
+- **Hipótesis de Investigación ($H_i$):** El diseño y aplicación de una política de descuentos comerciales alineada con el margen de contribución por producto permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen bruto post-cupón al 50,50 % o más (EBIT ≥25,00 % de ventas netas), manteniendo constantes el volumen, precios y carta comercial.
+- **Hipótesis Nula ($H_0$):** Ninguna política de descuentos estructurada a partir del margen permite reducir el costo al 5,00 % o menos y elevar el margen bruto post-cupón al 50,50 % o más (EBIT ≥25,00 %) bajo condiciones de volumen y carta constantes.
 - **Hipótesis de Demanda ($H_{0,2}$):** $\mu_1 = \mu_2 = \dots = \mu_{20}$ (ANOVA $F = 0,695, p = 0,819$; Kruskal-Wallis $p = 0,908$, no se rechaza $H_0$; la demanda es uniforme).
 
 ---
@@ -97,9 +98,9 @@ Diseñar, mediante un modelo de análisis y simulación de escenarios, una polí
 | KPI | Fórmula de Cálculo | Línea Base Observada ($S_0$) | Meta Propuesta ($S_1$) | Verificación Metodológica |
 | :--- | :--- | :--- | :--- | :--- |
 | **Costo de Descuentos** | $\frac{\text{Descuentos de línea} + \text{Descuentos por cupón}}{\text{Subtotal neto}} \times 100$ | **7,24 %** (78,84M BDT) | **$\le$ 5,00 %** ($\le$ 54,45M BDT) | Fases 4 y 5 (OE5 / OE6) |
-| **Margen de Contribución Global** | $\frac{\text{Ventas netas} - \text{Costo ingredientes}}{\text{Ventas netas}} \times 100$ | **61,07 %** (pre-cupón)<br>**60,10 %** (post-cupón s/ ventas netas)<br>**58,64 %** (E1 Python s/ ingreso bruto post-línea) | **$\ge$ 62,00 %** (pre-cupón) | Fases 4 y 5 (OE5 / OE6) |
-| **Alineación Descuento-Margen** | Correlación de Pearson ($r$) entre descuento y margen a lista | **$r = -0,19$** (desalineada / negativa) | **Positiva ($r > 0$)** | Fases 3 y 5 (OE3 / OE6) |
-| **Ahorro Semestral Estimado** | Reducción de subsidios en productos con margen < 70 % | 0 BDT | **$\ge$ 24,39 Millones BDT** | Simulación de escenarios |
+| **Margen Bruto Post-Cupón** | $\frac{\text{Ventas netas} - \text{COGS}}{\text{Subtotal neto}} \times 100$ | **49,41 %** (post-cupón s/ subtotal neto)<br>**50,64 %** (s/ ventas netas)<br>**51,84 %** (pre-cupón s/ subtotal neto) | **$\ge$ 50,50 %** *(s/ subtotal neto; $\ge$ 51,75 % s/ ventas netas)* | Fases 4 y 5 (OE5 / OE6) |
+| **Alineación Descuento-Margen** | Correlación de Pearson ($r$) entre descuento y margen a lista | **$r = -0,19$** (base original; $p = 0,415$)<br>**$r = +0,0045$** (base auditada; $p = 0,9851$) | **Positiva y significativa ($r > 0$, $p < 0,05$)** | Fases 3 y 5 (OE3 / OE6) |
+| **Ahorro Semestral Estimado** | Reducción del costo de descuentos de 7,24 % a 5,00 % | 0 BDT | **$\ge$ 24,39 Millones BDT** | Simulación de escenarios |
 
 ---
 
@@ -120,7 +121,7 @@ Diseñar, mediante un modelo de análisis y simulación de escenarios, una polí
 
 ### Fase 3: Análisis Estadístico e Inferencia en R (OE3 - Completada)
 - **Homogeneidad de Demanda:** ANOVA ($F = 0,70, p = 0,819$) y Kruskal-Wallis ($p = 0,908$) descartan diferencias de venta entre productos. Coeficiente $V$ de Cramér entre 0,0025 y 0,0077 demuestra que la mezcla es independiente de sucursal, canal o fecha.
-- **Concentración del Desgaste Promocional:** 7 productos con margen menor al 70 % absorben **42,4 millones de BDT** (el 81 % del descuento de línea y 54 % del costo total promocional).
+- **Concentración del Desgaste Promocional:** Con el COGS real auditado de Etapa 1, la mayor parte del gasto en descuentos de línea se concentra en productos fuera del Tramo 3 (margen a lista `< 60 %`), erosionando la rentabilidad sin justificación de demanda.
 - **Infracción de Cupones:** 94,4 % de órdenes de `EID50` fuera de vigencia; 18,7 % de `VIP100` bajo el monto mínimo; y destrucción de 68 BDT de margen neto por orden con cupón.
 
 ### Fase 4: Modelización Econométrica MCO, Elasticidades y Sensibilidad (OE4 / OE5 - Completada)
@@ -130,19 +131,26 @@ Diseñar, mediante un modelo de análisis y simulación de escenarios, una polí
 - **Análisis de Sensibilidad de Quiebre (7,70 %):** La demanda total tendría que contraerse más de un 7,70 % (384.644 unidades) para que la reasignación moderada (E2) deje de generar ahorro neto frente a la línea base E1.
 - **Visualizador y Reporte Autónomo:** Integrado en [`index.html`](index.html) y [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html).
 
+### Etapa 1: Base Financiera al Detalle (OE1 / OE6 - Completada)
+- **Auditoría de insumos:** 20/20 insumos originales coinciden con las OC; 18 validados y 2 berries corregidos (Strawberries 350 BDT/kg; Blueberries 950 BDT/kg como pulpa B2B). Catálogo de 45 insumos con fuente y nivel de evidencia A/B/C.
+- **COGS oficial:** 20 recetas cerradas con 12 % de merma fresca y empaque 7/12 BDT; COGS real **524.455.543 BDT**; margen bruto pre-cupón **51,84 %** y post-cupón **49,41 %** del subtotal neto.
+- **Estado de resultados $S_0$:** ventas netas **1.062.541.147 BDT**; OPEX 26 % (16 + 2 + 2 + 6); EBIT **261.824.905 BDT** (24,64 % de ventas netas); punto de equilibrio **545.523.532 BDT / 2.564.697 unidades**.
+- **Meta $S_1$:** descuentos ≤5,00 %; margen bruto post-cupón ≥50,50 %; EBIT ≥25,00 %; 0 productos <45 % en promoción.
+- **Entregables:** [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) (hojas `products`, `ingredients`, `Estado_Resultados`, `Supuestos`), [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md), [`ETAPA1_PASO1_AUDITORIA_INSUMOS.md`](Docs/05_Finanzas_y_Marketing/ETAPA1_PASO1_AUDITORIA_INSUMOS.md) y tablas en [`resultados_modelizacion/`](resultados_modelizacion/).
+
 ---
 
 ## 5. Próximo Paso Estratégico: Optimización Lineal y Gobernanza (Fase 5 - OE5 y OE6 - En Curso)
 
 ### A. Dimensión de Marketing y Blindaje de Canasta (OE6)
 - **Blindaje y Gobernanza de Cupones:** Bloqueo automático de redenciones fuera de vigencia y aplicación estricta de cupos por cliente.
-- **Condicionamiento Selectivo de Canasta:** Restricción de cupones para excluir productos de margen vulnerable (< 50 %) y focalizarlos en líneas altamente rentables (> 70 %).
+- **Condicionamiento Selectivo de Canasta:** Restricción de cupones para excluir productos de margen vulnerable (< 45 %) y focalizarlos en líneas altamente rentables (≥ 60 %).
 - **Umbrales Mínimos Dinámicos:** Configuración de montos mínimos de compra que garanticen rentabilidad incremental real.
 - **Transición a Descuentos Estacionales:** Supresión de descuentos de línea estáticos en productos de bajo margen.
 
 ### B. Dimensión Financiera y Programación Lineal (Fase 5 - OE5 / OE6)
 - **Estructura Integral de Costos Operativos (COGS y Logística):** Modelado de empaque, mano de obra y comisiones de delivery.
-- **Modelo de Optimización Lineal LP (PuLP):** Maximización de la función objetivo de margen de contribución sujeta a costo de descuentos $\le 5,00\%$ y margen global $\ge 62,00\%$ (Escenario E3).
+- **Modelo de Optimización Lineal LP (PuLP):** Maximización de la función objetivo de margen de contribución sujeta a costo de descuentos $\le 5,00\%$, margen bruto post-cupón $\ge 50,50\%$ y EBIT $\ge 25,00\%$ (Escenario E3).
 - **Matriz Definitiva de Asignación Promocional:** Reglas automatizadas por ítem y canal para implementación en producción.
 
 ---
@@ -270,11 +278,13 @@ Donde:
 3. **Multicolinealidad (VIF Máximo = 2.73):** Todos los factores VIF están muy por debajo de 5, confirmando ortogonalidad entre regresores.
 
 ### Simulación de Escenarios y Análisis de Sensibilidad
+> **Nota de base:** esta tabla conserva la línea base del modelo MCO original (COGS del dataset). La base financiera oficial de Etapa 1 es **51,84 % pre-cupón / 49,41 % post-cupón**; la tabla se recalibrará con el COGS auditado en Fase 5.
+
 | Escenario | Costo Descuentos (% Subtotal) | Margen Contribución Global (%) | Total Descuentos (BDT) | Margen Semestral (BDT) | Ahorro vs E1 (BDT) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **E1 — Línea Base Actual (S₀)** | **7.24%** | **58.64%** | 78.843.704 | 638.568.440 | 0 BDT (Ref.) |
 | **E2 — Reasignación Moderada** | **2.26%** *(2.24% s/ lista)* | **61.25%** *(62.47% pre-cupón)* | 25.538.812 | 691.873.332 | **+53.304.892 BDT** |
-| **E3 — Meta Optimizada LP (Fase 5)** | **≤ 5.00%** | **≥ 62.00%** | ≤ 54.450.000 | > 700.000.000 | **Resolución con PuLP** |
+| **E3 — Meta Optimizada LP (Fase 5)** | **≤ 5.00%** | **≥ 51.75%** *(post-cupón; piso 50.50%)* | ≤ 54.450.427 | Ahorro ≥ 24,39M BDT | **Resolución con PuLP** |
 
 > [!TIP]
 > **Umbral de Quiebre de Equilibrio (7.70%):** En el análisis de sensibilidad, la demanda total tendría que contraerse más de un **7.70%** (pérdida de 384.644 unidades) para que el Escenario E2 deje de ser superior a la línea base E1. Dado que la elasticidad-precio estimada es $\beta_1 = -0.0792$, la caída real esperada es menor a **0.5%**, asegurando la viabilidad comercial y financiera de la reasignación.
@@ -296,12 +306,12 @@ JuiceCorner-DataScience/
 │   └── README.md                                     # Guía del dataset y política de exclusión
 ├── Docs/                                             # Documentación organizada por materias principales
 │   ├── AVANCE_POR_MATERIAS.md                        # Índice maestro: bases teóricas y avance por asignatura
-│   ├── 00_Proyecto_Integrador/                       # Capítulo I, Avance.docx, Avance adaptado y ajuste temporal
+│   ├── 00_Proyecto_Integrador/                       # Capítulo I, Informe Consolidado (Fases 1–4) y Avance histórico
 │   ├── 01_Ingenieria_Datos_DW/                       # Justificación OLTP 3FN, Decálogo Kimball DW y auditoría
-│   ├── 02_Estadistica/                               # Bases y avance de inferencia (ANOVA, Kruskal-Wallis, Pearson)
+│   ├── 02_Estadistica/                               # Inferencia (Rmd, reporte interactivo HTML, ANOVA, Kruskal-Wallis, Pearson r)
 │   ├── 03_Modelizacion_MCO/                          # Guía matricial MCO, Documentos A/B, bases y avance
 │   ├── 04_Optimizacion/                              # Bases y formulación LP (PuLP - Escenario E3)
-│   ├── 05_Finanzas_y_Marketing/                      # Bases financieras, costos operativos y gobernanza de cupones
+│   ├── 05_Finanzas_y_Marketing/                      # Modelo financiero Excel (Etapa 1), auditoría de insumos, costos y cupones
 │   ├── img/                                          # Figuras técnicas de soporte (figuras 1 a 6)
 │   └── visualizador_studio_preview.png               # Captura de pantalla de la plataforma SQL & BI Studio
 ├── .gitignore                                        # Exclusión de CSVs masivos (>100MB), node_modules y temporales
@@ -314,7 +324,7 @@ JuiceCorner-DataScience/
 ├── visualizador_sql.html                             # Visualizador interactivo web v3 (copia local de estudio)
 ├── modelizacion_mco.py                               # Script de estimación econométrica MCO y robustez HC1 (Python)
 ├── reporte_modelizacion_mco.html                     # Reporte ejecutivo y analítico de la modelización MCO
-├── resultados_modelizacion/                          # Salidas de econometría (dataset 19.4k obs, coefs, E1/E2)
+├── resultados_modelizacion/                          # Salidas MCO (19.4k obs, coefs, E1/E2) y tablas auditadas de Etapa 1
 ├── JuiceCorner_DW.sql                                # DDL del Data Warehouse dimensional (Modelo Estrella)
 ├── JuiceCorner_OLTP.sql                              # DDL de la base de datos transaccional (19 tablas 3FN)
 └── README.md                                         # Portal de documentación centralizada del proyecto

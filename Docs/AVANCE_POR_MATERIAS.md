@@ -8,12 +8,12 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 
 | # | Materia / Área | Carpeta | Fase / OE | Estado |
 | :--- | :--- | :--- | :--- | :--- |
-| 0 | **Proyecto Integrador (Marco Metodológico)** | [`00_Proyecto_Integrador/`](00_Proyecto_Integrador/) | Transversal (OE1–OE6) | **Completada (Cap. I y Avance)** |
+| 0 | **Proyecto Integrador (Marco Metodológico)** | [`00_Proyecto_Integrador/`](00_Proyecto_Integrador/) | Transversal (OE1–OE6) | **Completada (Cap. I, Fases 1–4 y Avance)** |
 | 1 | **Ingeniería de Datos y Base de Datos (OLTP + DW)** | [`01_Ingenieria_Datos_DW/`](01_Ingenieria_Datos_DW/) | Fases 1 y 2 (OE1, OE2) | **Completada (100 %)** |
 | 2 | **Estadística e Inferencia** | [`02_Estadistica/`](02_Estadistica/) | Fase 3 (OE3) | **Completada (100 %)** |
 | 3 | **Modelización Empresarial I (Econometría MCO)** | [`03_Modelizacion_MCO/`](03_Modelizacion_MCO/) | Fase 4 (OE4, OE5) | **Completada (100 %)** |
 | 4 | **Optimización (Programación Lineal)** | [`04_Optimizacion/`](04_Optimizacion/) | Fase 5 (OE5, OE6) | **En Curso (Diseño / Formulación LP)** |
-| 5 | **Finanzas y Marketing** | [`05_Finanzas_y_Marketing/`](05_Finanzas_y_Marketing/) | Fase 5 (OE1, OE6) | **En Curso (Diagnóstico listo / Reglas en diseño)** |
+| 5 | **Finanzas y Marketing** | [`05_Finanzas_y_Marketing/`](05_Finanzas_y_Marketing/) | Fase 5 (OE1, OE6) | **En Curso (Etapa 1 cerrada / Reglas y LP en curso)** |
 
 ---
 
@@ -21,11 +21,11 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 
 ### 0. Proyecto Integrador — Marco Metodológico Rector
 - **Carpeta:** [`Docs/00_Proyecto_Integrador/`](00_Proyecto_Integrador/)
-- **Bases:** Planteamiento del problema, árbol del problema, objetivos SMART (Objetivo General y OE1–OE6), sistema de hipótesis ($H_i, H_0, H_{0,2}$) y delimitación temporal sobre el dataset original de **162 días** (11/01/2026 al 21/06/2026, ~5,5 meses / semestre base $S_0$) para calibrar las metas del próximo semestre ($S_1$: costo de descuentos $\le 5,00\%$ del subtotal neto y margen global $\ge 62,00\%$).
+- **Bases:** Planteamiento del problema, árbol del problema, objetivos SMART (Objetivo General y OE1–OE6), sistema de hipótesis ($H_i, H_0, H_{0,2}$) y delimitación temporal sobre el dataset original de **162 días** (11/01/2026 al 21/06/2026, ~5,5 meses / semestre base $S_0$) para calibrar las metas del próximo semestre ($S_1$: costo de descuentos $\le 5,00\%$ del subtotal neto, margen bruto post-cupón $\ge 50,50\%$ s/ subtotal neto o $\ge 51,75\%$ s/ ventas netas, y EBIT $\ge 25,00\%$ de ventas netas).
 - **Documentos clave:**
   - [`Capitulo_I_Marco_Introductorio_Limpio.md`](00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md) (y `.html`)
   - [`Informe_Consolidado_Fases_1_a_4.md`](00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) (`.html`, `.docx`) — *Informe consolidado vigente (Capítulos I–III / Fases 1–4)*
-  - [`Avance.docx`](00_Proyecto_Integrador/Avance.docx) — *Versión histórica anterior (Fases 1–3)*
+  - [`Avance.docx`](00_Proyecto_Integrador/Avance.docx) — *Versión histórica previa (Fases 1–3)*
 
 ### 1. Ingeniería de Datos y Base de Datos (OLTP + Data Warehouse)
 - **Carpeta:** [`Docs/01_Ingenieria_Datos_DW/`](01_Ingenieria_Datos_DW/)
@@ -38,7 +38,10 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 ### 2. Estadística e Inferencia
 - **Carpeta:** [`Docs/02_Estadistica/`](02_Estadistica/)
 - **Bases:** Contraste de hipótesis ($\alpha = 0,05$), pruebas paramétricas y no paramétricas de homogeneidad de demanda (ANOVA, Kruskal-Wallis), asociación categórica ($V$ de Cramér) y correlación lineal (Pearson $r$) entre tasa de descuento y margen a precio de lista.
-- **Documento de materia:** [`BASES_Y_AVANCE_ESTADISTICA.md`](02_Estadistica/BASES_Y_AVANCE_ESTADISTICA.md)
+- **Documentos y Scripts clave:**
+  - [`Fase3_Analisis_Estadistico_JuiceCorner.Rmd`](02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.Rmd) — *Script completo de inferencia y pruebas de hipótesis en R*
+  - [`Fase3_Analisis_Estadistico_JuiceCorner.html`](02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.html) — *Reporte interactivo compilado con visualizaciones y tablas*
+  - [`BASES_Y_AVANCE_ESTADISTICA.md`](02_Estadistica/BASES_Y_AVANCE_ESTADISTICA.md) — *Documento metodológico y síntesis de la materia*
 
 ### 3. Modelización Empresarial I (Econometría MCO)
 - **Carpeta:** [`Docs/03_Modelizacion_MCO/`](03_Modelizacion_MCO/)
@@ -53,10 +56,16 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 
 ### 4. Optimización (Programación Lineal)
 - **Carpeta:** [`Docs/04_Optimizacion/`](04_Optimizacion/)
-- **Bases:** Investigación de Operaciones / Programación Lineal (LP con **PuLP** en Python): maximización del margen de contribución global (Escenario E3) sujeto a restricciones de presupuesto promocional ($\le 5,00\%$ del subtotal neto), piso de margen ($\ge 62,00\%$), volumen constante y cotas por producto/canal.
+- **Bases:** Investigación de Operaciones / Programación Lineal (LP con **PuLP** en Python): maximización del margen de contribución global (Escenario E3) sujeto a restricciones de presupuesto promocional ($\le 5,00\%$ del subtotal neto), piso de margen bruto post-cupón ($\ge 50,50\%$ s/ subtotal neto o $\ge 51,75\%$ s/ ventas netas), EBIT ($\ge 25,00\%$ de ventas netas), volumen constante y cotas por producto/canal.
 - **Documento de materia:** [`BASES_Y_AVANCE_OPTIMIZACION.md`](04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md)
 
 ### 5. Finanzas y Marketing
 - **Carpeta:** [`Docs/05_Finanzas_y_Marketing/`](05_Finanzas_y_Marketing/)
 - **Bases:** Estructura de costos (COGS / ingredientes, empaque, logística y comisiones de delivery), margen de contribución pre-cupón y post-cupón, diagnóstico de erosión comercial (78,84M BDT en descuentos; 68 BDT perdidos por orden con cupón), gobernanza y blindaje de cupones (`EID50`, `VIP100`), y focalización en el canal `delivery` (+22,3 % volumen).
-- **Documento de materia:** [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md)
+- **Documentos y Modelos clave:**
+  - [`JUICE_FIN_NOV2026.xlsx`](05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) — *Modelo financiero base en Excel (costos, precios, descuentos y márgenes)*
+  - [`productos_oficiales_s0.csv`](../resultados_modelizacion/productos_oficiales_s0.csv) — *Tabla oficial por producto: ventas, COGS, margen y participación $S_0$*
+  - [`costos_productos_bangladesh_real.csv`](../resultados_modelizacion/costos_productos_bangladesh_real.csv) — *COGS y márgenes por producto con insumos auditados*
+  - [`catalogo_insumos_dhaka_etapa1.csv`](../resultados_modelizacion/catalogo_insumos_dhaka_etapa1.csv) — *Catálogo maestro de 45 insumos con precio, fuente y evidencia*
+  - [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md) — *Documento de bases teóricas, fórmulas y gobernanza comercial*
+  - [`ETAPA1_PASO1_AUDITORIA_INSUMOS.md`](05_Finanzas_y_Marketing/ETAPA1_PASO1_AUDITORIA_INSUMOS.md) — *Auditoría rigurosa de insumos contra órdenes de compra y mercado de Dhaka*
