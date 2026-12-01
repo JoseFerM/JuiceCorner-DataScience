@@ -1,0 +1,7 @@
+﻿chequeo,resultado,detalle
+Subtotal = cantidad x precio_unitario,OK,0 de 47 lineas con diferencia > 0.02 BDT
+Total OC = suma de sus lineas,OK,0 de 15 ordenes con diferencia > 0.02 BDT
+Cobertura OC de los 20 insumos originales,OK,20 de 20 insumos aparecen en al menos una OC
+Lineas OC con insumo fuera del catalogo,OK,IDs fuera de catalogo: ninguno
+Duplicados insumo-OC,REVISAR,"1 combinaciones insumo-OC repetidas (no invalidan el precio, solo la linea)"
+Un solo precio por insumo en todas las OC,OK,20 de 20 insumos con precio unico; insumos con mas de un precio: []
