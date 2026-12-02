@@ -45,7 +45,7 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 
 ### 3. Modelización Empresarial I (Econometría MCO)
 - **Carpeta:** [`Docs/03_Modelizacion_MCO/`](03_Modelizacion_MCO/)
-- **Bases:** Regresión lineal múltiple en notación matricial ($\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \mathbf{u}$, estimador $\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{y}$), especificación log-lineal de demanda sobre panel balanceado de 19.440 observaciones, errores estándar robustos **White HC1**, diagnósticos (Jarque-Bera, Breusch-Pagan, VIF), simulación de escenarios (E1, E2) y análisis de sensibilidad (umbral de quiebre 7,70 %).
+- **Bases:** Regresión lineal múltiple en notación matricial ($\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \mathbf{u}$, estimador $\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{y}$), especificación log-lineal de demanda sobre panel balanceado de 19.440 observaciones, errores estándar robustos **White HC1**, diagnósticos (Jarque-Bera, Breusch-Pagan, VIF), simulación de escenarios (E1, E2) y análisis de sensibilidad (umbral de quiebre 9,40 % con COGS auditado Etapa 1).
 - **Documentos clave:**
   - [`BASES_Y_AVANCE_MODELIZACION.md`](03_Modelizacion_MCO/BASES_Y_AVANCE_MODELIZACION.md)
   - [`Documento_A_Analisis_Ejemplo_Guia_MCO.md`](03_Modelizacion_MCO/Documento_A_Analisis_Ejemplo_Guia_MCO.md)

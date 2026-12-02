@@ -19,10 +19,10 @@ La optimización de la política de descuentos (**Escenario E3**) se plantea com
   donde $P_i$ es el precio de lista, $C_i$ el costo unitario (COGS) y $Q_{i,c}$ el volumen esperado.
 
 - **Restricciones Principales:**
-  1. **Techo de Presupuesto Promocional ($\le 5,00\%$ del subtotal neto):**
+  1. **Techo de Presupuesto Promocional ($\le 5,00\%$ sobre ventas a lista):**
      $$\frac{\sum_{i,c} P_i \cdot d_{i,c} \cdot Q_{i,c}}{\sum_{i,c} P_i \cdot Q_{i,c}} \le 0,05$$
-  2. **Piso de Margen de Contribución Global ($\ge 62,00\%$):**
-     $$\frac{Z}{\sum_{i,c} P_i \cdot (1 - d_{i,c}) \cdot Q_{i,c}} \ge 0,62$$
+  2. **Piso de Margen Bruto Global Post-Cupón ($\ge 51,75\%$ s/ ventas netas; piso operativo $\ge 50,50\%$ s/ subtotal neto):**
+     $$\frac{Z}{\text{Ventas Netas}} \ge 0,5175 \quad \left(\text{con } \frac{Z}{\sum_{i,c} P_i \cdot (1 - d_{i,c}) \cdot Q_{i,c}} \ge 0,5050\right)$$
   3. **Cotas Operativas por Margen del Producto:**
      - Productos con margen vulnerable ($< 50\,\%$): $d_{i,c} = 0$ (exclusión de subsidios).
      - Productos altamente rentables ($> 70\,\%$): $0 \le d_{i,c} \le d_{\max}$ (priorizando canal `delivery`).
@@ -33,7 +33,7 @@ La optimización de la política de descuentos (**Escenario E3**) se plantea com
 ## 2. Avance Actual y Próximos Pasos
 
 - [x] **Línea base (E1) y reasignación heurística moderada (E2)** simuladas en [`modelizacion_mco.py`](../../modelizacion_mco.py) (`resumen_productos_e1.csv` y `resumen_productos_e2.csv`).
-- [x] **Restricciones de elasticidad y sensibilidad** validadas ($\beta_1 = -0,0792$, umbral de quiebre $7,70\,\%$).
+- [x] **Restricciones de elasticidad y sensibilidad** validadas ($\beta_1 = -0,0792$, umbral de quiebre $9,40\,\%$).
 - [ ] **Implementación del script LP en `PuLP`** para obtener la matriz óptima exacta del **Escenario E3**.
-- [ ] **Análisis dual / precios sombra** de las restricciones del 5,00 % y 62,00 % para el informe final.
+- [ ] **Análisis dual / precios sombra** de las restricciones del 5,00 % y 51,75 % (piso 50,50 %) para el informe final.
 - [ ] **Integración de resultados E3** en [`reporte_modelizacion_mco.html`](../../reporte_modelizacion_mco.html) y en el visualizador principal.

@@ -34,9 +34,9 @@
 - **Homogeneidad territorial ($\gamma_1 = -0.0028, p = 0.227$; $\gamma_2 = -0.0023, p = 0.323$):** No hay diferencias significativas entre sucursales.
 - **Diagnósticos:** Breusch-Pagan ($p = 0.014$) corregido con White HC1; VIF máximo $= 2.73 < 5$.
 - **Simulación de Escenarios y Sensibilidad:**
-  - **E1 (Línea Base):** 7,24 % costo descuentos (78,84M BDT), margen 58,64 % (638,57M BDT).
-  - **E2 (Reasignación Moderada):** 2,24 % costo descuentos (25,54M BDT), margen 61,25 % (691,87M BDT), ahorro **+53,30M BDT**.
-  - **Umbral de quiebre:** La demanda tendría que caer más de **7,70 %** (384.644 unidades) para anular el beneficio de E2.
+  - **E1 (Línea Base):** 7,24 % costo descuentos (78,84M BDT), margen bruto post-cupón 50,64 % s/ ventas netas (538,09M BDT; 51,84 % pre-cupón s/ subtotal).
+  - **E2 (Reasignación Moderada):** 2,02 % costo descuentos (23,05M BDT: 9,35M línea + 13,70M cupones), margen bruto post-cupón **53,10 %** s/ ventas netas (**52,46 %** s/ subtotal; 593,88M BDT), pre-cupón **53,67 %** (607,58M BDT), ahorro **+55,80M BDT**.
+  - **Umbral de quiebre:** La demanda tendría que caer más de **9,40 %** (469.332 unidades) para anular el beneficio de E2.
 
 ---
 

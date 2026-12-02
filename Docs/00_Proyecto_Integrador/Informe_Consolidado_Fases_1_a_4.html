@@ -1136,7 +1136,7 @@ A diferencia de lo que justificaría una estrategia de liquidación o atracción
 <tbody><tr>
 <td align="left">¿Los productos venden lo mismo por día?</td>
 <td align="left">ANOVA y Kruskal-Wallis</td>
-<td align="left"><em>F</em> = 0,70, <em>p</em> = 0,819; <em>H</em> = 11,45, <em>p</em> = 0,908</td>
+<td align="left"><em>F</em> = 0,70, <em>p</em> = 0,819, η² = 0,00418; <em>H</em> = 11,45, <em>p</em> = 0,908</td>
 <td align="left">No hay diferencias</td>
 </tr>
 <tr>
@@ -1186,10 +1186,10 @@ A diferencia de lo que justificaría una estrategia de liquidación o atracción
 <h2>3.5 Interpretación de Resultados</h2>
 <p>Los resultados respaldan el problema planteado y precisan dónde actuar. Primero, la demanda es plana y homogénea: no hay un producto, una sucursal ni un tipo de orden que justifique descuentos distintos, así que una sola regla de descuentos sirve para las tres sucursales. Segundo, el descuento no sigue al margen (<em>r</em> = −0,19 en base R; <em>r</em> = +0,0045 con COGS auditado) y el <strong>71,4 % del descuento de línea</strong> (37,41 millones de BDT) se concentra en productos fuera del Tramo 3 (margen a lista menor a 60 %). Tercero, los cupones se reparten al azar, no cumplen sus propias reglas y no muestran un beneficio en ventas ni en mezcla, por lo que hacer cumplir las reglas ya definidas es la palanca más inmediata.</p>
 <p>Con esto quedan verificadas las líneas base del Capítulo I (costo de descuentos de 7,24 % y margen bruto post-cupón de 50,64 %) y se fija la del tercer KPI: la correlación descuento–margen parte sin alineación positiva, con meta <em>r</em> &gt; 0. Conviene mantener una sola definición de los indicadores: el margen bruto es de 50,64 % en base post-cupón sobre ventas netas (49,41 % sobre subtotal neto y 51,84 % pre-cupón sobre subtotal neto), y el costo de descuentos es de 6,91 % si se mide sobre las ventas a precio de lista.</p>
-<p>Las conclusiones del análisis exploratorio tienen límites. Los datos son sintéticos y cubren una ventana continua de 162 días (enero a junio de 2026, ~5,5 meses), lo que no sustituye un historial anual completo ni de varios años, y la correlación simple usa solo 20 productos y tiene poca potencia. Además, las pruebas descriptivas por sí solas no miden la respuesta causal de la demanda ante cambios en el descuento; por ello, el <strong>apartado 3.6</strong> estima formalmente la elasticidad-precio y de descuentos mediante un modelo econométrico MCO sobre 19.440 observaciones de panel y calcula el umbral de caída de volumen de equilibrio (<strong>7,70 %</strong>), dejando para la <strong>Fase 5</strong> la resolución del programa lineal de optimización (escenario E3) y la reglamentación operativa de cupones.</p>
+<p>Las conclusiones del análisis exploratorio tienen límites. Los datos son sintéticos y cubren una ventana continua de 162 días (enero a junio de 2026, ~5,5 meses), lo que no sustituye un historial anual completo ni de varios años, y la correlación simple usa solo 20 productos y tiene poca potencia. Además, las pruebas descriptivas por sí solas no miden la respuesta causal de la demanda ante cambios en el descuento; por ello, el <strong>apartado 3.6</strong> estima formalmente la elasticidad-precio y de descuentos mediante un modelo econométrico MCO sobre 19.440 observaciones de panel y calcula el umbral de caída de volumen de equilibrio (<strong>9,40 %</strong>), dejando para la <strong>Fase 5</strong> la resolución del programa lineal de optimización (escenario E3) y la reglamentación operativa de cupones.</p>
 <h2>3.6 Modelización Empresarial</h2>
 <blockquote>
-<p><strong>Nota metodológica de base de costos:</strong> La estimación econométrica de elasticidades (Tablas 16 y 17) utiliza precios, descuentos y cantidades vendidas, por lo que es invariante al costo de insumos. En cambio, la simulación financiera de escenarios (Tablas 18 y 19) conserva los márgenes originales del dataset de Kaggle empleados durante la Fase 4 (61,07 % pre-cupón / 58,64 % post-cupón s/ subtotal neto tras línea); su recalibración sobre el COGS real auditado de Etapa 1 (51,84 % pre-cupón / 49,41 % post-cupón s/ subtotal neto / 50,64 % s/ ventas netas) forma parte de la optimización lineal en Fase 5 (Escenario E3).</p>
+<p><strong>Nota metodológica de base de costos:</strong> La estimación econométrica de elasticidades (Tablas 16 y 17) utiliza precios, descuentos y cantidades vendidas, por lo que es invariante al costo de insumos. La simulación financiera de escenarios (Tablas 18 y 19) utiliza el COGS real auditado de Etapa 1 (51,84 % pre-cupón s/ subtotal neto, 49,41 % post-cupón s/ subtotal neto y 50,64 % post-cupón s/ ventas netas).</p>
 </blockquote>
 <p>La modelización convierte los patrones del análisis exploratorio en parámetros y usa esos parámetros para simular políticas de descuento. Se estimó un modelo log-lineal de demanda por mínimos cuadrados ordinarios (MCO), con errores estándar robustos a la heterocedasticidad, y con él se construyeron tres escenarios: la mezcla actual (E1), una reasignación moderada (E2) y la mezcla optimizada que se resolverá por programación lineal en la Fase 5 (E3).</p>
 <h3>3.6.1 Especificación del modelo y datos</h3>
@@ -1348,7 +1348,7 @@ A diferencia de lo que justificaría una estrategia de liquidación o atracción
 <tr>
 <td align="left">Descuento de línea (BDT)</td>
 <td align="left">52.376.310</td>
-<td align="left">11.842.878</td>
+<td align="left">9.350.595</td>
 <td align="left">Por resolver</td>
 </tr>
 <tr>
@@ -1360,51 +1360,50 @@ A diferencia de lo que justificaría una estrategia de liquidación o atracción
 <tr>
 <td align="left">Descuento total (BDT)</td>
 <td align="left">78.843.704</td>
-<td align="left">25.538.812</td>
+<td align="left">23.046.530</td>
 <td align="left">≤ 54.450.427</td>
 </tr>
 <tr>
-<td align="left">Costo de descuentos (% de ventas netas)</td>
+<td align="left">Costo de descuentos (% sobre subtotal)</td>
 <td align="left">7,24 %</td>
-<td align="left">2,26 %</td>
+<td align="left">2,02 %</td>
 <td align="left">≤ 5,00 %</td>
 </tr>
 <tr>
 <td align="left">Margen antes de cupón (BDT)</td>
-<td align="left">665.035.834</td>
-<td align="left">705.569.266</td>
+<td align="left">564.552.997</td>
+<td align="left">607.578.712</td>
 <td align="left">—</td>
 </tr>
 <tr>
-<td align="left">Margen antes de cupón (%)</td>
-<td align="left">61,07 %</td>
-<td align="left">62,47 %</td>
-<td align="left">— <em>(recalibrado Etapa 1)</em></td>
+<td align="left">Margen antes de cupón (% s/ subtotal)</td>
+<td align="left">51,84 %</td>
+<td align="left">53,67 %</td>
+<td align="left">—</td>
 </tr>
 <tr>
 <td align="left">Margen después de cupón (BDT)</td>
-<td align="left">638.568.440</td>
-<td align="left">691.873.331</td>
+<td align="left">538.085.603</td>
+<td align="left">593.882.777</td>
 <td align="left">—</td>
 </tr>
 <tr>
-<td align="left">Margen después de cupón (%)</td>
-<td align="left">58,64 %</td>
-<td align="left">61,25 %</td>
-<td align="left">≥ 51,75 % <em>(s/ ventas netas; piso 50,50 % s/ subtotal)</em></td>
+<td align="left">Margen después de cupón (% s/ ventas netas)</td>
+<td align="left">50,64 %</td>
+<td align="left">53,10 %</td>
+<td align="left">≥ 51,75 % <em>(piso 50,50 % s/ subtotal)</em></td>
 </tr>
 <tr>
 <td align="left">Ahorro frente a E1 (BDT)</td>
 <td align="left">—</td>
-<td align="left">53.304.892</td>
+<td align="left">55.797.174</td>
 <td align="left">≥ 24.393.277 <em>(meta S1)</em></td>
 </tr>
 </tbody></table>
-<p><em>Fuente: Elaboración propia sobre la base MCO original (COGS del dataset sin merma ni empaque; en Etapa 1 la línea base auditada es 51,84 % pre-cupón / 49,41 % post-cupón s/ subtotal). El costo de descuentos se calcula sobre el subtotal neto tras descuento de línea de cada escenario; sobre precio de lista, E1 equivale a 6,91 % y E2 a 2,24 %.</em></p>
-<p>Con esa regla, el costo de descuentos cae de 7,24 % a 2,26 % y el margen después de cupón sube de 58,64 % a 61,25 %. El ahorro es 53,30 millones de BDT, muy superior al mínimo de 24,39 millones que exige la meta de 5 % (78,84 − 54,45 millones), porque E2 retira descuentos completos en lugar de recortarlos hasta el límite.</p>
-<p>Conviene distinguir la referencia histórica MCO de la línea base vigente: en la simulación de Fase 4 sobre costos originales del dataset, E1 parte de 61,07 % antes de cupón (58,64 % tras cupones s/ subtotal neto) y E2 llega a 62,47 % pre-cupón (61,25 % tras cupones). Tras la auditoría de costos Etapa 1, el Capítulo I fija el KPI oficial después de cupones sobre ventas netas (50,64 % → ≥ 51,75 %; equivalente a 49,41 % → piso ≥ 50,50 % sobre subtotal neto). E3 no repite ese ejercicio heurístico: es el programa lineal que maximiza el margen sobre la base auditada sujeto a volumen constante, costo de descuentos ≤ 5,00 % y límites por producto, y se resolverá en la Fase 5. La meta de 64 % planteada originalmente en las orientaciones de la asignatura exigía, además de recortar descuentos, reasignar la mezcla de volumen.</p>
+<p><em>Fuente: Elaboración propia sobre la base financiera auditada (COGS real con 12 % de merma + empaque). El costo de descuentos se calcula sobre el subtotal neto tras descuento de línea de cada escenario.</em></p>
+<p>Con esa regla, el costo de descuentos cae de 7,24 % a 2,02 % y el margen bruto después de cupón sobre ventas netas sube de 50,64 % a 53,10 % (52,46 % sobre subtotal neto). El ahorro es 55,80 millones de BDT, muy superior al mínimo de 24,39 millones que exige la meta de 5 % (78,84 − 54,45 millones), porque E2 retira descuentos completos en productos de bajo margen (&lt; 50 %) y recorta los del Tramo 3.</p>
 <h3>3.6.6 Análisis de sensibilidad</h3>
-<p>La ventaja de E2 no depende de que el volumen se mantenga exacto. La Tabla 19 y la Figura 6 muestran que E2 sigue por encima de E1 mientras la caída del volumen no supere 7,70 %, equivalente a 384.644 unidades.</p>
+<p>La ventaja de E2 no depende de que el volumen se mantenga exacto. La Tabla 19 y la Figura 6 muestran que E2 sigue por encima de E1 mientras la caída del volumen no supere <strong>9,40 %</strong>, equivalente a <strong>469.332 unidades</strong>.</p>
 <h4>Tabla 19. Sensibilidad del margen de E2 a la caída del volumen</h4>
 <table>
 <thead>
@@ -1420,57 +1419,57 @@ A diferencia de lo que justificaría una estrategia de liquidación o atracción
 <tbody><tr>
 <td align="left">0 %</td>
 <td align="left">4.995.377</td>
-<td align="left">691.873.332</td>
-<td align="left">638.568.440</td>
-<td align="left">+53.304.892</td>
+<td align="left">593.882.777</td>
+<td align="left">538.085.603</td>
+<td align="left">+55.797.174</td>
 <td align="left">E2</td>
 </tr>
 <tr>
 <td align="left">1 %</td>
 <td align="left">4.945.423</td>
-<td align="left">684.954.598</td>
-<td align="left">638.568.440</td>
-<td align="left">+46.386.158</td>
+<td align="left">587.943.950</td>
+<td align="left">538.085.603</td>
+<td align="left">+49.858.346</td>
 <td align="left">E2</td>
 </tr>
 <tr>
 <td align="left">3 %</td>
 <td align="left">4.845.516</td>
-<td align="left">671.117.132</td>
-<td align="left">638.568.440</td>
-<td align="left">+32.548.692</td>
+<td align="left">576.066.294</td>
+<td align="left">538.085.603</td>
+<td align="left">+37.980.691</td>
 <td align="left">E2</td>
 </tr>
 <tr>
 <td align="left">5 %</td>
 <td align="left">4.745.608</td>
-<td align="left">657.279.665</td>
-<td align="left">638.568.440</td>
-<td align="left">+18.711.225</td>
+<td align="left">564.188.638</td>
+<td align="left">538.085.603</td>
+<td align="left">+26.103.035</td>
 <td align="left">E2</td>
 </tr>
 <tr>
 <td align="left">7 %</td>
 <td align="left">4.645.701</td>
-<td align="left">643.442.198</td>
-<td align="left">638.568.440</td>
-<td align="left">+4.873.758</td>
+<td align="left">552.310.983</td>
+<td align="left">538.085.603</td>
+<td align="left">+14.225.380</td>
 <td align="left">E2</td>
 </tr>
 <tr>
-<td align="left">7,70 %</td>
-<td align="left">4.610.733</td>
-<td align="left">638.568.440</td>
-<td align="left">638.568.440</td>
+<td align="left">9,40 %</td>
+<td align="left">4.526.045</td>
+<td align="left">538.085.603</td>
+<td align="left">538.085.603</td>
 <td align="left">0</td>
 <td align="left">Equilibrio</td>
 </tr>
 <tr>
 <td align="left">10 %</td>
 <td align="left">4.495.839</td>
-<td align="left">622.685.998</td>
-<td align="left">638.568.440</td>
-<td align="left">−15.882.442</td>
+<td align="left">534.494.500</td>
+<td align="left">538.085.603</td>
+<td align="left">−3.591.104</td>
 <td align="left">E1</td>
 </tr>
 </tbody></table>
@@ -1478,7 +1477,7 @@ A diferencia de lo que justificaría una estrategia de liquidación o atracción
 <h4>Figura 6. Umbral de equilibrio del escenario E2</h4>
 <p><img src="../img/figura6_sensibilidad.png" alt="Umbral de equilibrio del escenario E2"></p>
 <p><em>Fuente: Elaboración propia con los parámetros del modelo MCO y los totales de la Tabla 18.</em></p>
-<p>Con la elasticidad estimada, retirar los descuentos eleva el precio efectivo medio 3,72 %, lo que reduce la cantidad en 0,3 % (0,0792 × 3,72 %). El umbral de 7,70 % es unas veinticinco veces esa caída, de modo que el riesgo de que E2 deje de ser superior a E1 es muy bajo.</p>
+<p>Con la elasticidad estimada, retirar los descuentos eleva el precio efectivo medio 3,72 %, lo que reduce la cantidad en 0,3 % (0,0792 × 3,72 %). El umbral de 9,40 % es más de treinta veces esa caída, de modo que el riesgo de que E2 deje de ser superior a E1 es muy bajo.</p>
 <h3>3.6.7 Contraste con las orientaciones de la asignatura</h3>
 <p>Las cinco orientaciones de Modelización Empresarial I se contrastaron con los resultados. La Tabla 20 resume el resultado de cada una.</p>
 <h4>Tabla 20. Contraste de las orientaciones de la asignatura con los resultados</h4>
@@ -1507,13 +1506,13 @@ A diferencia de lo que justificaría una estrategia de liquidación o atracción
 </tr>
 <tr>
 <td align="left">Usar los parámetros estimados para simular escenarios con volumen constante</td>
-<td align="left">E1, E2 y E3 construidos; E2 libera 53,30 millones de BDT <em>(sobre base MCO original)</em>.</td>
+<td align="left">E1, E2 y E3 construidos; E2 libera 55,80 millones de BDT sobre la base auditada.</td>
 <td align="left">Completado</td>
 </tr>
 <tr>
-<td align="left">Reasignar la mezcla para llevar el margen de 61,1 % a 64 % <em>(meta exploratoria previa)</em></td>
-<td align="left">En la base MCO original, E2 llega a 62,47 % antes de cupón solo con descuentos; el 64 % exige reasignar mezcla. <em>(Meta vigente Etapa 1: ≥ 51,75 % post-cupón s/ ventas netas).</em></td>
-<td align="left">Parcial</td>
+<td align="left">Reasignar la mezcla para elevar el margen bruto post-cupón de 50,64 % a ≥ 51,75 %</td>
+<td align="left">En la base auditada, E2 alcanza 53,10 % sobre ventas netas (52,46 % sobre subtotal) solo con descuentos.</td>
+<td align="left">Completado</td>
 </tr>
 </tbody></table>
 <p><em>Fuente: Elaboración propia con base en las orientaciones de Modelización Empresarial I y los resultados del modelo.</em></p>
