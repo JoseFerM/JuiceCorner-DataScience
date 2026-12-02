@@ -63,6 +63,7 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 - **Carpeta:** [`Docs/05_Finanzas_y_Marketing/`](05_Finanzas_y_Marketing/)
 - **Bases:** Estructura de costos (COGS / ingredientes, empaque, logística y comisiones de delivery), margen de contribución pre-cupón y post-cupón, diagnóstico de erosión comercial (78,84M BDT en descuentos; 68 BDT perdidos por orden con cupón), gobernanza y blindaje de cupones (`EID50`, `VIP100`), y focalización en el canal `delivery` (+22,3 % volumen).
 - **Documentos y Modelos clave:**
+  - [`base_oficial/`](../base_oficial/README.md) — *Base Oficial Auditada (fuente única de verdad: 45 insumos, 20 recetas, COGS, $S_0$, parámetros LP y JSON resumen)*
   - [`JUICE_FIN_NOV2026.xlsx`](05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) — *Modelo financiero base en Excel (costos, precios, descuentos y márgenes)*
   - [`productos_oficiales_s0.csv`](../resultados_modelizacion/productos_oficiales_s0.csv) — *Tabla oficial por producto: ventas, COGS, margen y participación $S_0$*
   - [`costos_productos_bangladesh_real.csv`](../resultados_modelizacion/costos_productos_bangladesh_real.csv) — *COGS y márgenes por producto con insumos auditados*

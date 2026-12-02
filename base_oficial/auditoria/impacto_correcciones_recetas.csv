@@ -1,0 +1,4 @@
+﻿ingredient_id,insumo,product_id,producto,cantidad_receta,unidad,precio_original_bdt,precio_final_bdt,costo_original_linea_bdt,costo_final_linea_bdt,ahorro_linea_bdt
+7,Strawberries,6,Berry Blast Smoothie,0.1,kg,900.0,350.0,90.0,35.0,55.0
+8,Blueberries,6,Berry Blast Smoothie,0.05,kg,1500.0,950.0,75.0,47.5,27.5
+7,Strawberries,11,Strawberry Cream Shake,0.15,kg,900.0,350.0,135.0,52.5,82.5

@@ -53,7 +53,7 @@ Toda la arquitectura, ingeniería de datos, modelado analítico y código ejecut
 > 1. **Cima y Marco Metodológico:** [`Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md`](Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md) (y [`Capitulo_I_Marco_Introductorio_Limpio.html`](Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.html)) define la formulación académica, el árbol del problema, las hipótesis y los objetivos específicos OE1 a OE6.
 > 2. **Informe Consolidado Vigente (Fases 1 a 4):** [`Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.docx`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.docx) (y [`.md`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) / [`.html`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.html)) es el documento consolidado vigente (Capítulos I a III) que agrupa las evidencias y resultados de las Fases 1, 2, 3 y 4 (MCO). *(Histórico anterior Fases 1–3: `Avance.docx`.)*
 > 3. **Avance y Bases por Materia:** [`Docs/AVANCE_POR_MATERIAS.md`](Docs/AVANCE_POR_MATERIAS.md) centraliza el estado de avance y fundamentos teóricos por asignatura (Ingeniería de Datos, Estadística, Modelización MCO, Optimización y Finanzas/Marketing).
-> 4. **Base Financiera Etapa 1:** [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md) y [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) consolidan el COGS auditado, el estado de resultados $S_0$ y la meta $S_1$.
+> 4. **Base Financiera Etapa 1 (Base Oficial Única):** [`base_oficial/`](base_oficial/README.md) centraliza los datos auditados y modificados (45 insumos, 20 recetas con merma/empaque, COGS oficial, $S_0$, parámetros LP y respaldos de auditoría), sincronizados mediante [`construir_base_oficial.py`](construir_base_oficial.py). Se complementa con [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md) y [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx).
 > 5. **Horizonte de Análisis:** Todos los análisis (OLTP, DW, R y MCO) se ejecutaron directamente sobre el dataset original de Kaggle sin modificar: **162 días de operación** (11 de enero al 21 de junio de 2026, ~5,5 meses / semestre base $S_0$), para proyectar y calibrar las metas del próximo semestre ($S_1$).
 
 ---
@@ -306,6 +306,11 @@ JuiceCorner-DataScience/
 │   └── settings.json                                 # Perfil de conexión LocalDB para extensión mssql
 ├── dataset/                                          # Documentación del origen de datos
 │   └── README.md                                     # Guía del dataset y política de exclusión
+├── base_oficial/                                     # Fuente única de verdad auditada (Etapa 1 / S₀ + parámetros LP)
+│   ├── README.md                                     # Diccionario de datos y cifras oficiales de referencia
+│   ├── base_financiera_auditada.json                 # KPIs S₀ y metas S₁ en JSON estructurado
+│   ├── 01..06_*.csv                                  # Insumos, recetas, costos, desempeño S₀, ER y tabla LP
+│   └── auditoria/                                    # Trazabilidad y chequeos de órdenes de compra (OC)
 ├── Docs/                                             # Documentación organizada por materias principales
 │   ├── AVANCE_POR_MATERIAS.md                        # Índice maestro: bases teóricas y avance por asignatura
 │   ├── 00_Proyecto_Integrador/                       # Capítulo I, Informe Consolidado (Fases 1–4) y Avance histórico
@@ -327,6 +332,7 @@ JuiceCorner-DataScience/
 ├── auditar_insumos_etapa1.py                         # Etapa 1 Paso 1: auditoría de insumos vs OC y mercado Dhaka
 ├── generar_costos_bangladesh.py                      # Etapa 1 Paso 2: costeo oficial (merma 12 % + empaque)
 ├── calcular_estado_resultados.py                     # Etapa 1 Paso 3: estado de resultados S0 y metas S1
+├── construir_base_oficial.py                         # Constructor, validador y tabla LP para base_oficial/
 ├── actualizar_excel_finanzas.py                      # Etapa 1: actualización automatizada de JUICE_FIN_NOV2026.xlsx
 ├── modelizacion_mco.py                               # Script MCO OLS + White HC1 recalibrado con COGS Etapa 1
 ├── reporte_modelizacion_mco.html                     # Reporte ejecutivo y analítico de la modelización MCO
