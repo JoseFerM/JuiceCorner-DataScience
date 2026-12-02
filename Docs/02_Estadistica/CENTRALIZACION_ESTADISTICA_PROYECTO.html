@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centralización Estadística — Juice Corner BD | Métodos y Programas Estadísticos IV</title>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f2;
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #065f46;
+      --brand-soft: #ecfdf5;
+      --accent: #0e7490;
+      --accent-soft: #ecfeff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --risk: #be123c;
+      --risk-soft: #fff1f2;
+      --border: #dce3de;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: Consolas, "Cascadia Code", "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 28px 20px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-block {
+      border-bottom: 2px solid var(--brand);
+      padding-bottom: 14px;
+    }
+
+    .brand-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-left-color: var(--brand);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    .btn-primary:hover { background: #044e39; }
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    /* Main column */
+    .main {
+      padding: 36px 44px 64px;
+      max-width: 960px;
+    }
+
+    .doc-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--brand);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .doc-header h1 {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .doc-header p {
+      color: var(--muted);
+      max-width: 74ch;
+    }
+
+    /* Key figures strip */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stat-box.ok .stat-val { color: var(--brand); }
+    .stat-box.risk .stat-val { color: var(--risk); }
+    .stat-box.accent .stat-val { color: var(--accent); }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--brand);
+      margin: 20px 0 8px;
+    }
+
+    p { margin-bottom: 12px; max-width: 76ch; }
+
+    ul, ol {
+      margin: 8px 0 14px 22px;
+      max-width: 74ch;
+    }
+
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Role grid */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .role-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: var(--surface-alt);
+    }
+
+    .role-card.done { border-left: 4px solid var(--brand); }
+    .role-card.pending { border-left: 4px solid var(--warn); background: var(--warn-soft); }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .tag-ok { background: var(--brand-soft); color: var(--brand); border: 1px solid #a7f3d0; }
+    .tag-warn { background: #fef3c7; color: var(--warn); border: 1px solid #fde68a; }
+    .tag-risk { background: var(--risk-soft); color: var(--risk); border: 1px solid #fecdd3; }
+    .tag-info { background: var(--accent-soft); color: var(--accent); border: 1px solid #a5f3fc; }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      font-weight: 700;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+
+    /* Filter pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .pill.active {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    /* SVG comparison chart */
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: #fcfdfc;
+      margin: 16px 0;
+    }
+
+    .chart-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: var(--surface);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      background: var(--brand-soft);
+      border-color: #a7f3d0;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Questions for the Ing */
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fcfdfc;
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: var(--brand);
+      font-size: 0.96rem;
+    }
+
+    .q-quote {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--ink);
+      background: var(--surface);
+      border-left: 3px solid var(--brand);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .copy-btn {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover { background: var(--brand-soft); color: var(--brand); }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--brand);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .main { padding: 20px 18px 48px; }
+      .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .role-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .sidebar, .filter-bar, .copy-btn, .sidebar-actions { display: none !important; }
+      .layout { display: block; }
+      .main { padding: 0; max-width: 100%; }
+      body { background: #ffffff; font-size: 11pt; }
+      section, .doc-header, .stat-box { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-block">
+          <div class="brand-kicker">Juice Corner BD · Proyecto Integrador I</div>
+          <div class="brand-title">Centralización de Estadística (Métodos IV)</div>
+        </div>
+        <ul class="nav-list" id="navList">
+          <li><a href="#objetivo" class="active">1. Rol y Objetivo (OE3 + Fase 5)</a></li>
+          <li><a href="#inventario">2. Inventario Real en R (Fase 3)</a></li>
+          <li><a href="#pruebas">3. Matriz Completa de Pruebas</a></li>
+          <li><a href="#costos">4. Cruce de 3 Bases de Costos</a></li>
+          <li><a href="#brechas">5. Brechas y Plan de Cierre</a></li>
+          <li><a href="#guion">6. Guion de Asesoría con el Ing.</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-actions">
+        <div>
+          <div style="font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between;">
+            <span>Checklist de cierre</span>
+            <strong id="progressText">0 / 5</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <button class="btn btn-primary" onclick="copyFullMessage()">Copiar consulta completa al Ing.</button>
+        <button class="btn btn-secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="doc-header">
+        <div class="doc-meta">
+          <span><strong>Materia:</strong> Métodos y Programas Estadísticos IV</span>
+          <span><strong>Universo:</strong> 1.000.000 órdenes · 162 días (S₀)</span>
+          <span><strong>Actualizado:</strong> 30 nov 2026</span>
+        </div>
+        <h1>Centralización Estadística del Proyecto Juice Corner BD</h1>
+        <p>
+          Documento único de control que integra lo ejecutado en <code>Fase3_Analisis_Estadistico_JuiceCorner.Rmd</code>,
+          los cruces detectados frente a los nuevos archivos de Finanzas y Auditoría de Insumos, y la guía exacta para validar y cerrar la materia con el ingeniero.
+        </p>
+      </header>
+
+      <div class="strip">
+        <div class="stat-box ok">
+          <div class="stat-label">Demanda entre productos</div>
+          <div class="stat-val">p = 0,819</div>
+          <div class="stat-sub">ANOVA F = 0,703 · η² = 0,00418</div>
+        </div>
+        <div class="stat-box ok">
+          <div class="stat-label">Asociación mezcla × sede/canal</div>
+          <div class="stat-val">V &lt; 0,01</div>
+          <div class="stat-sub">Cramér 0,0025 a 0,0077 (plana)</div>
+        </div>
+        <div class="stat-box risk">
+          <div class="stat-label">Alineación descuento–margen</div>
+          <div class="stat-val">r = −0,193</div>
+          <div class="stat-sub">p = 0,415 · IC [−0,711 ; 0,238]</div>
+        </div>
+        <div class="stat-box accent">
+          <div class="stat-label">Meta estadística Fase 5 (KPI 3)</div>
+          <div class="stat-val">r &gt; 0</div>
+          <div class="stat-sub">Validación pre/post sobre E3 (PuLP)</div>
+        </div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <section id="objetivo">
+        <h2>1. Objetivo de Estadística dentro del Proyecto Integrador</h2>
+        <p>
+          En la jerarquía del proyecto, <strong>Métodos y Programas Estadísticos IV</strong> es el 2.º pilar por impacto directo:
+          provee la <strong>base probatoria empírica</strong> de que el problema existe (sin ella, la optimización no tendría justificación)
+          y vuelve al final para certificar que la solución propuesta revierte la desalineación.
+        </p>
+        <div class="role-grid">
+          <div class="role-card done">
+            <span class="tag tag-ok">Rol 1 · Diagnóstico (OE3 / Fase 3 — En R)</span>
+            <p style="margin-bottom: 6px;">
+              Contrastar con α = 0,05 la <strong>homogeneidad de demanda</strong> (<em>H</em><sub>0,2</sub>: μ<sub>1</sub> = … = μ<sub>20</sub>)
+              y la <strong>ausencia de alineación descuento–margen</strong> (<em>H</em><sub>0,1</sub>: ρ = 0), además de auditar la asignación aleatoria e incumplimiento de reglas de cupones.
+            </p>
+            <div style="font-size: 0.82rem; color: var(--muted);">
+              Fuente: <code>Fase3_Analisis_Estadistico_JuiceCorner.Rmd</code> (910 líneas) y <code>.html</code>.
+            </div>
+          </div>
+          <div class="role-card pending">
+            <span class="tag tag-warn">Rol 2 · Validación de cierre (Fase 5 / OE5–OE6)</span>
+            <p style="margin-bottom: 6px;">
+              Verificar el <strong>KPI 3</strong> (<em>Alineación descuento–margen</em>) una vez que Optimización resuelva el <strong>Escenario E3</strong> en <code>PuLP</code>:
+              comprobar que la correlación pase de <em>r</em> = −0,19 a <strong><em>r</em> &gt; 0</strong> y contrastar estadísticamente el margen E3 vs. E1.
+            </p>
+            <div style="font-size: 0.82rem; color: var(--muted);">
+              Pendiente de definir la prueba exacta pre/post con el Ing.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="inventario">
+        <h2>2. Inventario Real de lo Ya Avanzado en R</h2>
+        <p>
+          Al revisar los archivos recientemente subidos al repositorio, la Fase 3 cuenta con ejecución completa y reproducible en R
+          (<code>data.table</code>, <code>dplyr</code>, <code>ggplot2</code>, <code>knitr</code>), cubriendo desde la auditoría contable hasta regresiones auxiliares:
+        </p>
+        <ul>
+          <li><strong>Auditoría e integridad (9 controles al 100,00 %):</strong> 0 líneas huérfanas, 0 nulos fuera de <code>coupon_id</code>, cuadre exacto de precios de lista, subtotales netos (<code>1.089.008.540 BDT</code>) y totales.</li>
+          <li><strong>Línea base verificada:</strong> ventas a lista <code>1.141.384.850 BDT</code>, descuento de línea <code>52.376.310 BDT</code> (9 de 20 productos con tasa fija 6,7 %–11,1 %), cupones <code>26.467.394 BDT</code> (38,65 % de órdenes), costo de ingredientes original <code>423.972.706 BDT</code>, costo de descuentos <code>7,24 %</code> sobre subtotal neto (<code>6,91 %</code> sobre lista) y margen global <code>61,07 %</code> pre-cupón (<code>60,10 %</code> post-cupón).</li>
+          <li><strong>Pruebas completas con tamaños de efecto:</strong> el script en R ya incluye el cálculo de <code>η² = 0,00418</code>, el intervalo <strong>bootstrap de 5.000 réplicas</strong> (<code>[−0,711 ; 0,238]</code>), descomposición estacional <code>STL</code>, <code>TukeyHSD</code> (0/190 pares significativos), homogeneidad de los 5.000 clientes, regresión logística (<code>glm</code> binomial) y regresión de contribución (<code>lm</code>).</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="pruebas">
+        <h2>3. Matriz Completa de Pruebas Estadísticas Ejecutadas</h2>
+        <p>Tabla unificada directamente desde las salidas reales de <code>Fase3_Analisis_Estadistico_JuiceCorner.html</code>:</p>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="pill active" data-cat="all">Todas (13)</button>
+          <button class="pill" data-cat="demanda">Demanda y mezcla</button>
+          <button class="pill" data-cat="tiempo">Ticket y serie temporal</button>
+          <button class="pill" data-cat="margen">Descuento y margen</button>
+          <button class="pill" data-cat="cupon">Cupones, clientes y modelos</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="testsTable">
+            <thead>
+              <tr>
+                <th>Bloque</th>
+                <th>Contraste evaluado</th>
+                <th>Prueba / Modelo en R</th>
+                <th class="num">Estadístico</th>
+                <th class="num">Valor p</th>
+                <th>Tamaño efecto / Conclusión</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="demanda">
+                <td><span class="tag tag-ok">Demanda</span></td>
+                <td>Uniformidad de unidades totales (20 ítems)</td>
+                <td>χ² bondad de ajuste</td>
+                <td class="num">χ²(19) = 31,75</td>
+                <td class="num">0,0333</td>
+                <td>CV = 0,259 %; rango = 1,02 %. Diferencia mínima sin relevancia práctica.</td>
+              </tr>
+              <tr data-cat="demanda">
+                <td><span class="tag tag-ok">Demanda</span></td>
+                <td>Igualdad de ventas diarias por producto (160 d)</td>
+                <td>ANOVA + Kruskal-Wallis + Tukey</td>
+                <td class="num">F = 0,7031 · H = 11,45</td>
+                <td class="num">0,8193 / 0,9078</td>
+                <td><strong>η² = 0,00418</strong>; 0/190 pares Tukey sig. Demanda plana (H₀,₂ no rechazada).</td>
+              </tr>
+              <tr data-cat="demanda">
+                <td><span class="tag tag-info">Supuestos</span></td>
+                <td>Normalidad y homocedasticidad del ANOVA</td>
+                <td>Shapiro-Wilk + Fligner-Killeen</td>
+                <td class="num">W = 0,9992 · FK = 15,66</td>
+                <td class="num">0,1678 / 0,6801</td>
+                <td>Se cumplen ambos supuestos paramétricos del ANOVA.</td>
+              </tr>
+              <tr data-cat="demanda">
+                <td><span class="tag tag-ok">Mezcla</span></td>
+                <td>Independencia mezcla × sucursal / tipo de orden</td>
+                <td>χ² independencia + V de Cramér</td>
+                <td class="num">χ² = 61,77 / 36,34</td>
+                <td class="num">0,0087 / 0,0096</td>
+                <td>V = 0,0025 y V = 0,0027 (&lt; 0,10). Asociación despreciable.</td>
+              </tr>
+              <tr data-cat="demanda">
+                <td><span class="tag tag-ok">Mezcla</span></td>
+                <td>Independencia mezcla × mes / uso de cupón</td>
+                <td>χ² independencia + V de Cramér</td>
+                <td class="num">χ² = 235,9 / 296,7</td>
+                <td class="num">&lt; 0,0001</td>
+                <td>V = 0,0031 y V = 0,0077 (&lt; 0,01). Mezcla invariable.</td>
+              </tr>
+              <tr data-cat="tiempo">
+                <td><span class="tag tag-info">Ticket</span></td>
+                <td>Diferencia de ticket entre sucursales y canales</td>
+                <td>ANOVA, KW, Welch, Wilcoxon</td>
+                <td class="num">Media ≈ 1.089 BDT</td>
+                <td class="num">0,267 a 0,067</td>
+                <td>Ninguna diferencia significativa; sedes y canales equivalentes.</td>
+              </tr>
+              <tr data-cat="tiempo">
+                <td><span class="tag tag-info">Serie</span></td>
+                <td>Tendencia diaria, día semana, hora y rezagos</td>
+                <td>LM, Kendall τ, KW, χ², Ljung-Box</td>
+                <td class="num">b = −0,129 · τ = −0,038</td>
+                <td class="num">0,275 a 0,785</td>
+                <td>Serie estacionaria tipo Poisson (σ ≈ 74 vs 79). Valida volumen constante.</td>
+              </tr>
+              <tr data-cat="margen">
+                <td><span class="tag tag-risk">Alineación</span></td>
+                <td>Correlación descuento de línea vs. margen (n = 20)</td>
+                <td>Pearson r, Spearman ρ, Kendall τ</td>
+                <td class="num">r = −0,1929 · ρ = −0,2104</td>
+                <td class="num">0,4151 / 0,3732</td>
+                <td><strong>IC 95 % boot [−0,711 ; 0,238]</strong>. No existe alineación (H₀,₁).</td>
+              </tr>
+              <tr data-cat="margen">
+                <td><span class="tag tag-risk">Alineación</span></td>
+                <td>Margen a lista: 9 con desc. vs. 11 sin desc.</td>
+                <td>Wilcoxon Mann-Whitney</td>
+                <td class="num">60,0 % vs 69,1 %</td>
+                <td class="num">0,160</td>
+                <td>7 ítems con margen &lt; 70 % consumen 42,39M BDT de descuento.</td>
+              </tr>
+              <tr data-cat="cupon">
+                <td><span class="tag tag-warn">Cupones</span></td>
+                <td>Uso/elección de cupón × sucursal y canal</td>
+                <td>4 pruebas χ² independencia</td>
+                <td class="num">—</td>
+                <td class="num">0,119 a 0,920</td>
+                <td>Asignación aleatoria; ~43 % incumple reglas (EID50 94,4 %, VIP100 18,7 %).</td>
+              </tr>
+              <tr data-cat="cupon">
+                <td><span class="tag tag-warn">Cupones</span></td>
+                <td>Efecto del cupón en ticket y contribución</td>
+                <td>Welch, Wilcoxon + d de Cohen</td>
+                <td class="num">+52 BDT ticket</td>
+                <td class="num">&lt; 0,0001</td>
+                <td>d ≈ 0,09 (pequeño); resta <strong>−68,39 BDT</strong> de contribución/orden.</td>
+              </tr>
+              <tr data-cat="cupon">
+                <td><span class="tag tag-info">Clientes</span></td>
+                <td>Concentración de cupones y ticket (n = 5.000)</td>
+                <td>χ² binomial + ANOVA ticket</td>
+                <td class="num">χ² = 4.878 · F = 0,995</td>
+                <td class="num">0,887 / 0,589</td>
+                <td>η² = 0,0050; σ_obs = σ_azar = 0,034. Sin segmentos naturales.</td>
+              </tr>
+              <tr data-cat="cupon">
+                <td><span class="tag tag-info">Modelos</span></td>
+                <td>Predictores de uso de cupón y contribución</td>
+                <td>GLM binomial + LM contribución</td>
+                <td class="num">OR_sub = 1,083 · R² = 0,85</td>
+                <td class="num">&lt; 0,0001</td>
+                <td>Solo explica monto mínimo; sucursal/canal no significativos (p &gt; 0,6).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="costos">
+        <h2>4. Hallazgo Crítico: Comparación Estadística entre las 3 Bases de Costos</h2>
+        <p>
+          Al integrar los archivos subidos en <code>Docs/05_Finanzas_y_Marketing/</code> y <code>resultados_modelizacion/</code>,
+          se observa que hoy existen <strong>3 tablas de costos unitarios distintas</strong>. Calculamos la correlación descuento–margen
+          bajo las tres para verificar si cambia la conclusión estadística:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Base de Costos</th>
+                <th>Archivo fuente</th>
+                <th class="num">Pearson r</th>
+                <th class="num">p (r)</th>
+                <th class="num">Spearman ρ</th>
+                <th class="num">p (ρ)</th>
+                <th>Conclusión estadística</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Base 1 · Dataset original</strong></td>
+                <td><code>dataset/ingredients.csv</code> (usada en <code>.Rmd</code> e Informe)</td>
+                <td class="num">−0,1929</td>
+                <td class="num">0,4151</td>
+                <td class="num">−0,2104</td>
+                <td class="num">0,3732</td>
+                <td><span class="tag tag-risk">Sin alineación</span></td>
+              </tr>
+              <tr>
+                <td><strong>Base 2 · Finanzas Excel</strong></td>
+                <td><code>JUICE_FIN_NOV2026.xlsx</code> / <code>costos_margenes_productos_base.csv</code></td>
+                <td class="num">−0,1643</td>
+                <td class="num">0,4887</td>
+                <td class="num">−0,0774</td>
+                <td class="num">0,7455</td>
+                <td><span class="tag tag-risk">Sin alineación</span></td>
+              </tr>
+              <tr>
+                <td><strong>Base 3 · Auditoría Dhaka Etapa 1</strong></td>
+                <td><code>costos_productos_bangladesh_real.csv</code> (<code>ETAPA1_PASO1</code>)</td>
+                <td class="num">+0,0045</td>
+                <td class="num">0,9848</td>
+                <td class="num">+0,0742</td>
+                <td class="num">0,7558</td>
+                <td><span class="tag tag-warn">Correlación nula</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">Comparativa visual: Correlación Descuento vs. Margen según base de costos vs. Meta Fase 5 (r &gt; 0)</div>
+          <svg viewBox="0 0 740 165" width="100%" height="auto" role="img" aria-label="Comparación de correlación Pearson entre bases de costos">
+            <!-- axis line at 0 (x=370, range -0.5 to +0.5 -> 260px each side) -->
+            <line x1="110" y1="132" x2="630" y2="132" stroke="#cbd5e1" stroke-width="1"/>
+            <line x1="370" y1="16" x2="370" y2="136" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="370" y="152" text-anchor="middle" font-size="11" fill="#475569" font-family="Consolas, monospace">0.00 (Sin alineación)</text>
+            <text x="240" y="152" text-anchor="middle" font-size="11" fill="#475569" font-family="Consolas, monospace">-0.25</text>
+            <text x="500" y="152" text-anchor="middle" font-size="11" fill="#065f46" font-family="Consolas, monospace">+0.25 (Zona meta r &gt; 0)</text>
+
+            <!-- Meta zone shading -->
+            <rect x="370" y="16" width="260" height="114" fill="#ecfdf5" opacity="0.55"/>
+
+            <!-- Bar 1: -0.1929 => width = 0.1929 * 520 = 100.3 -->
+            <text x="18" y="42" font-size="12" fill="#0f172a" font-weight="600">Base 1 (Kaggle)</text>
+            <rect x="269.7" y="26" width="100.3" height="22" rx="3" fill="#be123c"/>
+            <text x="263" y="41" text-anchor="end" font-size="11" fill="#be123c" font-family="Consolas, monospace" font-weight="700">-0.193 (p=0.42)</text>
+
+            <!-- Bar 2: -0.1643 => width = 0.1643 * 520 = 85.4 -->
+            <text x="18" y="76" font-size="12" fill="#0f172a" font-weight="600">Base 2 (Excel Fin.)</text>
+            <rect x="284.6" y="60" width="85.4" height="22" rx="3" fill="#e11d48"/>
+            <text x="278" y="75" text-anchor="end" font-size="11" fill="#be123c" font-family="Consolas, monospace" font-weight="700">-0.164 (p=0.49)</text>
+
+            <!-- Bar 3: +0.0045 => width = 2.3 -->
+            <text x="18" y="110" font-size="12" fill="#0f172a" font-weight="600">Base 3 (Dhaka Real)</text>
+            <rect x="370" y="94" width="3" height="22" rx="1" fill="#b45309"/>
+            <text x="380" y="109" text-anchor="start" font-size="11" fill="#b45309" font-family="Consolas, monospace" font-weight="700">+0.005 (p=0.98)</text>
+
+            <!-- Meta label -->
+            <text x="620" y="40" text-anchor="end" font-size="11" fill="#065f46" font-weight="700">Objetivo Fase 5 (E3):</text>
+            <text x="620" y="55" text-anchor="end" font-size="11" fill="#065f46">Descuento alineado (r &gt; 0)</text>
+          </svg>
+        </div>
+
+        <div class="callout warn">
+          <strong>Impacto operativo:</strong> Aunque en las tres bases se confirma que no hay alineación (<em>p</em> &gt; 0,37), cuando Finanzas cierre el Paso 2 y Paso 3 de la Etapa 1 (recetas, mermas y OPEX), Estadística debe <strong>re-ejecutar el bloque de márgenes del <code>.Rmd</code> sobre la tabla única congelada</strong> para que todas las materias reporten cifras idénticas.
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="brechas">
+        <h2>5. Brechas Detectadas y Checklist de Cierre</h2>
+        <p>Tareas concretas que faltan para dejar la materia de Estadística cerrada al 100 %:</p>
+        <ul class="checklist" id="checklist">
+          <li class="check-item">
+            <input type="checkbox" data-id="c1">
+            <div class="check-text">
+              <strong>Validar metodología de Fase 3 con el Ing.:</strong> confirmar el manejo de <em>N</em> = 1.000.000 con tamaños de efecto (η², <em>V</em>, <em>d</em>) y baja potencia de <em>n</em> = 20 (bootstrap).
+            </div>
+          </li>
+          <li class="check-item">
+            <input type="checkbox" data-id="c2">
+            <div class="check-text">
+              <strong>Sincronizar cifras entre documentos:</strong> agregar η² = 0,00418 en la Tabla 15 del Informe Consolidado, unificar Kruskal-Wallis a <code>H = 11,45</code> (hoy dice <code>10,75</code> en Cap. I y <code>11,46</code> en Bases) y aclarar la meta oficial <code>≥ 62,0 %</code> vs. exploratoria <code>64 %</code>.
+            </div>
+          </li>
+          <li class="check-item">
+            <input type="checkbox" data-id="c3">
+            <div class="check-text">
+              <strong>Conectar el <code>.Rmd</code> a la tabla final de costos auditados:</strong> parametrizar el chunk de costos una vez que Finanzas termine Etapa 1 Paso 2/3 (y limpiar las 2 filas con texto desplazado de <code>costos_margenes_productos_base.csv</code>).
+            </div>
+          </li>
+          <li class="check-item">
+            <input type="checkbox" data-id="c4">
+            <div class="check-text">
+              <strong>Completar las 6 citas APA 7 pendientes</strong> en <code>Docs/meth/Especificaciones_Informe.md</code> (Pearson, Spearman, ANOVA, Kruskal-Wallis, χ² / V de Cramér y d de Cohen).
+            </div>
+          </li>
+          <li class="check-item">
+            <input type="checkbox" data-id="c5">
+            <div class="check-text">
+              <strong>Ejecutar validación estadística pre/post de Fase 5 (E1 vs. E3):</strong> cuando Optimización resuelva E3 en <code>PuLP</code>, verificar <em>r</em> &gt; 0 y aplicar el contraste estadístico acordado con el Ing.
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section id="guion">
+        <h2>6. Guion Listo para Pedir Ayuda y Guía al Ing.</h2>
+        <p>
+          Lleva compilado el archivo <code>Docs/02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.html</code> y plantea estas 4 preguntas concretas:
+        </p>
+
+        <div class="q-card">
+          <div class="q-head">
+            <span class="q-title">1. Validación de pruebas con N = 1.000.000 y tamaños de efecto</span>
+            <button class="copy-btn" onclick="copyQuestion(this)">Copiar</button>
+          </div>
+          <div class="q-quote">
+            Ing., ya ejecutamos nuestra Fase 3 en R Markdown sobre 1.000.000 de órdenes (162 días). Como con tantos datos casi cualquier prueba da p &lt; 0,05, evaluamos la demanda por producto sobre medias diarias de 160 días completos (ANOVA F = 0,7031, p = 0,8193, η² = 0,00418; Kruskal-Wallis H = 11,45, p = 0,9078) y acompañamos χ² y Welch con V de Cramér (&lt; 0,01) y d de Cohen (0,09). ¿Aprueba esta estrategia metodológica o sugiere agregar alguna otra prueba del contenido de su materia?
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-head">
+            <span class="q-title">2. Baja potencia con n = 20 productos y actualización de costos reales</span>
+            <button class="copy-btn" onclick="copyQuestion(this)">Copiar</button>
+          </div>
+          <div class="q-quote">
+            Para evaluar si el descuento sigue al margen solo tenemos 20 productos (Pearson r = −0,193, p = 0,415; Spearman ρ = −0,210, p = 0,373), por eso añadimos un IC 95 % bootstrap de 5.000 réplicas ([−0,711 ; 0,238]) y Wilcoxon entre productos con y sin descuento (p = 0,160). Además, al revisar la auditoría de costos reales en Dhaka, la correlación cambia a r = 0,005 (p = 0,985), manteniendo la conclusión de no alineación. ¿Cómo nos recomienda presentar este análisis con n = 20 y manejar la transición a costos auditados sin perder coherencia?
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-head">
+            <span class="q-title">3. Contraste estadístico de cierre tras Optimización (Fase 5 / Escenario E3)</span>
+            <button class="copy-btn" onclick="copyQuestion(this)">Copiar</button>
+          </div>
+          <div class="q-quote">
+            En la siguiente etapa, Optimización calculará las tasas óptimas de descuento mediante programación lineal (Escenario E3). Para demostrar estadísticamente que la política E3 supera a la línea base E1 y revierte la desalineación (pasar de r = −0,19 a r &gt; 0), ¿qué prueba estadística pre/post nos recomienda aplicar (por ejemplo, prueba pareada de Wilcoxon/t sobre productos u órdenes simuladas, o contraste de correlaciones)?
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-head">
+            <span class="q-title">4. Formato de entregable en R y bibliografía APA 7 de la cátedra</span>
+            <button class="copy-btn" onclick="copyQuestion(this)">Copiar</button>
+          </div>
+          <div class="q-quote">
+            ¿Nuestro script en R Markdown (.Rmd) y su HTML compilado cumplen el requisito práctico de programas estadísticos de su asignatura, o requiere algún formato adicional? Y para cerrar las citas en APA 7 que nos pidieron en el informe, ¿qué autor o libro guía de su materia nos recomienda citar para ANOVA, Kruskal-Wallis, Chi-cuadrado, Pearson y Spearman?
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Filter table rows
+    const pills = document.querySelectorAll('#filterBar .pill');
+    const rows = document.querySelectorAll('#testsTable tbody tr');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const cat = pill.dataset.cat;
+        rows.forEach(r => {
+          r.style.display = (cat === 'all' || r.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // Checklist persistence in localStorage
+    const STORAGE_KEY = 'jc_stats_central_checks_v1';
+    const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      progressText.textContent = `${done} / ${total}`;
+      progressFill.style.width = `${(done / total) * 100}%`;
+    }
+
+    function loadChecks() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+      checkboxes.forEach(cb => {
+        cb.checked = !!saved[cb.dataset.id];
+        cb.closest('.check-item').classList.toggle('checked', cb.checked);
+      });
+      updateProgress();
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.check-item').classList.toggle('checked', cb.checked);
+        const state = {};
+        checkboxes.forEach(c => { state[c.dataset.id] = c.checked; });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        updateProgress();
+      });
+    });
+    loadChecks();
+
+    // Copy helpers
+    function copyText(text, btn, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = label || 'Copiado';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+
+    function copyQuestion(btn) {
+      const q = btn.closest('.q-card').querySelector('.q-quote').textContent.trim();
+      copyText(q, btn, 'Copiado');
+    }
+
+    function copyFullMessage() {
+      const btn = document.querySelector('.sidebar-actions .btn-primary');
+      const quotes = Array.from(document.querySelectorAll('.q-quote')).map((el, i) => `${i + 1}) ${el.textContent.trim()}`);
+      const full = `Buenas Ing., le compartimos el resumen de nuestro avance en Estadística (Fase 3 en R Markdown sobre 1.000.000 de órdenes de Juice Corner BD) para pedirle su guía en 4 puntos:\n\n${quotes.join('\n\n')}`;
+      copyText(full, btn, 'Consulta copiada');
+    }
+
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('#navList a');
+    window.addEventListener('scroll', () => {
+      let current = 'objetivo';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+      });
+    });
+  </script>
+</body>
+</html>

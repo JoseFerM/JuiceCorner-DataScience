@@ -1,7 +1,10 @@
 # Estadística e Inferencia — Bases y Avance (Fase 3 / OE3)
 
 **Estado:** Completada (100 %)  
-**Objetivo vinculado:** **OE3** — Contrastar estadísticamente la homogeneidad de la demanda diaria y la correlación existente entre la tasa de descuento otorgada y el margen a precio de lista ($\alpha = 0,05$).
+**Objetivo vinculado:** **OE3** — Contrastar estadísticamente la homogeneidad de la demanda diaria y la correlación existente entre la tasa de descuento otorgada y el margen a precio de lista ($\alpha = 0,05$).  
+**Archivos base en esta carpeta:**
+- Script fuente en R Markdown: [`Fase3_Analisis_Estadistico_JuiceCorner.Rmd`](./Fase3_Analisis_Estadistico_JuiceCorner.Rmd)
+- Reporte compilado interactivo HTML: [`Fase3_Analisis_Estadistico_JuiceCorner.html`](./Fase3_Analisis_Estadistico_JuiceCorner.html)
 
 ---
 
@@ -20,7 +23,34 @@
 
 ---
 
-## 2. Resultados Consolidados (Evidencia Empírica)
+## 2. Estructura del Script Base Rmd (`Fase3_Analisis_Estadistico_JuiceCorner.Rmd`)
+
+El análisis inferencial está completamente programado en R mediante `data.table`, `dplyr`, `ggplot2` y `knitr`. Se desglosa en las siguientes secciones analíticas:
+
+1. **Propósito de la fase:** Mapeo de preguntas de negocio de la Fase 1 contra pruebas empíricas.
+2. **Carga de datos:** Lectura optimizada con `fread` de órdenes, líneas de ítems, productos, categorías, sucursales, cupones e insumos.
+3. **Validación e integridad de datos:** Verificación cruzada entre cabeceras y detalles (sumas de subtotales, descuentos de línea vs cabecera, precios de lista unitarios).
+4. **Definición de métricas de margen:** Cálculo de costos agregados por receta ($COGS$), márgenes unitarios pre-cupón y post-cupón.
+5. **Estadística descriptiva global y estacionalidad:** Series temporales diarias de ventas, estacionalidad por día de la semana y ticket promedio.
+6. **Contraste de homogeneidad de demanda entre productos:**
+   - ANOVA: $F = 0,695$ ($p = 0,819$). No se rechaza $H_{0,2}$.
+   - Kruskal-Wallis: $\chi^2 = 11,46$ ($p = 0,908$). Confirmación no paramétrica de que cada producto participa en ~5,00 % ($\text{CV} = 0,26\,\%$).
+7. **Homogeneidad por factores externos (Sucursal y Canal):**
+   - Prueba de independencia chi-cuadrado y $V$ de Cramér ($V \in [0,0025; 0,0077]$), demostrando que la mezcla demandada es homogénea en todo Dhaka.
+8. **Relación Tasa de Descuento vs. Margen a Precio de Lista:**
+   - Correlación de Pearson $r = -0,19$ ($p = 0,415$).
+   - Detección de distorsiones: productos de alto margen con descuento injustificado y productos de bajo margen subsidiados.
+9. **Auditoría profunda de cupones:**
+   - Detección de infracciones operativas masivas en `EID50` (94,4 % fuera de fecha de vigencia) y `VIP100` (18,7 % bajo el consumo mínimo).
+10. **Concentración de clientes y redenciones:**
+    - Curva de concentración y distribución del beneficio promocional entre clientes recurrentes vs esporádicos.
+11. **Simulación preliminar de escenarios:**
+    - Impacto proyectado en margen bruto y neto al corregir los descuentos de línea y blindar los cupones.
+12. **Conclusiones y especificaciones para Fase 4 (MCO) y Fase 5 (LP).**
+
+---
+
+## 3. Resultados Consolidados (Evidencia Empírica)
 
 - **Universo auditado:** 1.000.000 de órdenes transaccionales, 2.498.660 líneas de detalle y 4.995.377 unidades físicas vendidas.
 - **Homogeneidad de la Demanda ($H_{0,2}$ no rechazada):**
@@ -39,8 +69,12 @@
 
 ---
 
-## 3. Avance y Entregables
+## 4. Entregables y Archivos Vinculados
 
-- [x] Análisis inferencial completo ejecutado en R y documentado en [`../00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md`](../00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) (y `.docx` / `.html`).
-- [x] Figuras de soporte generadas en [`../img/figura3_unidades.png`](../img/figura3_unidades.png), [`../img/figura4_margen.png`](../img/figura4_margen.png) y [`../img/figura5_dispersion.png`](../img/figura5_dispersion.png).
-- [x] Insumos estadísticos validados como línea base para la Fase 4 (Modelización MCO) y Fase 5 (Optimización LP).
+- [x] **Script R Markdown:** [`Fase3_Analisis_Estadistico_JuiceCorner.Rmd`](./Fase3_Analisis_Estadistico_JuiceCorner.Rmd)
+- [x] **Reporte HTML Standalone:** [`Fase3_Analisis_Estadistico_JuiceCorner.html`](./Fase3_Analisis_Estadistico_JuiceCorner.html)
+- [x] **Documento Consolidado:** Integrado en el Capítulo III de [`../00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md`](../00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) (y `.docx` / `.html`).
+- [x] **Gráficas de soporte generadas:**
+  - [`../img/figura3_unidades.png`](../img/figura3_unidades.png) — Distribución y uniformidad de unidades vendidas por producto.
+  - [`../img/figura4_margen.png`](../img/figura4_margen.png) — Dispersión de margen bruto por ítem del menú.
+  - [`../img/figura5_dispersion.png`](../img/figura5_dispersion.png) — Correlación entre tasa de descuento y margen a precio de lista.

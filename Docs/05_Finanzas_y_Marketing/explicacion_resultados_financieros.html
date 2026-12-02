@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultados Financieros Juice Corner — Panel vs. Excel</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181b24;
+      --surface-2: #202431;
+      --border: #2c3142;
+      --text: #e6e9f0;
+      --muted: #9aa3b2;
+      --accent: #7c5cff;
+      --green: #2ecc71;
+      --amber: #f39c12;
+      --red: #e74c3c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    h1 { margin: 0 0 .4rem; font-size: 1.85rem; }
+    .subtitle { color: var(--muted); margin: 0; font-size: .95rem; }
+    h2 {
+      margin: 2.2rem 0 1rem;
+      font-size: 1.25rem;
+      border-left: 4px solid var(--accent);
+      padding-left: .75rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+    .kpi-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .kpi-value { font-size: 1.45rem; font-weight: 700; margin: .25rem 0; }
+    .kpi-note { font-size: .8rem; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+    th, td {
+      padding: .6rem .75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; background: var(--surface-2); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.highlight { background: rgba(124, 92, 255, 0.1); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: .15rem .55rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+    .b-red { background: rgba(231, 76, 60, .18); color: #ff7675; }
+    .b-amber { background: rgba(243, 156, 18, .18); color: #fdcb6e; }
+    .b-green { background: rgba(46, 204, 113, .18); color: #55efc4; }
+    ul { margin: .5rem 0 0 1.2rem; }
+    li { margin-bottom: .35rem; }
+    code {
+      background: var(--surface-2);
+      padding: .1rem .35rem;
+      border-radius: 4px;
+      font-size: .85em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Explicación de Resultados Financieros — Juice Corner</h1>
+      <p class="subtitle">Documentación del cierre financiero mostrado en el panel y comparación con <code>JUICE FIN NOV2026.xlsx</code></p>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Ventas Netas (S0)</div>
+        <div class="kpi-value">1.062,54M BDT</div>
+        <div class="kpi-note">1.062.541.146,50 BDT</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Margen Bruto Post-Cupón</div>
+        <div class="kpi-value" style="color: var(--green);">50,64 %</div>
+        <div class="kpi-note">538.085.603,40 BDT</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">EBIT (Utilidad Operativa)</div>
+        <div class="kpi-value" style="color: var(--green);">24,64 %</div>
+        <div class="kpi-note">261.824.905,31 BDT</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Descuentos Totales</div>
+        <div class="kpi-value" style="color: var(--amber);">78,84M BDT</div>
+        <div class="kpi-note">52,38M línea + 26,47M cupones</div>
+      </div>
+    </div>
+
+    <h2>1. ¿Qué se elaboró en el panel?</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Unificación de cupones:</strong> Se integró el dato real de <code>orders.csv</code> (<code>26.467.393,50 BDT</code>) en los scripts Python, el Excel y los reportes, logrando que los descuentos totales cuadren al centavo con el DW y el modelo MCO (<code>78.843.703,50 BDT</code> = <code>7,24 %</code>).</li>
+        <li><strong>Auditoría del Excel:</strong> Se recalcularon <code>198 / 198</code> fórmulas con <code>0</code> errores, unificando la base a <strong>post-cupón</strong> para que $S_0$ sea comparable con las metas $S_1$.</li>
+        <li><strong>Segmentación de productos:</strong> Se clasificaron los 20 productos en 3 tramos de margen (<code>&lt; 45 %</code>, <code>45–60 %</code> y <code>&gt;= 60 %</code>).</li>
+      </ul>
+    </div>
+
+    <h2>2. Estado de Resultados S0 (Auditado)</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th class="num">Valor (BDT)</th>
+            <th class="num">% Subtotal Neto</th>
+            <th class="num">% Ventas Netas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ventas brutas a precio de lista</td><td class="num">1.141.384.850,00</td><td class="num">104,81 %</td><td class="num">107,42 %</td></tr>
+          <tr><td>(-) Descuentos de línea</td><td class="num">-52.376.310,00</td><td class="num">-4,81 %</td><td class="num">-4,93 %</td></tr>
+          <tr><td>Subtotal neto (base S0)</td><td class="num">1.089.008.540,00</td><td class="num">100,00 %</td><td class="num">102,49 %</td></tr>
+          <tr><td>(-) Cupones (<code>orders.csv</code>)</td><td class="num">-26.467.393,50</td><td class="num">-2,43 %</td><td class="num">-2,49 %</td></tr>
+          <tr class="highlight"><td>Ventas netas</td><td class="num">1.062.541.146,50</td><td class="num">97,57 %</td><td class="num">100,00 %</td></tr>
+          <tr><td>(-) COGS real auditado (ingr. + 12% merma + empaque)</td><td class="num">-524.455.543,10</td><td class="num">-48,16 %</td><td class="num">-49,36 %</td></tr>
+          <tr class="highlight"><td>Margen bruto post-cupón</td><td class="num">538.085.603,40</td><td class="num">49,41 %</td><td class="num">50,64 %</td></tr>
+          <tr><td>(-) OPEX Opción A (26 %)</td><td class="num">-276.260.698,09</td><td class="num">-25,37 %</td><td class="num">-26,00 %</td></tr>
+          <tr class="highlight"><td>EBIT (Ganancia operativa neta)</td><td class="num">261.824.905,31</td><td class="num">24,04 %</td><td class="num">24,64 %</td></tr>
+          <tr><td>Punto de equilibrio (BDT)</td><td class="num">545.523.531,99</td><td class="num">50,09 %</td><td class="num">51,34 %</td></tr>
+          <tr><td>Punto de equilibrio (unidades)</td><td class="num">2.564.696,64</td><td class="num">—</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Comparación: Excel Original vs. Modelo Auditado</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th>Excel Original (<code>JUICE FIN NOV2026.xlsx</code>)</th>
+            <th>Modelo Auditado (Panel / S0)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hojas y alcance</strong></td>
+            <td>Solo <code>products</code> e <code>ingredients</code> (plantilla base).</td>
+            <td>Estado de Resultados, Supuestos, 20 productos auditados y scripts Python.</td>
+          </tr>
+          <tr>
+            <td><strong>Costo unitario (COGS)</strong></td>
+            <td>Valores preliminares (ej. Mango Splash <code>104,00</code>).</td>
+            <td>Recetas reales + <code>12 %</code> merma + empaque (ej. Mango Splash <code>51,92 BDT</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>OPEX</strong></td>
+            <td><code>20 %</code> (16% sueldos + 2% pub. + 2% dep.).</td>
+            <td><code>26 %</code> (agrega <code>6 %</code> de alquiler y servicios básicos).</td>
+          </tr>
+          <tr>
+            <td><strong>Cupones</strong></td>
+            <td>No incluidos.</td>
+            <td><code>26.467.393,50 BDT</code> reales desde <code>orders.csv</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Tramos de Margen (20 Productos)</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Tramo</th>
+            <th>Productos</th>
+            <th>Acción Recomendada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge b-red">Tramo 1 (&lt; 45 %)</span></td>
+            <td>3 productos: <em>Strawberry Cream Shake</em> (39,23%), <em>Club Sandwich Deluxe</em> (40,63%), <em>Classic Chocolate Shake</em> (43,86%).</td>
+            <td>Eliminar o reformular receta/precio.</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-amber">Tramo 2 (45 % – 60 %)</span></td>
+            <td>10 productos (ej. <em>Tropical Mango Smoothie</em> 59,25%, <em>Caesar Salad</em> 49,27%).</td>
+            <td>Limitar promociones para no erosionar margen.</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-green">Tramo 3 (&gt;= 60 %)</span></td>
+            <td>7 productos: <em>Pure Mango Splash</em> (71,16%), <em>Watermelon Cooler</em> (70,48%), <em>Blue Lagoon</em> (68,72%), <em>Pina Colada</em> (67,48%), <em>Virgin Mojito</em> (66,38%), <em>Exotic Fruit Bowl</em> (64,64%), <em>Orange Citrus Detox</em> (60,22%).</td>
+            <td>Mantener y focalizar promociones.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Comportamiento Detallado de los 20 Productos (S0 Auditado)</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th class="num">Lista (BDT)</th>
+            <th class="num">Efectivo (BDT)</th>
+            <th class="num">Unidades</th>
+            <th class="num">COGS Unit.</th>
+            <th class="num">Margen Lista</th>
+            <th class="num">Margen Efectivo</th>
+            <th class="num">Ganancia Bruta (BDT)</th>
+            <th>Tramo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Pure Mango Splash</td><td>Fresh Juices</td><td class="num">180,00</td><td class="num">160,00</td><td class="num">249.353</td><td class="num">51,92</td><td class="num">71,16 %</td><td class="num">67,55 %</td><td class="num">26.950.072,24</td><td><span class="badge b-green">&gt;=60%</span></td></tr>
+          <tr><td>2</td><td>Watermelon Cooler</td><td>Fresh Juices</td><td class="num">150,00</td><td class="num">150,00</td><td class="num">250.602</td><td class="num">44,28</td><td class="num">70,48 %</td><td class="num">70,48 %</td><td class="num">26.493.643,44</td><td><span class="badge b-green">&gt;=60%</span></td></tr>
+          <tr><td>3</td><td>Orange Citrus Detox</td><td>Fresh Juices</td><td class="num">200,00</td><td class="num">180,00</td><td class="num">249.013</td><td class="num">79,56</td><td class="num">60,22 %</td><td class="num">55,80 %</td><td class="num">25.010.865,72</td><td><span class="badge b-green">&gt;=60%</span></td></tr>
+          <tr><td>4</td><td>Green Apple Delight</td><td>Fresh Juices</td><td class="num">220,00</td><td class="num">220,00</td><td class="num">249.623</td><td class="num">108,62</td><td class="num">50,63 %</td><td class="num">50,63 %</td><td class="num">27.803.009,74</td><td><span class="badge b-amber">45-60%</span></td></tr>
+          <tr><td>5</td><td>Avocado Banana Energy</td><td>Smoothies</td><td class="num">280,00</td><td class="num">250,00</td><td class="num">249.740</td><td class="num">141,80</td><td class="num">49,36 %</td><td class="num">43,28 %</td><td class="num">27.021.868,00</td><td><span class="badge b-amber">45-60%</span></td></tr>
+          <tr><td>6</td><td>Berry Blast Smoothie</td><td>Smoothies</td><td class="num">300,00</td><td class="num">270,00</td><td class="num">249.858</td><td class="num">149,32</td><td class="num">50,23 %</td><td class="num">44,70 %</td><td class="num">30.152.863,44</td><td><span class="badge b-amber">45-60%</span></td></tr>
+          <tr><td>7</td><td>Tropical Mango Smoothie</td><td>Smoothies</td><td class="num">250,00</td><td class="num">250,00</td><td class="num">250.621</td><td class="num">101,88</td><td class="num">59,25 %</td><td class="num">59,25 %</td><td class="num">37.121.982,52</td><td><span class="badge b-amber">45-60%</span></td></tr>
+          <tr><td>8</td><td>Green Detox Smoothie</td><td>Smoothies</td><td class="num">260,00</td><td class="num">260,00</td><td class="num">249.841</td><td class="num">142,04</td><td class="num">45,37 %</td><td class="num">45,37 %</td><td class="num">29.471.244,36</td><td><span class="badge b-amber">45-60%</span></td></tr>
+          <tr><td>9</td><td>Classic Chocolate Shake</td><td>Milkshakes</td><td class="num">220,00</td><td class="num">220,00</td><td class="num">249.667</td><td class="num">123,50</td><td class="num">43,86 %</td><td class="num">43,86 %</td><td class="num">24.092.865,50</td><td><span class="badge b-red">&lt;45%</span></td></tr>
+          <tr><td>10</td><td>Vanilla Bean Milkshake</td><td>Milkshakes</td><td class="num">200,00</td><td class="num">180,00</td><td class="num">248.416</td><td class="num">99,50</td><td class="num">50,25 %</td><td class="num">44,72 %</td><td class="num">19.997.488,00</td><td><span class="badge b-amber">45-60%</span></td></tr>
+          <tr><td>11</td><td>Strawberry Cream Shake</td><td>Milkshakes</td><td class="num">240,00</td><td class="num">240,00</td><td class="num">248.870</td><td class="num">145,84</td><td class="num">39,23 %</td><td class="num">39,23 %</td><td class="num">23.433.599,20</td><td><span class="badge b-red">&lt;45%</span></td></tr>
+          <tr><td>12</td><td>Oreo Crunch Shake</td><td>Milkshakes</td><td class="num">250,00</td><td class="num">230,00</td><td class="num">249.393</td><td class="num">124,00</td><td class="num">50,40 %</td><td class="num">46,09 %</td><td class="num">26.435.658,00</td><td><span class="badge b-amber">45-60%</span></td></tr>
+          <tr><td>13</td><td>Virgin Mojito</td><td>Mocktails</td><td class="num">160,00</td><td class="num">160,00</td><td class="num">250.110</td><td class="num">53,80</td><td class="num">66,38 %</td><td class="num">66,38 %</td><td class="num">26.561.682,00</td><td><span class="badge b-green">&gt;=60%</span></td></tr>
+          <tr><td>14</td><td>Blue Lagoon Mocktail</td><td>Mocktails</td><td class="num">180,00</td><td class="num">160,00</td><td class="num">249.804</td><td class="num">56,31</td><td class="num">68,72 %</td><td class="num">64,81 %</td><td class="num">25.902.176,76</td><td><span class="badge b-green">&gt;=60%</span></td></tr>
+          <tr><td>15</td><td>Sunrise Citrus Fizz</td><td>Mocktails</td><td class="num">190,00</td><td class="num">190,00</td><td class="num">249.903</td><td class="num">85,07</td><td class="num">55,23 %</td><td class="num">55,23 %</td><td class="num">26.222.321,79</td><td><span class="badge b-amber">45-60%</span></td></tr>
+          <tr><td>16</td><td>Pina Colada Mocktail</td><td>Mocktails</td><td class="num">220,00</td><td class="num">220,00</td><td class="num">250.788</td><td class="num">71,54</td><td class="num">67,48 %</td><td class="num">67,48 %</td><td class="num">37.231.986,48</td><td><span class="badge b-green">&gt;=60%</span></td></tr>
+          <tr><td>17</td><td>Grilled Chicken Sandwich</td><td>Healthy Snacks</td><td class="num">250,00</td><td class="num">250,00</td><td class="num">250.952</td><td class="num">110,20</td><td class="num">55,92 %</td><td class="num">55,92 %</td><td class="num">35.083.089,60</td><td><span class="badge b-amber">45-60%</span></td></tr>
+          <tr><td>18</td><td>Club Sandwich Deluxe</td><td>Healthy Snacks</td><td class="num">300,00</td><td class="num">280,00</td><td class="num">249.542</td><td class="num">178,11</td><td class="num">40,63 %</td><td class="num">36,39 %</td><td class="num">25.425.834,38</td><td><span class="badge b-red">&lt;45%</span></td></tr>
+          <tr><td>19</td><td>Exotic Fruit Bowl</td><td>Healthy Snacks</td><td class="num">200,00</td><td class="num">200,00</td><td class="num">250.016</td><td class="num">70,72</td><td class="num">64,64 %</td><td class="num">64,64 %</td><td class="num">32.322.068,48</td><td><span class="badge b-green">&gt;=60%</span></td></tr>
+          <tr><td>20</td><td>Caesar Salad with Chicken</td><td>Healthy Snacks</td><td class="num">320,00</td><td class="num">290,00</td><td class="num">249.265</td><td class="num">162,35</td><td class="num">49,27 %</td><td class="num">44,02 %</td><td class="num">31.818.677,25</td><td><span class="badge b-amber">45-60%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

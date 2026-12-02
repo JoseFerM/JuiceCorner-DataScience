@@ -51,21 +51,14 @@ print(f"   Productos:      {len(products):>12,}")
 print(f"   Ingredientes:   {len(ingredients):>12,}")
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 2. CÁLCULO DEL COSTO UNITARIO POR PRODUCTO (desde ingredientes)
+# 2. COSTO UNITARIO AUDITADO POR PRODUCTO (desde productos_oficiales_s0.csv)
 # ─────────────────────────────────────────────────────────────────────────────
-print("\n💰 Calculando costo unitario por producto (receta de ingredientes)...")
+print("\n💰 Cargando costo unitario auditado por producto (COGS = ingredientes + 12% merma + empaque)...")
 
-# Unir product_ingredients con ingredients para obtener cost_per_unit
-pi = prod_ing.merge(ingredients[['id', 'cost_per_unit']], 
-                     left_on='ingredient_id', right_on='id', 
-                     suffixes=('', '_ing'))
-
-# Costo por ingrediente en la receta = quantity * cost_per_unit
-pi['costo_ingrediente'] = pi['quantity'] * pi['cost_per_unit']
-
-# Costo total unitario por producto = suma de costos de ingredientes
-costo_producto = pi.groupby('product_id')['costo_ingrediente'].sum().reset_index()
-costo_producto.columns = ['product_id', 'costo_unitario']
+prod_oficiales = pd.read_csv('resultados_modelizacion/productos_oficiales_s0.csv')
+costo_producto = prod_oficiales[['product_id', 'cogs_unitario_bdt']].rename(
+    columns={'cogs_unitario_bdt': 'costo_unitario'}
+)
 
 # Unir con productos
 products = products.merge(costo_producto, left_on='id', right_on='product_id', how='left')
@@ -424,7 +417,7 @@ print(f"  {'Volumen total (unidades)':<45} {vol_total:>15,.0f} {vol_total:>15,.0
 print(f"  {'Costo de descuentos (BDT)':<45} {desc_total_e1:>15,.0f} {total_desc_e2:>15,.0f} {'(por resolver)':>15}")
 print(f"  {'% Descuento s/ subtotal':<45} {desc_total_e1/subtotal_neto*100:>14.2f}% {total_desc_e2/subtotal_e2*100:>14.2f}% {'≤ 5.00%':>15}")
 print(f"  {'Margen contribución (BDT)':<45} {margen_post_cupon_e1:>15,.0f} {total_margen_e2:>15,.0f} {'(por resolver)':>15}")
-print(f"  {'% Margen global':<45} {margen_post_cupon_e1/total_ingreso_e1*100:>14.2f}% {total_margen_e2/total_ingreso_e2*100:>14.2f}% {'≥ 62.00%':>15}")
+print(f"  {'% Margen global':<45} {margen_post_cupon_e1/total_ingreso_e1*100:>14.2f}% {total_margen_e2/total_ingreso_e2*100:>14.2f}% {'≥ 50.50%':>15}")
 print(f"  {'Ahorro vs E1 (BDT)':<45} {'—':>15} {(desc_total_e1 - total_desc_e2):>15,.0f} {'(por resolver)':>15}")
 
 # ─────────────────────────────────────────────────────────────────────────────

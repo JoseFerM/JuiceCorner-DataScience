@@ -3,8 +3,8 @@
 Dep. Variable:                   ln_Q   R-squared:                       0.369
 Model:                            OLS   Adj. R-squared:                  0.369
 Method:                 Least Squares   F-statistic:                     1896.
-Date:                Sun, 22 Nov 2026   Prob (F-statistic):               0.00
-Time:                        21:25:34   Log-Likelihood:                 11706.
+Date:                Tue, 01 Dec 2026   Prob (F-statistic):               0.00
+Time:                        20:45:37   Log-Likelihood:                 11706.
 No. Observations:               19440   AIC:                        -2.340e+04
 Df Residuals:                   19433   BIC:                        -2.334e+04
 Df Model:                           6                                         
@@ -36,8 +36,8 @@ Notes:
 Dep. Variable:                   ln_Q   R-squared:                       0.369
 Model:                            OLS   Adj. R-squared:                  0.369
 Method:                 Least Squares   F-statistic:                     1874.
-Date:                Sun, 22 Nov 2026   Prob (F-statistic):               0.00
-Time:                        21:25:34   Log-Likelihood:                 11706.
+Date:                Tue, 01 Dec 2026   Prob (F-statistic):               0.00
+Time:                        20:45:37   Log-Likelihood:                 11706.
 No. Observations:               19440   AIC:                        -2.340e+04
 Df Residuals:                   19433   BIC:                        -2.334e+04
 Df Model:                           6                                         

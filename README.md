@@ -121,22 +121,23 @@ Diseñar, mediante un modelo de análisis y simulación de escenarios, una polí
 
 ### Fase 3: Análisis Estadístico e Inferencia en R (OE3 - Completada)
 - **Homogeneidad de Demanda:** ANOVA ($F = 0,70, p = 0,819$) y Kruskal-Wallis ($p = 0,908$) descartan diferencias de venta entre productos. Coeficiente $V$ de Cramér entre 0,0025 y 0,0077 demuestra que la mezcla es independiente de sucursal, canal o fecha.
-- **Concentración del Desgaste Promocional:** Con el COGS real auditado de Etapa 1, la mayor parte del gasto en descuentos de línea se concentra en productos fuera del Tramo 3 (margen a lista `< 60 %`), erosionando la rentabilidad sin justificación de demanda.
+- **Concentración del Desgaste Promocional:** Con el COGS real auditado de Etapa 1, el **71,4 % del descuento de línea** (37,41 millones de BDT) se concentra en los 6 productos con descuento fuera del Tramo 3 (margen a lista `< 60 %`), erosionando la rentabilidad sin justificación de demanda.
 - **Infracción de Cupones:** 94,4 % de órdenes de `EID50` fuera de vigencia; 18,7 % de `VIP100` bajo el monto mínimo; y destrucción de 68 BDT de margen neto por orden con cupón.
+- **Entregables en R:** [`Fase3_Analisis_Estadistico_JuiceCorner.Rmd`](Docs/02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.Rmd) y reporte interactivo [`Fase3_Analisis_Estadistico_JuiceCorner.html`](Docs/02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.html).
 
-### Fase 4: Modelización Econométrica MCO, Elasticidades y Sensibilidad (OE4 / OE5 - Completada)
-- **Estimación Econométrica OLS con Errores Robustos White HC1:** Modelo log-lineal estimado sobre panel de 19.440 observaciones en Python (`modelizacion_mco.py`).
+### Fase 4: Modelización Econométrica MCO, Elasticidades y Sensibilidad (OE4 / OE5 - Completada y Recalibrada)
+- **Estimación Econométrica OLS con Errores Robustos White HC1:** Modelo log-lineal estimado sobre panel de 19.440 observaciones en Python ([`modelizacion_mco.py`](modelizacion_mco.py)) ya integrado con el COGS auditado de Etapa 1 (`productos_oficiales_s0.csv`).
 - **Elasticidad-Precio Confirmada ($\beta_1 = -0.0792$, $p < 0.001$):** Demanda altamente inelástica que garantiza margen de maniobra para retirar subsidios sin pérdida de clientes.
 - **Canal Delivery como Motor ($\delta_1 = +0.2009$):** Aporta un +22,3 % más volumen comercial que salón presencial.
-- **Análisis de Sensibilidad de Quiebre (7,70 %):** La demanda total tendría que contraerse más de un 7,70 % (384.644 unidades) para que la reasignación moderada (E2) deje de generar ahorro neto frente a la línea base E1.
-- **Visualizador y Reporte Autónomo:** Integrado en [`index.html`](index.html) y [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html).
+- **Análisis de Sensibilidad de Quiebre (9,40 %):** Con los márgenes auditados de Etapa 1, la demanda total tendría que contraerse más de un **9,40 %** (469.332 unidades) para que la reasignación moderada (E2) deje de generar ahorro neto frente a la línea base E1.
+- **Visualizador y Reporte Autónomo:** Integrado en [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) e [`index.html`](index.html).
 
 ### Etapa 1: Base Financiera al Detalle (OE1 / OE6 - Completada)
 - **Auditoría de insumos:** 20/20 insumos originales coinciden con las OC; 18 validados y 2 berries corregidos (Strawberries 350 BDT/kg; Blueberries 950 BDT/kg como pulpa B2B). Catálogo de 45 insumos con fuente y nivel de evidencia A/B/C.
-- **COGS oficial:** 20 recetas cerradas con 12 % de merma fresca y empaque 7/12 BDT; COGS real **524.455.543 BDT**; margen bruto pre-cupón **51,84 %** y post-cupón **49,41 %** del subtotal neto.
+- **COGS oficial:** 20 recetas cerradas con 12 % de merma fresca y empaque 7/12 BDT; COGS real **524.455.543 BDT**; margen bruto pre-cupón **51,84 %** y post-cupón **49,41 %** del subtotal neto (**50,64 %** de ventas netas).
 - **Estado de resultados $S_0$:** ventas netas **1.062.541.147 BDT**; OPEX 26 % (16 + 2 + 2 + 6); EBIT **261.824.905 BDT** (24,64 % de ventas netas); punto de equilibrio **545.523.532 BDT / 2.564.697 unidades**.
-- **Meta $S_1$:** descuentos ≤5,00 %; margen bruto post-cupón ≥50,50 %; EBIT ≥25,00 %; 0 productos <45 % en promoción.
-- **Entregables:** [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) (hojas `products`, `ingredients`, `Estado_Resultados`, `Supuestos`), [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md), [`ETAPA1_PASO1_AUDITORIA_INSUMOS.md`](Docs/05_Finanzas_y_Marketing/ETAPA1_PASO1_AUDITORIA_INSUMOS.md) y tablas en [`resultados_modelizacion/`](resultados_modelizacion/).
+- **Meta $S_1$:** descuentos ≤5,00 %; margen bruto post-cupón ≥50,50 % s/ subtotal neto (≥51,75 % s/ ventas netas); EBIT ≥25,00 %; 0 productos <45 % en promoción.
+- **Scripts y Entregables:** [`auditar_insumos_etapa1.py`](auditar_insumos_etapa1.py), [`generar_costos_bangladesh.py`](generar_costos_bangladesh.py), [`calcular_estado_resultados.py`](calcular_estado_resultados.py), [`actualizar_excel_finanzas.py`](actualizar_excel_finanzas.py), [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) (hojas `products`, `ingredients`, `Estado_Resultados`, `Supuestos`), [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md), [`ETAPA1_PASO1_AUDITORIA_INSUMOS.md`](Docs/05_Finanzas_y_Marketing/ETAPA1_PASO1_AUDITORIA_INSUMOS.md) y tablas en [`resultados_modelizacion/`](resultados_modelizacion/).
 
 ---
 
@@ -177,7 +178,7 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
 ```
 
 ### Funcionalidades de la Plataforma:
-- **Modelización Econométrica MCO (Fase 4 & 5):** Módulo interactivo con estimación de demanda log-lineal, elasticidad-precio (β₁ = -0.0792), simulación de 3 escenarios (E1, E2 y E3 LP), matriz de dispersión de 20 productos, análisis de sensibilidad (umbral 7.70%) y gráficos Chart.js.
+- **Modelización Econométrica MCO (Fase 4 & 5):** Módulo interactivo con estimación de demanda log-lineal, elasticidad-precio (β₁ = -0.0792), simulación de 3 escenarios (E1, E2 y E3 LP), matriz de dispersión de 20 productos, análisis de sensibilidad (umbral **9.40%** en el modelo recalibrado [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html); [`index.html`](index.html) conserva la vista de la base previa) y gráficos Chart.js.
 - **Diccionario de Tablas Completo (28 Tablas):** Especificación campo a campo de las 19 tablas del OLTP y las 9 tablas del Data Warehouse.
 - **Laboratorio y Gráficos SQL:** Consultas analíticas predefinidas para validar ventas por mes, ranking de productos y cuadres contables.
 - **Cadenas de Conexión:** Snippets listos para conectar Excel, Power BI, Python (pyodbc, SQLAlchemy) y Node.js.
@@ -277,17 +278,17 @@ Donde:
 2. **Homocedasticidad (Breusch-Pagan, $p = 0.014$):** Se detectó heterocedasticidad leve, corregida exhaustivamente con matriz de covarianzas robusta **White HC1**.
 3. **Multicolinealidad (VIF Máximo = 2.73):** Todos los factores VIF están muy por debajo de 5, confirmando ortogonalidad entre regresores.
 
-### Simulación de Escenarios y Análisis de Sensibilidad
-> **Nota de base:** esta tabla conserva la línea base del modelo MCO original (COGS del dataset). La base financiera oficial de Etapa 1 es **51,84 % pre-cupón / 49,41 % post-cupón**; la tabla se recalibrará con el COGS auditado en Fase 5.
+### Simulación de Escenarios y Análisis de Sensibilidad (Recalibrada con COGS Auditado Etapa 1)
+> **Nota de integración:** [`modelizacion_mco.py`](modelizacion_mco.py) y [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) consumen directamente el COGS unitario oficial de Etapa 1 ([`productos_oficiales_s0.csv`](resultados_modelizacion/productos_oficiales_s0.csv): ingredientes + 12 % de merma en frescos + empaque). Las elasticidades OLS permanecen invariantes porque dependen únicamente de precios y cantidades.
 
-| Escenario | Costo Descuentos (% Subtotal) | Margen Contribución Global (%) | Total Descuentos (BDT) | Margen Semestral (BDT) | Ahorro vs E1 (BDT) |
+| Escenario | Costo Descuentos | Margen Contribución Post-Cupón (%) | Total Descuentos (BDT) | Margen Semestral (BDT) | Ahorro vs E1 (BDT) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **E1 — Línea Base Actual (S₀)** | **7.24%** | **58.64%** | 78.843.704 | 638.568.440 | 0 BDT (Ref.) |
-| **E2 — Reasignación Moderada** | **2.26%** *(2.24% s/ lista)* | **61.25%** *(62.47% pre-cupón)* | 25.538.812 | 691.873.332 | **+53.304.892 BDT** |
-| **E3 — Meta Optimizada LP (Fase 5)** | **≤ 5.00%** | **≥ 51.75%** *(post-cupón; piso 50.50%)* | ≤ 54.450.427 | Ahorro ≥ 24,39M BDT | **Resolución con PuLP** |
+| **E1 — Línea Base Actual (S₀)** | **7.24%** *(s/ subtotal neto)* | **49.41%** *(50.64% s/ ventas netas; 51.84% pre-cupón)* | 78.843.704 | 538.085.603 | 0 BDT (Ref.) |
+| **E2 — Reasignación Moderada** | **2.02%** *(s/ lista; 2.04% s/ subtotal E2)* | **52.46%** *(53.67% pre-cupón)* | 23.046.530 | 593.882.777 | **+55.797.174 BDT** |
+| **E3 — Meta Optimizada LP (Fase 5)** | **≤ 5.00%** *(s/ subtotal neto)* | **≥ 50.50%** *(s/ subtotal neto; ≥ 51.75% s/ ventas netas)* | ≤ 54.450.427 | Ahorro ≥ 24,39M BDT | **Resolución con PuLP** |
 
 > [!TIP]
-> **Umbral de Quiebre de Equilibrio (7.70%):** En el análisis de sensibilidad, la demanda total tendría que contraerse más de un **7.70%** (pérdida de 384.644 unidades) para que el Escenario E2 deje de ser superior a la línea base E1. Dado que la elasticidad-precio estimada es $\beta_1 = -0.0792$, la caída real esperada es menor a **0.5%**, asegurando la viabilidad comercial y financiera de la reasignación.
+> **Umbral de Quiebre de Equilibrio (9.40%):** En el análisis de sensibilidad recalibrado con el COGS auditado de Etapa 1, la demanda total tendría que contraerse más de un **9.40%** (pérdida de 469.332 unidades) para que el Escenario E2 deje de ser superior a la línea base E1. Dado que la elasticidad-precio estimada es $\beta_1 = -0.0792$, la caída real esperada es menor a **0.5%**, asegurando la viabilidad comercial y financiera de la reasignación.
 
 ### Artefactos de la Fase de Modelización
 - Script ejecutable en Python: [`modelizacion_mco.py`](modelizacion_mco.py)
@@ -322,7 +323,11 @@ JuiceCorner-DataScience/
 ├── ejecutar_sql.bat                                  # Menú interactivo CLI para inicialización y pruebas
 ├── index.html                                        # Visualizador interactivo web (GitHub Pages)
 ├── visualizador_sql.html                             # Visualizador interactivo web v3 (copia local de estudio)
-├── modelizacion_mco.py                               # Script de estimación econométrica MCO y robustez HC1 (Python)
+├── auditar_insumos_etapa1.py                         # Etapa 1 Paso 1: auditoría de insumos vs OC y mercado Dhaka
+├── generar_costos_bangladesh.py                      # Etapa 1 Paso 2: costeo oficial (merma 12 % + empaque)
+├── calcular_estado_resultados.py                     # Etapa 1 Paso 3: estado de resultados S0 y metas S1
+├── actualizar_excel_finanzas.py                      # Etapa 1: actualización automatizada de JUICE_FIN_NOV2026.xlsx
+├── modelizacion_mco.py                               # Script MCO OLS + White HC1 recalibrado con COGS Etapa 1
 ├── reporte_modelizacion_mco.html                     # Reporte ejecutivo y analítico de la modelización MCO
 ├── resultados_modelizacion/                          # Salidas MCO (19.4k obs, coefs, E1/E2) y tablas auditadas de Etapa 1
 ├── JuiceCorner_DW.sql                                # DDL del Data Warehouse dimensional (Modelo Estrella)
