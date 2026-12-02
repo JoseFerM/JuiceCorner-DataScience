@@ -178,7 +178,7 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
 ```
 
 ### Funcionalidades de la Plataforma:
-- **Modelización Econométrica MCO (Fase 4 & 5):** Módulo interactivo con estimación de demanda log-lineal, elasticidad-precio (β₁ = -0.0792), simulación de 3 escenarios (E1, E2 y E3 LP), matriz de dispersión de 20 productos, análisis de sensibilidad (umbral **9.40%** en el modelo recalibrado [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html); [`index.html`](index.html) conserva la vista de la base previa) y gráficos Chart.js.
+- **Modelización Econométrica MCO (Fase 4 & 5):** Módulo interactivo con estimación de demanda log-lineal, elasticidad-precio (β₁ = -0.0792), simulación de 3 escenarios (E1 `538.09M BDT`, E2 `593.88M BDT` con ahorro `+55.80M BDT` y E3 LP), matriz de dispersión de 20 productos, análisis de sensibilidad (umbral **9.40%**) y gráficos Chart.js alineados con las finanzas auditadas en [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) y [`index.html`](index.html).
 - **Diccionario de Tablas Completo (28 Tablas):** Especificación campo a campo de las 19 tablas del OLTP y las 9 tablas del Data Warehouse.
 - **Laboratorio y Gráficos SQL:** Consultas analíticas predefinidas para validar ventas por mes, ranking de productos y cuadres contables.
 - **Cadenas de Conexión:** Snippets listos para conectar Excel, Power BI, Python (pyodbc, SQLAlchemy) y Node.js.
@@ -186,6 +186,7 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
 - **Despliegue en la Nube (GitHub Pages):**
   * **Visualizador Web Principal (Menú Lateral Vertical):** [https://joseferm.github.io/JuiceCorner-DataScience/](https://joseferm.github.io/JuiceCorner-DataScience/)
   * **Reporte Autónomo de Modelización MCO:** [https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html](https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html)
+  * **Explicación y Comparativa Financiera (S0 Auditado):** [https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html](https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html)
 
 ---
 
