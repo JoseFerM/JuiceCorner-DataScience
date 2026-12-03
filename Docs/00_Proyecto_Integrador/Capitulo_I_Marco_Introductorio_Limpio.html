@@ -251,11 +251,11 @@
 <li><strong>Desalineación Crítica entre Descuento y Margen por Producto:</strong>
    Existe una relación inversa entre el descuento concedido y el margen de ganancia del producto. Productos de alto margen en la carta (como <em>Blue Lagoon Mocktail</em>, con un margen a lista auditado de 68,72 % y efectivo de 64,81 %) reciben tasas de descuento de línea agresivas (11,1 %, equivalente a 4.996.080 BDT), mientras que productos de menor margen no reciben incentivo promocional alguno (0,0 %).</li>
 </ol>
-<p>La correlación de Pearson calculada entre la tasa de descuento otorgada y el margen a precio de lista resulta negativa ($r = -0,19; p = 0,415$), ratificando estadísticamente la ausencia de una regla orientada al margen a lo largo de todo el período evaluado.</p>
+<p>La correlación de Pearson calculada entre la tasa de descuento otorgada y el margen a precio de lista resulta negativa en base R ($r = -0,19; p = 0,415$) y prácticamente nula con el COGS auditado de Etapa 1 ($r = +0,0045; p = 0,985$), ratificando estadísticamente la ausencia de una regla orientada al margen a lo largo de todo el período evaluado.</p>
 <ol start="2">
 <li>
 <p><strong>Aplicación Global y Ciega de Cupones Promocionales:</strong>
-   El 38,65 % de las órdenes totales incluye un cupón de descuento. Estos cupones se deducen a nivel de canasta general sin evaluar la composición de rentabilidad de los artículos adquiridos, restando en promedio <strong>68 BDT de margen neto por pedido</strong> (generando una contribución promedio de 615 BDT en órdenes con cupón, frente a 653 BDT en órdenes sin cupón).</p>
+   El 38,65 % de las órdenes totales incluye un cupón de descuento. Estos cupones se deducen a nivel de canasta general sin evaluar la composición de rentabilidad de los artículos adquiridos, restando margen neto por pedido (contribución promedio de 512,25 BDT en órdenes con cupón frente a 554,36 BDT en órdenes sin cupón con COGS auditado; 615 vs. 653 BDT en base R previa).</p>
 </li>
 <li>
 <p><strong>Inconsistencias y Fuga de Reglas de Negocio en Cupones:</strong>
@@ -313,12 +313,12 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Pérdida de Margen por Orden con Cupón</strong></td>
-<td style="text-align: left;"><strong>-68 BDT</strong> por pedido</td>
-<td style="text-align: left;">Reducción de 653 BDT a 615 BDT por transacción</td>
+<td style="text-align: left;"><strong>-42,11 BDT</strong> (auditado) / <strong>-68 BDT</strong> (base R)</td>
+<td style="text-align: left;">Reducción de 554,36 a 512,25 BDT (653 a 615 BDT en base R)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Correlación Descuento vs. Margen ($r$)</strong></td>
-<td style="text-align: left;"><strong>$r = -0,19$</strong> ($p = 0,415$)</td>
+<td style="text-align: left;"><strong>$r = +0,0045$</strong> (auditado) / <strong>$r = -0,19$</strong> (base R)</td>
 <td style="text-align: left;">Desalineación estructural: no existe correlación positiva</td>
 </tr>
 <tr>
@@ -560,7 +560,7 @@
 </li>
 <li><strong>Homogeneidad de Demanda entre Productos:</strong><ul>
 <li>$H_{0,2}: \mu_1 = \mu_2 = \dots = \mu_{20}$ (El volumen de unidades vendidas es idéntico entre los 20 productos de la carta).</li>
-<li><em>Resultado empírico:</em> ANOVA $F = 0,695, p = 0,819$; Kruskal-Wallis $\chi^2 = 10,75, p = 0,908$. No se rechaza $H_0$; la demanda es uniforme y no sustenta descuentos diferenciales por rotación.</li>
+<li><em>Resultado empírico:</em> ANOVA $F = 0,703, p = 0,819$; Kruskal-Wallis $H = 11,45, p = 0,908$. No se rechaza $H_0$; la demanda es uniforme y no sustenta descuentos diferenciales por rotación.</li>
 </ul>
 </li>
 </ol>

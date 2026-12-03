@@ -1,13 +1,13 @@
-﻿concepto,valor_bdt,pct_subtotal_neto,pct_ventas_netas,nota
-Ventas brutas a precio de lista,1141384850.0,104.81,107.42,Precio de lista x unidades
-(-) Descuentos de linea,-52376310.0,-4.81,-4.93,Descuentos aplicados en la linea de venta
-Subtotal neto (base S0),1089008540.0,100.0,102.49,Antes de cupones
-(-) Cupones,-26467393.5,-2.43,-2.49,Cupones a nivel orden
-Ventas netas,1062541146.5,97.57,100.0,Subtotal neto - cupones
-(-) COGS real auditado,-524455543.1,-48.16,-49.36,Ingredientes + 12% merma + empaque
-Margen bruto post-cupon,538085603.4,49.41,50.64,Ventas netas - COGS
-Margen bruto pre-cupon,564552996.9,51.84,53.13,Subtotal neto - COGS
-(-) OPEX Opcion A (26%),-276260698.09,-25.37,-26.0,16% sueldos + 2% publicidad + 2% depreciacion + 6% alquiler/servicios
-EBIT (ganancia operativa neta),261824905.31,24.04,24.64,Margen bruto post-cupon - OPEX 26%
-Punto de equilibrio (BDT),545523531.99,50.09,51.34,OPEX 26% / margen de contribucion post-cupon
-Punto de equilibrio (unidades),2564696.64,,,BE BDT / precio neto promedio
+concepto,termino_financiero_excel,valor_bdt,pct_subtotal_neto,pct_ventas_netas,nota
+Ventas brutas a precio de lista,Ventas brutas a precio de lista,1141384850.0,104.81,107.42,Precio de lista x unidades
+(-) Descuentos de linea,(-) Rebajas en productos,-52376310.0,-4.81,-4.93,Descuentos aplicados en la linea de venta
+Subtotal neto (base S0),Subtotal neto (base S0),1089008540.0,100.0,102.49,Antes de cupones
+(-) Cupones,(-) Cupones,-26467393.5,-2.43,-2.49,Cupones a nivel orden
+Ventas netas,Ventas netas,1062541146.5,97.57,100.0,Subtotal neto - cupones
+(-) COGS real auditado,(-) Costo de ingredientes (total),-524455543.1,-48.16,-49.36,Ingredientes + 12% merma + empaque
+Margen bruto post-cupon,Margen bruto post-cupon (Ventas netas - Costo de ingredientes),538085603.4,49.41,50.64,Ventas netas - COGS
+Margen bruto pre-cupon,Margen bruto pre-cupon (Subtotal neto - Costo de ingredientes),564552996.9,51.84,53.13,Subtotal neto - COGS
+(-) OPEX Opcion A (26%),(-) Gastos fijos y operativos (26%),-276260698.09,-25.37,-26.0,16% sueldos + 2% publicidad + 2% depreciacion + 6% alquiler/servicios
+EBIT (ganancia operativa neta),Ganancia final del negocio,261824905.31,24.04,24.64,Margen bruto post-cupon - OPEX 26%
+Punto de equilibrio (BDT),Punto de equilibrio (BDT),545523531.99,50.09,51.34,OPEX 26% / margen de contribucion post-cupon
+Punto de equilibrio (unidades),Punto de equilibrio (unidades),2564696.64,,,BE BDT / precio neto promedio

@@ -41,5 +41,24 @@
     "margen_bruto_post_cupon_min_pct_ventas_netas": 51.75,
     "ebit_min_pct_ventas_netas": 25.0,
     "productos_bajo_45pct_en_promo": 0
+  },
+  "excel_financiero_oficial": {
+    "archivo": "Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx",
+    "hojas": [
+      "products",
+      "ingredients",
+      "Estado_Resultados",
+      "Supuestos"
+    ],
+    "equivalencia_terminos": {
+      "Precio de carta": "precio_lista_bdt",
+      "Costo de ingredientes (unitario)": "cogs_unitario_bdt",
+      "Rebajas en productos": "descuento_linea_bdt",
+      "Costo de ingredientes (total)": "cogs_total_bdt",
+      "Gastos fijos y operativos (26%)": "opex_26pct_bdt",
+      "Ganancia final del negocio": "ebit_bdt",
+      "Situacion actual": "S0 (base 162 dias)",
+      "Meta": "S1 (politica objetivo)"
+    }
   }
 }

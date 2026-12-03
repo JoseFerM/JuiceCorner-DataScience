@@ -226,9 +226,9 @@ La presentación estratégica ejecutiva (24 diapositivas) y la hoja `products` d
 - [x] **Etapa 1 — Paso 1:** auditoría de los 20 insumos originales contra OC; 20/20 coinciden; 2 berries corregidos; catálogo de 45 insumos con fuente y nivel de evidencia.
 - [x] **Etapa 1 — Paso 2:** las 20 recetas cerradas con el catálogo auditado; COGS unitario oficial con 12 % de merma y empaque 7/12 BDT; tramos <45 / 45–60 / ≥60 %.
 - [x] **Etapa 1 — Paso 3:** estado de resultados $S_0$ con ventas reales; OPEX Opción A (26 %); EBIT; punto de equilibrio; meta $S_1$; Excel actualizado (`products`, `ingredients`, `Estado_Resultados`, `Supuestos`).
-- [ ] **Fase 5 — Optimización LP:** alimentar la función objetivo de PuLP con el COGS auditado y la restricción de descuentos ≤5,00 %.
+- [x] **Fase 5 — Optimización LP:** ejecutada sobre `base_oficial/` en [`optimizacion_lp_e3.py`](../../optimizacion_lp_e3.py) y [`propuesta_optimizacion_lp_e3.html`](../../propuesta_optimizacion_lp_e3.html) (`2,77 %` desc. ≤ 5,00 %, `51,96 %` post-cupón s/ subtotal, `52,76 %` s/ VN y `EBIT 26,76 % = 297,03M BDT`).
 - [ ] **Simulación estacional de compras:** Karwan Bazar / temporada de mango Rajshahi.
 - [x] **README actualizado:** línea base 51,84 % pre-cupón / 49,41 % post-cupón; meta 50,50 % post-cupón / EBIT ≥25,00 %; KPI, hipótesis y nota de escenarios.
-- [ ] **Capítulos y presentaciones:** reemplazar la línea base antigua (61,07 % / 60,10 %) por 51,84 % / 49,41 % y la meta 62,00 % por 50,50 % post-cupón / EBIT ≥25,00 %.
+- [x] **Capítulos y presentaciones:** [`Juice_Corner_Marketing_y_Descuentos.pptx`](./Juice_Corner_Marketing_y_Descuentos.pptx) (24 láminas + gráficos XML embebidos) y el *Informe Consolidado* actualizados al COGS auditado Etapa 1 (51,84 % pre-cupón / 49,41 % s/ subtotal neto y 50,64 % s/ ventas netas post-cupón; meta S1 ≤ 5,00 % descuentos, ≥ 50,50 % post-cupón s/ subtotal neto y EBIT ≥ 25,00 %).
 
 > **Nota metodológica:** el COGS incluye ingredientes, merma y empaque; no incluye OPEX. El punto de equilibrio se calcula con el OPEX como bloque fijo de $S_0$ y el margen de contribución post-cupón. La meta $S_1$ mantiene constantes volumen, precios de lista y composición de la carta, tal como exige el diseño de la investigación.

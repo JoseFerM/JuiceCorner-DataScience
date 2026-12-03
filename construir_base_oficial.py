@@ -27,6 +27,23 @@ RES_DIR = ROOT / "resultados_modelizacion"
 BASE_DIR = ROOT / "base_oficial"
 AUDIT_DIR = BASE_DIR / "auditoria"
 
+EXCEL_FIN_PATH = ROOT / "Docs" / "05_Finanzas_y_Marketing" / "JUICE_FIN_NOV2026.xlsx"
+
+TERMINOS_EXCEL_ER = {
+    "Ventas brutas a precio de lista": "Ventas brutas a precio de lista",
+    "(-) Descuentos de linea": "(-) Rebajas en productos",
+    "Subtotal neto (base S0)": "Subtotal neto (base S0)",
+    "(-) Cupones": "(-) Cupones",
+    "Ventas netas": "Ventas netas",
+    "(-) COGS real auditado": "(-) Costo de ingredientes (total)",
+    "Margen bruto post-cupon": "Margen bruto post-cupon (Ventas netas - Costo de ingredientes)",
+    "Margen bruto pre-cupon": "Margen bruto pre-cupon (Subtotal neto - Costo de ingredientes)",
+    "(-) OPEX Opcion A (26%)": "(-) Gastos fijos y operativos (26%)",
+    "EBIT (ganancia operativa neta)": "Ganancia final del negocio",
+    "Punto de equilibrio (BDT)": "Punto de equilibrio (BDT)",
+    "Punto de equilibrio (unidades)": "Punto de equilibrio (unidades)",
+}
+
 ETAPA1_SCRIPTS = [
     "auditar_insumos_etapa1.py",
     "generar_costos_bangladesh.py",
@@ -76,6 +93,16 @@ def sincronizar_archivos() -> None:
         if not src.exists():
             raise FileNotFoundError(f"Falta respaldo de auditoria en resultados_modelizacion/: {src}")
         shutil.copy2(src, AUDIT_DIR / name)
+
+    # Enriquecer 05_estado_resultados_s0.csv con la nomenclatura exacta de JUICE_FIN_NOV2026.xlsx
+    er_path = BASE_DIR / "05_estado_resultados_s0.csv"
+    er_df = pd.read_csv(er_path)
+    er_df.insert(
+        1,
+        "termino_financiero_excel",
+        er_df["concepto"].map(TERMINOS_EXCEL_ER).fillna(er_df["concepto"]),
+    )
+    er_df.to_csv(er_path, index=False)
 
 
 def construir_tabla_optimizacion_lp() -> pd.DataFrame:
@@ -206,6 +233,20 @@ def construir_resumen_json(lp_df: pd.DataFrame) -> None:
             "ebit_min_pct_ventas_netas": 25.00,
             "productos_bajo_45pct_en_promo": 0,
         },
+        "excel_financiero_oficial": {
+            "archivo": "Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx",
+            "hojas": ["products", "ingredients", "Estado_Resultados", "Supuestos"],
+            "equivalencia_terminos": {
+                "Precio de carta": "precio_lista_bdt",
+                "Costo de ingredientes (unitario)": "cogs_unitario_bdt",
+                "Rebajas en productos": "descuento_linea_bdt",
+                "Costo de ingredientes (total)": "cogs_total_bdt",
+                "Gastos fijos y operativos (26%)": "opex_26pct_bdt",
+                "Ganancia final del negocio": "ebit_bdt",
+                "Situacion actual": "S0 (base 162 dias)",
+                "Meta": "S1 (politica objetivo)",
+            },
+        },
     }
 
     with open(BASE_DIR / "base_financiera_auditada.json", "w", encoding="utf-8") as fh:
@@ -249,6 +290,28 @@ def validar_integridad() -> None:
         f"Descuadre Subtotal S0 ({sub_s0}) vs Estado Resultados ({sub_er})"
     )
 
+    if EXCEL_FIN_PATH.exists():
+        try:
+            import openpyxl
+
+            wb = openpyxl.load_workbook(EXCEL_FIN_PATH, data_only=True)
+            ws_er = wb["Estado_Resultados"]
+            excel_vals = {
+                ws_er.cell(r, 1).value: ws_er.cell(r, 2).value
+                for r in range(5, 15)
+                if ws_er.cell(r, 1).value is not None
+            }
+            ganancia_excel = float(excel_vals["Ganancia final del negocio"])
+            ebit_csv = float(er.loc["EBIT (ganancia operativa neta)", "valor_bdt"])
+            assert abs(ganancia_excel - ebit_csv) <= 1.0, (
+                f"Descuadre Ganancia final Excel ({ganancia_excel}) vs EBIT CSV ({ebit_csv})"
+            )
+            excel_ok = True
+        except ImportError:
+            excel_ok = False
+    else:
+        excel_ok = False
+
     print("OK - Validacion de integridad superada:")
     print(f"  - Insumos catalogados: {len(insumos)} (IDs 1..45)")
     print(f"  - Lineas de receta: {len(recetas)} para {len(costos)} productos")
@@ -256,6 +319,7 @@ def validar_integridad() -> None:
     print(f"  - Unidades S0: {int(s0['unidades'].sum()):,}")
     print(f"  - Subtotal neto S0: {sub_s0:,.2f} BDT")
     print(f"  - COGS total S0: {cogs_total_s0:,.2f} BDT")
+    print(f"  - Cuadre con JUICE_FIN_NOV2026.xlsx: {'OK (exacto)' if excel_ok else 'Omitido'}")
 
 
 def main() -> None:

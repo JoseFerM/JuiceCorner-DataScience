@@ -147,22 +147,20 @@ El primer día (11-ene) empieza a las 08:00 y el último (21-jun) termina a las 
 
 # Construcción de variables
 
-## Costo y margen por producto
+## Costo y margen por producto (COGS auditado Etapa 1)
 
-El costo unitario sale de la receta (`product_ingredients`) por el costo del insumo (`ingredients`). Se verifica que las unidades de receta e insumo coincidan.
+El costo unitario oficial (`cogs_unitario_bdt`) proviene de la auditoría de insumos de la Etapa 1 (`resultados_modelizacion/productos_oficiales_s0.csv`), que incorpora ingredientes verificados en Dhaka, 12 % de merma en frutas/verduras frescas y empaque mayorista (7 BDT bebidas / 12 BDT comida).
 
 ```{r costos}
-receta <- merge(product_ingredients,
-                ingredients[, .(ingredient_id = id, cost_per_unit, unit_ing = unit)],
-                by = "ingredient_id")
-stopifnot(all(receta$unit == receta$unit_ing))      # unidades consistentes
-receta[, costo_ing := quantity * cost_per_unit]
-prod_cost <- receta[, .(unit_cost = sum(costo_ing)), by = product_id]
+prod_etapa1 <- fread("../../resultados_modelizacion/productos_oficiales_s0.csv")
 
 prod <- merge(products[, .(product_id = id, product = name, category_id,
-                           list_price = price, discounted_price)], prod_cost, by = "product_id")
+                           list_price = price, discounted_price)],
+              prod_etapa1[, .(product_id, unit_cost = cogs_unitario_bdt)],
+              by = "product_id")
 prod <- merge(prod, categories[, .(category_id = id, category = name)], by = "category_id")
 prod[, list_margin := 1 - unit_cost / list_price]
+prod_cost <- prod[, .(product_id, unit_cost)]
 ```
 
 ## Ventas por producto
@@ -225,9 +223,9 @@ kpi <- tibble(
   Indicador = c("Órdenes", "Líneas de pedido", "Unidades vendidas",
                 "Ventas a precio de lista (BDT)", "Ventas netas de descuento de línea (BDT)",
                 "Descuento de línea (BDT)", "Descuento por cupón (BDT)",
-                "Costo de ingredientes (BDT)",
-                "Margen de contribución global (antes de cupón)",
-                "Margen de contribución global (después de cupón)",
+                "COGS real auditado Etapa 1 (BDT)",
+                "Margen bruto global pre-cupón (s/ subtotal neto)",
+                "Margen bruto global post-cupón (s/ ventas netas)",
                 "Costo de descuentos / subtotal neto (definición Fase 1)",
                 "Costo de descuentos / ventas a precio de lista",
                 "Órdenes con cupón"),
@@ -243,8 +241,8 @@ kable(kpi, align = c("l", "r"))
 
 **Lectura.**
 
-- Las cifras de la Fase 1 **se confirman**: margen global 61,1 %, descuentos 7,24 % del subtotal neto y 38,65 % de órdenes con cupón.
-- **Definir el denominador importa.** El 61,1 % es el margen *antes de cupón*; incluyendo el cupón baja a ≈ 60,1 %. Y el costo de descuentos es 7,24 % sobre el subtotal neto, pero 6,91 % sobre ventas a precio de lista. Conviene fijar una sola definición para la meta SMART de "5 % o menos".
+- Las cifras de la línea base $S_0$ con el **COGS real auditado de Etapa 1** (`524.455.543 BDT`) fijan el margen bruto global **pre-cupón en 51,84 %** sobre subtotal neto (`564.552.997 BDT`), y el margen **post-cupón en 50,64 %** sobre ventas netas (`538.085.603 BDT`, equivalente a `49,41 %` s/ subtotal neto), con descuentos totales del **7,24 %** del subtotal neto (`78.843.704 BDT`) y **38,65 %** de órdenes con cupón.
+- **Definir el denominador importa.** El `51,84 %` corresponde al margen *antes de cupón* sobre subtotal neto; incluyendo el cupón baja a `50,64 %` sobre ventas netas (`49,41 %` sobre subtotal neto). Asimismo, el costo de descuentos es `7,24 %` sobre el subtotal neto y `6,91 %` sobre ventas a precio de lista. La meta $S_1$ vigente exige costo de descuentos **≤ 5,00 %** del subtotal neto y margen bruto post-cupón **≥ 51,75 %** sobre ventas netas (piso **50,50 %** sobre subtotal neto).
 
 ## Demanda, margen y descuento por producto
 
@@ -549,16 +547,16 @@ ggplot(sp, aes(list_margin, disc_rate)) +
        x = "Margen a precio de lista", y = "Tasa de descuento de línea")
 ```
 
-**Interpretación.** La correlación es **negativa pero no significativa** (r ≈ −0,19, p ≈ 0,42; ρ ≈ −0,21, p ≈ 0,37), con un intervalo bootstrap que incluye el cero. Con solo 20 productos hay poca potencia, así que lo correcto es afirmar que **no existe alineación entre descuento y margen** (la relación es nula o desfavorable), no que haya una relación inversa demostrada. Los productos con descuento tienen un margen medio a lista de ≈ 60 % frente a ≈ 69 % de los que no tienen, sin que la diferencia sea significativa (Wilcoxon p ≈ 0,16). Este es el valor de línea base del KPI "alineación descuento-margen" de la Fase 1: **r ≈ −0,19**, y la meta es que pase a positivo.
+**Interpretación.** Con el COGS auditado de Etapa 1, la correlación entre tasa de descuento y margen a precio de lista ($n = 20$) es **prácticamente nula y no significativa** ($r = +0,0045, p = 0,985$; $\rho = +0,0742, p = 0,756$; $\tau = +0,0444, p = 0,802$), con un intervalo bootstrap al 95 % que cruza ampliamente el cero ($[-0,4544 ; +0,4340]$). Los 9 productos con descuento tienen un margen medio a lista de **54,47 %** frente a **56,22 %** de los 11 sin descuento (Wilcoxon $p = 0,704$). Se confirma que **no existe alineación positiva entre descuento y margen** (meta: $r > 0$).
 
-Lo más llamativo está en la tabla anterior: en **Berry Blast Smoothie** el descuento de 30 BDT consume ≈ 39 % de su margen unitario a lista, y en **Avocado Banana Energy** ≈ 26 %, mientras que en Blue Lagoon Mocktail (margen 94 %) el mismo tipo de descuento consume ≈ 12 %.
+En la tabla de productos destacan las fugas de margen: en **Avocado Banana Energy** (margen lista `49,36 %`) el descuento de 30 BDT absorbe **21,7 %** de su margen unitario; en **Berry Blast Smoothie** (`50,23 %`) y **Vanilla Bean Milkshake** (`50,25 %`) absorbe **19,9 %**; y en **Caesar Salad with Chicken** (`49,27 %`) absorbe **19,0 %**, mientras **Blue Lagoon Mocktail** (margen lista `68,72 %`) recibe 11,1 % de descuento (`16,2 %` de su margen) y **Strawberry Cream Shake** (`39,23 %`, el menor margen de la carta) no recibe descuento alguno.
 
 ## Costo de la desalineación en BDT
 
 Se define como desalineado el descuento aplicado a productos cuyo margen a lista es inferior a un umbral. Es una **cota superior** del ahorro posible, porque supone que el volumen no cambia al retirar el descuento.
 
 ```{r desalineacion}
-umbrales <- c(0.50, 0.60, 0.70, 0.80)
+umbrales <- c(0.45, 0.50, 0.60, 0.70)
 tibble(`Umbral de margen a lista` = percent(umbrales),
        `Productos con descuento por debajo del umbral` =
          sapply(umbrales, function(u) sum(sp$disc_rate > 0 & sp$list_margin < u)),
@@ -569,7 +567,7 @@ tibble(`Umbral de margen a lista` = percent(umbrales),
   kable(align = "lrrr")
 ```
 
-Con un umbral de 70 % (usado como referencia en la sección 11), el descuento aplicado a productos poco rentables suma ≈ 42,4 millones de BDT en el periodo, unos 262 mil BDT por día.
+Con el COGS auditado de Etapa 1, los **6 productos fuera del Tramo 3** (margen a lista `< 60 %`) absorben **37.412.910 BDT** en 162 días (`71,4 %` del descuento de línea, ~231 mil BDT/día). Bajo un umbral de `< 70 %`, **8 productos** suman **47.389.250 BDT** (`90,5 %` del descuento de línea, ~293 mil BDT/día).
 
 ## ¿Hay relación entre demanda y margen?
 
@@ -581,7 +579,7 @@ cat(sprintf("Rango de unidades: %s a %s (%.2f%% de la media)\n",
             100 * (max(sp$units) - min(sp$units)) / mean(sp$units)))
 ```
 
-Aparece una correlación de rangos moderada (ρ ≈ 0,50, p ≈ 0,02), pero **no debe leerse como que los productos rentables se venden más**: las unidades solo difieren ≈ 1 % entre extremos y, como se vio en la sección 6, esas diferencias no son distinguibles del azar. Es un caso típico de un valor p pequeño sin relevancia práctica y, además, es una de varias pruebas corridas sobre los mismos datos.
+Aparece una correlación de rangos moderada no significativa ($\rho = 0,442$, $p = 0,051$), pero **no debe leerse como que los productos rentables se venden más**: las unidades solo difieren ≈ 1 % entre extremos y, como se vio en la sección 6, esas diferencias no son distinguibles del azar. Es un caso clásico sin relevancia práctica.
 
 # Cupones
 
@@ -668,7 +666,7 @@ ord[, .(`Órdenes` = .N, `% con cupón` = mean(has_coupon)), by = rango][order(r
        x = "Rango de canasta (BDT)", y = "% de órdenes con cupón")
 ```
 
-**Interpretación.** Las órdenes con cupón tienen un ticket ≈ 52 BDT mayor (≈ 5 %), significativo pero pequeño (d ≈ 0,09). Esto **no debe leerse como que el cupón haga gastar más**: la probabilidad de cupón es ≈ 40 % en toda canasta de más de 300 BDT y cae a ≈ 25 % en las de hasta 300, es decir, el cupón aparece más en canastas grandes por las reglas de monto mínimo, no porque las provoque (efecto de selección). Además, cada orden con cupón resta ≈ 68 BDT de contribución, de modo que la contribución media con cupón (≈ 615 BDT) es menor que sin él (≈ 653 BDT) pese al ticket mayor. **No hay evidencia en los datos de que el cupón aumente la venta o la desplace hacia productos de más margen** (la mezcla con y sin cupón es prácticamente igual, V < 0,01).
+**Interpretación.** Las órdenes con cupón tienen un ticket ≈ 53 BDT mayor (`1.121,4` vs. `1.068,6 BDT`, ≈ 5 %), significativo pero pequeño ($d \approx 0,09$). Esto **no debe leerse como que el cupón haga gastar más**: la probabilidad de cupón es ≈ 40 % en toda canasta de más de 300 BDT y cae a ≈ 25 % en las de hasta 300, es decir, el cupón aparece más en canastas grandes por las reglas de monto mínimo, no porque las provoque (efecto de selección). Además, cada orden con cupón descuenta en promedio **68,47 BDT**, de modo que con el COGS auditado de Etapa 1 la contribución media con cupón (**512,25 BDT**) resulta **42,12 BDT menor** que sin cupón (**554,36 BDT**) pese al ticket mayor. **No hay evidencia en los datos de que el cupón aumente la venta o la desplace hacia productos de más margen** (la mezcla con y sin cupón es prácticamente igual, $V < 0,01$).
 
 ## ¿Hay segmentos de clientes que concentren el uso de cupones?
 
@@ -747,7 +745,7 @@ kable(round(co, 3))
 cat(sprintf("\nR² = %.3f\n", summary(fit_c)$r.squared))
 ```
 
-La contribución por orden depende casi por completo de las **unidades** (≈ 133 BDT de contribución por unidad) y el **cupón** (≈ −68 BDT por orden). Sucursal y tipo de orden no tienen efecto. El R² de ≈ 0,85 no llega a 1 porque no todas las unidades dejan lo mismo: lo que falta lo explica **qué productos** lleva la orden, que es justo la palanca de la mezcla.
+La contribución por orden depende casi por completo de las **unidades** (≈ +113 BDT —exacto `112,69 BDT`— de contribución por unidad antes de cupón) y el **cupón** (`−68,00 BDT` por orden manteniendo fijas las unidades). Sucursal y tipo de orden no tienen efecto. El R² de `0,961` no llega a 1 porque no todas las unidades dejan lo mismo: lo que falta lo explica **qué productos** lleva la orden, que es justo la palanca de la mezcla.
 
 # Modelización empresarial: variables, modelo y escenarios
 
@@ -758,7 +756,7 @@ La contribución por orden depende casi por completo de las **unidades** (≈ 13
 | $u_p$ | Unidades vendidas del producto $p$ (decisión: la mezcla) |
 | $P_p$ | Precio de lista (BDT) |
 | $d_p$ | Tasa de descuento de línea del producto $p$ (decisión: la política de descuentos) |
-| $c_p$ | Costo unitario de ingredientes (receta) |
+| $c_p$ | COGS unitario auditado Etapa 1 (ingredientes + 12 % de merma + empaque) |
 | $\kappa$ | Costo de cupones como proporción de las ventas netas (se mantiene constante) |
 
 Ventas netas $V=\sum_p u_p P_p (1-d_p)$; costo $C=\sum_p u_p c_p$; cupones $K=\kappa V$.
@@ -767,19 +765,19 @@ Ventas netas $V=\sum_p u_p P_p (1-d_p)$; costo $C=\sum_p u_p c_p$; cupones $K=\k
 - **Contribución** $=V-K-C$.
 - **Margen después de cupón** $=(V-K-C)/(V-K)$.
 
-**Supuestos declarados:** (1) el volumen total de unidades se mantiene constante; (2) precios de lista y carta no cambian; (3) el cupón conserva la misma proporción de las ventas netas; (4) se mantienen los costos de ingredientes. No se supone ninguna elasticidad: se calcula el umbral de equilibrio.
+**Supuestos declarados:** (1) el volumen total de unidades se mantiene constante; (2) precios de lista y carta no cambian; (3) el cupón conserva la misma proporción de las ventas netas; (4) se mantiene el COGS unitario auditado Etapa 1. No se supone ninguna elasticidad: se calcula el umbral de equilibrio.
 
 ## Escenarios
 
 Cada escenario combina dos palancas independientes:
 
-- **Mezcla:** se traslada una fracción de las unidades de los 5 productos de menor margen (Strawberry Cream Shake, Berry Blast Smoothie, Avocado Banana Energy, Club Sandwich Deluxe y Vanilla Bean Milkshake) a partes iguales hacia los 5 de mayor margen. Actual = 0 %, Moderado = 15 %, Agresivo = 30 %.
-- **Política de descuento:** o se mantienen los descuentos actuales o se alinean con el margen, conservando el descuento solo en productos con margen a lista ≥ 70 % y retirándolo en el resto.
+- **Mezcla:** se traslada una fracción de las unidades de los 5 productos de menor margen (`Strawberry Cream Shake`, `Club Sandwich Deluxe`, `Classic Chocolate Shake`, `Green Detox Smoothie` y `Caesar Salad with Chicken`) a partes iguales hacia los 5 de mayor margen. Actual = 0 %, Moderado = 15 %, Agresivo = 30 %.
+- **Política de descuento:** o se mantienen los descuentos actuales o se alinean con el Tramo 3 de Etapa 1, conservando el descuento solo en productos con margen a lista ≥ 60 % y retirándolo en el resto.
 
 ```{r escenarios}
 base <- sp |> select(product_id, product, list_price, unit_cost, list_margin, units, disc_rate) |> arrange(product_id)
 kappa <- D_cpn / N_net
-umbral_alineado <- 0.70
+umbral_alineado <- 0.60
 disc_alineado <- ifelse(base$list_margin >= umbral_alineado, base$disc_rate, 0)
 
 evaluar <- function(u, d) {
@@ -823,16 +821,16 @@ res |>
 ```{r graf_escenarios, fig.height=5}
 res |>
   mutate(escenario = factor(escenario, levels = defs$escenario)) |>
-  ggplot(aes(escenario, margen_pre_cupon, fill = politica)) +
+  ggplot(aes(escenario, margen_post_cupon, fill = politica)) +
   geom_col(position = position_dodge(width = 0.8), width = 0.7) +
-  geom_text(aes(label = percent(margen_pre_cupon, accuracy = 0.1)),
+  geom_text(aes(label = percent(margen_post_cupon, accuracy = 0.01)),
             position = position_dodge(width = 0.8), vjust = -0.4, size = 3.4) +
-  geom_hline(yintercept = 0.64, linetype = "dashed") +
-  annotate("text", x = 0.55, y = 0.645, label = "Meta Fase 1: 64 %", hjust = 0, size = 3.3) +
-  scale_y_continuous(labels = percent, limits = c(0, 0.72)) +
+  geom_hline(yintercept = 0.5175, linetype = "dashed") +
+  annotate("text", x = 0.55, y = 0.522, label = "Meta S1: 51,75 % post-cupón", hjust = 0, size = 3.3) +
+  scale_y_continuous(labels = percent, limits = c(0, 0.60)) +
   scale_fill_manual(values = c("#e76f51", "#2a9d8f"), name = NULL) +
-  labs(title = "Margen de contribución global por escenario (antes de cupón)",
-       x = NULL, y = "Margen") +
+  labs(title = "Margen bruto global post-cupón por escenario (s/ ventas netas)",
+       x = NULL, y = "Margen post-cupón") +
   theme(legend.position = "top")
 ```
 
@@ -844,62 +842,62 @@ sens <- bind_rows(lapply(seq_len(nrow(grid)), function(k) {
   d <- if (grid$politica[k] == "Descuentos actuales") base$disc_rate else disc_alineado
   evaluar(mover(grid$frac[k]), d) |> mutate(frac = grid$frac[k], politica = as.character(grid$politica[k]))
 }))
-ggplot(sens, aes(frac, margen_pre_cupon, colour = politica)) +
+ggplot(sens, aes(frac, margen_post_cupon, colour = politica)) +
   geom_line(linewidth = 1) + geom_point() +
-  geom_hline(yintercept = 0.64, linetype = "dashed") +
+  geom_hline(yintercept = 0.5175, linetype = "dashed") +
   scale_x_continuous(labels = percent) + scale_y_continuous(labels = percent) +
   scale_colour_manual(values = c("#e76f51", "#2a9d8f"), name = NULL) +
-  labs(title = "Margen global según la fracción de mezcla trasladada",
-       subtitle = "Línea discontinua: meta de 64 % de la Fase 1",
+  labs(title = "Margen bruto post-cupón según la fracción de mezcla trasladada",
+       subtitle = "Línea discontinua: meta S1 vigente de 51,75 % sobre ventas netas",
        x = "Fracción de unidades movida de los 5 productos de menor margen a los 5 de mayor margen",
-       y = "Margen antes de cupón") +
+       y = "Margen post-cupón") +
   theme(legend.position = "top")
 
-meta_sin <- sens |> filter(politica == "Descuentos actuales", margen_pre_cupon >= 0.64) |> slice_min(frac, n = 1)
-meta_con <- sens |> filter(politica != "Descuentos actuales", margen_pre_cupon >= 0.64) |> slice_min(frac, n = 1)
-cat(sprintf("Fracción mínima (en pasos de 5%%) para llegar a 64%%: con descuentos actuales = %s; con descuentos alineados = %s\n",
+meta_sin <- sens |> filter(politica == "Descuentos actuales", margen_post_cupon >= 0.5175) |> slice_min(frac, n = 1)
+meta_con <- sens |> filter(politica != "Descuentos actuales", margen_post_cupon >= 0.5175) |> slice_min(frac, n = 1)
+cat(sprintf("Fracción mínima (en pasos de 5%%) para llegar a 51,75%% post-cupón: con descuentos actuales = %s; con descuentos alineados = %s\n",
             percent(meta_sin$frac), percent(meta_con$frac)))
 ```
 
 ## Lectura de los escenarios
 
-- **Mezcla sola:** pasar de 61,1 % a 64 % exige mover ≈ 20–25 % de las unidades de los 5 productos de menor margen. El escenario Moderado (15 %) llega a ≈ 63,1 % y el Agresivo (30 %) a ≈ 65,1 %.
-- **Política de descuentos sola:** alinear los descuentos al margen ya sube el margen a ≈ 62,5 % y baja el costo de descuentos de 7,24 % a ≈ 3,3 % sin tocar un solo cupón. **La meta de 5 % o menos se cumple con esta palanca.**
-- **Combinadas:** Moderado con descuentos alineados alcanza ≈ 64,4 % (**cumple la meta de 64 %**) y deja una contribución mayor en ≈ 54 millones de BDT en el periodo; Agresivo con descuentos alineados llega a ≈ 66,2 % y ≈ 67 millones.
-- **Qué tan frágil es:** la columna "caída de volumen de equilibrio" indica cuánto puede bajar el volumen total antes de perder lo ganado. Para el Moderado con descuentos actuales es solo ≈ 2,5 %; con la política alineada sube a ≈ 7,8 %, y a ≈ 9,5 % en el Agresivo combinado. Retirar descuentos puede costar volumen, por eso este umbral es el insumo clave de la **elasticidad mínima de equilibrio** de la Fase 5.
+- **Mezcla sola:** pasar de 50,64 % a 51,75 % post-cupón con descuentos actuales exige mover ≈ 20 % de las unidades de los 5 productos de menor margen (Moderado 15 % llega a `51,58 %` y Agresivo 30 % a `52,54 %`, pero sin reducir el costo de descuentos, que sigue en `7,28 %–7,32 %`).
+- **Política de descuentos sola (mezcla actual constante):** alinear los descuentos al Tramo 3 (`≥ 60 %`) lleva el margen post-cupón a **`52,28 %`** (`53,44 %` pre-cupón) y baja el costo de descuentos de `7,24 %` a **`3,76 %`** sin mover la carta ni el volumen (`+36,50 M BDT`). **Ambas metas S1 (`≤ 5,00 %` y `≥ 51,75 %`) se cumplen con esta palanca.**
+- **Combinadas:** Moderado con descuentos alineados alcanza `53,13 %` post-cupón (`+36,35 M BDT`); Agresivo con descuentos alineados llega a `54,01 %` (`+36,20 M BDT`).
+- **Qué tan frágil es:** la caída de volumen de equilibrio con descuentos alineados es **`6,4 %`** (frente a solo `0,3 %–0,6 %` si únicamente se mueve la mezcla). Este umbral sirve de punto de partida para la sensibilidad del modelo MCO y la optimización lineal de Fase 5.
 
 # Conclusiones
 
 ## Hallazgos principales
 
-1. **Las cifras de la Fase 1 se confirman.** Margen global 61,1 % (antes de cupón; 60,1 % después), costo de descuentos 7,24 % del subtotal neto (6,91 % de las ventas a lista), 38,65 % de órdenes con cupón y 9 de 20 productos con descuento.
-2. **La demanda es plana y estable.** No hay diferencias entre productos (ANOVA p ≈ 0,82; Kruskal p ≈ 0,91), ni la mezcla cambia de forma relevante por sucursal, tipo de orden, mes o cupón (V de Cramér < 0,01). Tampoco hay tendencia, efecto de día de la semana, de la hora ni autocorrelación.
+1. **La línea base auditada Etapa 1 queda verificada.** Margen bruto global `51,84 %` pre-cupón s/ subtotal neto y **`50,64 %`** post-cupón s/ ventas netas (`49,41 %` s/ subtotal neto), COGS real `524,46 M BDT`, costo de descuentos `7,24 %` del subtotal neto (`6,91 %` de ventas a lista), `38,65 %` de órdenes con cupón y 9 de 20 productos con descuento de línea.
+2. **La demanda es plana y estable.** No hay diferencias entre productos (ANOVA $p = 0,819$; Kruskal-Wallis $H = 11,45, p = 0,908$), ni la mezcla cambia de forma relevante por sucursal, tipo de orden, mes o cupón ($V$ de Cramér $< 0,01$). Tampoco hay tendencia, efecto de día de la semana, de la hora ni autocorrelación.
 3. **Sucursales, tipos de orden y clientes son equivalentes.** Mismo ticket (≈ 1.089 BDT), misma mezcla y mismo uso de cupón.
-4. **El descuento no sigue al margen.** r ≈ −0,19 (no significativo): la relación es nula o desfavorable. Es un precio rebajado permanente en 9 productos que además no coincide con las promociones registradas. En Berry Blast Smoothie consume ≈ 39 % del margen unitario.
-5. **La desalineación cuesta ≈ 42,4 millones de BDT** en 162 días (≈ 262 mil por día, con umbral de 70 %), como cota superior.
-6. **Los cupones se reparten al azar y no se rigen por sus propias reglas.** Los usos superan los límites, ≈ 43 % de las órdenes con cupón incumple monto mínimo, vigencia o estado, y no hay evidencia de que el cupón aumente el ticket ni oriente la mezcla; cada uno resta ≈ 68 BDT de contribución.
-7. **La meta es alcanzable sin vender más.** Mezcla moderada más descuentos alineados lleva el margen a ≈ 64,4 % y el costo de descuentos a ≈ 3,4 %.
+4. **El descuento no sigue al margen.** Con el COGS auditado de Etapa 1, Pearson $r = +0,0045$ ($p = 0,985$) y Spearman $\rho = +0,0742$ ($p = 0,756$): no existe alineación positiva con la rentabilidad. En *Avocado Banana Energy* el descuento absorbe `21,7 %` del margen unitario a lista y en *Berry Blast Smoothie* / *Vanilla Bean Milkshake* `19,9 %`.
+5. **La desalineación cuesta `37,41 M BDT`** en 162 días considerando los 6 productos fuera del Tramo 3 (`< 60 %` de margen, `71,4 %` del descuento de línea) y `47,39 M BDT` bajo el umbral `< 70 %` (`90,5 %` del descuento de línea), como cota superior.
+6. **Los cupones se reparten al azar y no se rigen por sus propias reglas.** Los usos superan los límites, ~43 % de las órdenes con cupón incumple monto mínimo, vigencia o estado, y no hay evidencia de que el cupón aumente el ticket ni oriente la mezcla; la contribución media con cupón (`512,25 BDT`) es `42,12 BDT` menor que sin él (`554,36 BDT`).
+7. **La meta S1 es alcanzable sin vender más ni alterar la carta.** Alinear los descuentos de línea al Tramo 3 (`≥ 60 %`) lleva el costo de descuentos a `3,76 %` (`≤ 5,00 %`) y el margen bruto post-cupón a `52,28 %` (`≥ 51,75 %`), con `+36,50 M BDT` de contribución adicional.
 
 ## Respuesta a las preguntas específicas de la Fase 1
 
 | Pregunta | Respuesta de esta fase |
 |---|---|
 | Demanda: ¿difiere entre sucursales, tipos y periodos? | No de forma relevante; es plana (secciones 6 y 7) |
-| ¿Relación descuento–margen y costo de la desalineación? | r ≈ −0,19 (no significativa); ≈ 42,4 M BDT en el periodo (sección 8) |
+| ¿Relación descuento–margen y costo de la desalineación? | $r = +0,0045$ ($p = 0,985$, sin alineación); `37,41 M BDT` en `< 60 %` (`47,39 M BDT` en `< 70 %`) (sección 8) |
 | ¿Segmentos que concentran cupones? | No hay segmentos: uso homogéneo entre clientes (sección 9) |
-| ¿Ganancia de otra mezcla con volumen constante? | De ≈ 17 a ≈ 67 M BDT según escenario; la optimización exacta es de la Fase 5 (sección 11) |
+| ¿Ganancia de alinear descuentos con volumen constante? | `+36,50 M BDT` alineando al Tramo 3 (`≥ 60 %`); la optimización exacta LP es de la Fase 5 (sección 11) |
 
 ## Qué pasa a las siguientes fases
 
-- **Fase 4 (Finanzas):** el margen por producto, el descuento por producto y los escenarios están listos para sumar costos adicionales. Hay que fijar una definición única del costo de descuentos (denominador) y del margen (antes o después de cupón).
-- **Fase 4 (Marketing):** se debe declarar que la segmentación por comportamiento no encontrará grupos (clientes equivalentes) y que la política de cupones se rediseña sobre reglas y productos, no sobre segmentos naturales.
-- **Fase 5 (Optimización):** la demanda estable y homogénea justifica una sola demanda base por producto; el umbral de equilibrio de la sección 11 es el punto de partida de la elasticidad mínima.
+- **Fase 4 (MCO y Finanzas):** el COGS auditado Etapa 1 (`productos_oficiales_s0.csv`), los descuentos y la estructura de OPEX (`26 %`, EBIT `24,64 %`) quedan unificados con una sola definición de costo de descuentos (s/ subtotal neto) y margen bruto post-cupón (s/ ventas netas y subtotal neto).
+- **Fase 4 (Marketing):** se confirma que la segmentación por comportamiento no encuentra grupos (clientes equivalentes) y que la política de cupones se rediseña sobre reglas y productos, no sobre segmentos naturales.
+- **Fase 5 (Optimización):** la demanda estable y homogénea justifica una sola demanda base por producto; el umbral de equilibrio (`6,4 %` en regla Tramo 3; `9,40 %` en E2 MCO) acota el riesgo de pérdida de volumen.
 
 ## Limitaciones
 
 - **Datos sintéticos:** la uniformidad perfecta (horas, días, productos, clientes) no se vería en un negocio real. Las conclusiones valen como ejercicio metodológico, tal como se declaró en la Fase 1.
-- **Sin elasticidad:** no hay datos para estimar cómo respondería la demanda a un cambio de mezcla o de descuento; los escenarios suponen volumen constante y el umbral de equilibrio acota el riesgo.
-- **Costos parciales:** el margen solo descuenta ingredientes; empaque, mano de obra y comisión de delivery se agregan en la Fase 4.
+- **Sin elasticidad en Fase 3:** las pruebas descriptivas no estiman elasticidad causal; los escenarios de Fase 3 suponen volumen constante y la elasticidad formal se estima en Fase 4 (MCO).
+- **Alcance del COGS Etapa 1:** el costo unitario auditado incluye ingredientes, 12 % de merma en frescos y empaque mayorista; los gastos operativos indirectos (OPEX 26 %) se incorporan en el estado de resultados de Finanzas.
 - **Pruebas múltiples y potencia:** se corrieron varias pruebas sobre los mismos datos y la correlación descuento–margen usa solo 20 productos; por eso se priorizan tamaños de efecto sobre valores p.
 - **Seis meses:** no permiten evaluar estacionalidad anual.
 

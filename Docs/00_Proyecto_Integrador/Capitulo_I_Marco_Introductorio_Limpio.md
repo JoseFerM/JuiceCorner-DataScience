@@ -20,10 +20,10 @@ El análisis cuantitativo de los registros históricos pone de manifiesto cuatro
 1. **Desalineación Crítica entre Descuento y Margen por Producto:**
    Existe una relación inversa entre el descuento concedido y el margen de ganancia del producto. Productos de alto margen en la carta (como *Blue Lagoon Mocktail*, con un margen a lista auditado de 68,72 % y efectivo de 64,81 %) reciben tasas de descuento de línea agresivas (11,1 %, equivalente a 4.996.080 BDT), mientras que productos de menor margen no reciben incentivo promocional alguno (0,0 %).
    
-   La correlación de Pearson calculada entre la tasa de descuento otorgada y el margen a precio de lista resulta negativa ($r = -0,19; p = 0,415$), ratificando estadísticamente la ausencia de una regla orientada al margen a lo largo de todo el período evaluado.
+   La correlación de Pearson calculada entre la tasa de descuento otorgada y el margen a precio de lista es negativa en base R ($r = -0,19; p = 0,415$) y prácticamente nula con el COGS auditado de Etapa 1 ($r = +0,0045; p = 0,985$), ratificando estadísticamente la ausencia de una regla orientada al margen a lo largo de todo el período evaluado.
 
 2. **Aplicación Global y Ciega de Cupones Promocionales:**
-   El 38,65 % de las órdenes totales incluye un cupón de descuento. Estos cupones se deducen a nivel de canasta general sin evaluar la composición de rentabilidad de los artículos adquiridos, restando en promedio **68 BDT de margen neto por pedido** (generando una contribución promedio de 615 BDT en órdenes con cupón, frente a 653 BDT en órdenes sin cupón).
+   El 38,65 % de las órdenes totales incluye un cupón de descuento. Estos cupones se deducen a nivel de canasta general sin evaluar la composición de rentabilidad de los artículos adquiridos, restando margen neto por pedido (contribución promedio de 512,25 BDT en órdenes con cupón frente a 554,36 BDT en órdenes sin cupón con COGS auditado; 615 vs. 653 BDT en base R previa).
 
 3. **Inconsistencias y Fuga de Reglas de Negocio en Cupones:**
    Los controles operativos del sistema de ventas evidencian vulnerabilidades críticas de gobernanza: el cupón `EID50` fue redimido fuera de su período de vigencia en el 94,4 % de sus aplicaciones; el cupón `VIP100` se concedió por debajo del importe mínimo de compra requerido en el 18,7 % de las transacciones; y la totalidad de los códigos promocionales vigentes sobrepasó el límite máximo de usos autorizados.
@@ -41,8 +41,8 @@ El análisis cuantitativo de los registros históricos pone de manifiesto cuatro
 | **Descuento en Producto de Alto Margen** | 11,1 % (*Blue Lagoon Mocktail*, margen lista: 68,72 %) | Erosión de margen en un artículo de Tramo 3 ($\ge$ 60 %) |
 | **Descuento en Producto de Menor Margen** | 0,0 % (*Strawberry Cream Shake*) | Nulo incentivo en productos con alto costo relativo |
 | **Participación de Órdenes con Cupón** | **38,65 %** (386.495 órdenes) | Alta penetración promocional sin segmentación de canasta |
-| **Pérdida de Margen por Orden con Cupón** | **-68 BDT** por pedido | Reducción de 653 BDT a 615 BDT por transacción |
-| **Correlación Descuento vs. Margen ($r$)** | **$r = -0,19$** ($p = 0,415$) | Desalineación estructural: no existe correlación positiva |
+| **Pérdida de Margen por Orden con Cupón** | **-42,11 BDT** (auditado) / **-68 BDT** (base R) | Reducción de 554,36 a 512,25 BDT (653 a 615 BDT en base R) |
+| **Correlación Descuento vs. Margen ($r$)** | **$r = +0,0045$** (auditado) / **$r = -0,19$** (base R) | Desalineación estructural: no existe correlación positiva |
 | **Pruebas de Variación de Demanda** | ANOVA: $p = 0,819$ \| Kruskal-Wallis: $p = 0,908$ | Demanda homogénea en el período; ningún producto justifica trato preferencial |
 
 ### 1.3 Consecuencias de la Inacción (Pronóstico del Problema)
@@ -174,7 +174,7 @@ La investigación adopta un enfoque eminentemente **cuantitativo**. Se basa en u
    - *Resultado empírico:* $r = -0,19$ ($p = 0,415$). No se rechaza $H_0$; se corrobora que la política del período analizado ($S_0$) no premia la rentabilidad.
 2. **Homogeneidad de Demanda entre Productos:**
    - $H_{0,2}: \mu_1 = \mu_2 = \dots = \mu_{20}$ (El volumen de unidades vendidas es idéntico entre los 20 productos de la carta).
-   - *Resultado empírico:* ANOVA $F = 0,695, p = 0,819$; Kruskal-Wallis $\chi^2 = 10,75, p = 0,908$. No se rechaza $H_0$; la demanda es uniforme y no sustenta descuentos diferenciales por rotación.
+   - *Resultado empírico:* ANOVA $F = 0,703, p = 0,819$; Kruskal-Wallis $H = 11,45, p = 0,908$. No se rechaza $H_0$; la demanda es uniforme y no sustenta descuentos diferenciales por rotación.
 
 ### 5.5 Métodos, Técnicas e Instrumentos de Investigación
 - **Métodos Teóricos:**

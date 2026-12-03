@@ -27,18 +27,34 @@ El dataset transaccional original de Kaggle (`../dataset/`) se conserva intacto 
 
 ## Cifras Clave de Referencia ($S_0$ Auditado)
 
-- **Período base $S_0$:** 162 días (`11/01/2026` – `21/06/2026`), **1.000.000** órdenes, **4.995.377** unidades.
+- **Período base $S_0$ (Situación actual):** 162 días (`11/01/2026` – `21/06/2026`), **1.000.000** órdenes, **4.995.377** unidades.
 - **Ventas brutas a precio de lista:** `1.141.384.850,00 BDT`
 - **Descuentos totales ($S_0$):** `78.843.703,50 BDT` (**7,24 %** del subtotal neto)
-  - Descuentos de línea: `52.376.310,00 BDT` (4,81 % del subtotal neto)
+  - Rebajas en productos (descuentos de línea): `52.376.310,00 BDT` (4,81 % del subtotal neto)
   - Cupones a nivel orden: `26.467.393,50 BDT` (2,43 % del subtotal neto)
 - **Subtotal neto (base $S_0$):** `1.089.008.540,00 BDT`
 - **Ventas netas (post-cupón):** `1.062.541.146,50 BDT`
-- **COGS real auditado:** `524.455.543,10 BDT`
+- **Costo de ingredientes (total) / COGS real auditado:** `524.455.543,10 BDT`
 - **Margen bruto pre-cupón:** `564.552.996,90 BDT` (**51,84 %** s/ subtotal neto)
 - **Margen bruto post-cupón:** `538.085.603,40 BDT` (**49,41 %** s/ subtotal neto | **50,64 %** s/ ventas netas)
-- **OPEX (Opción A, 26 %):** `276.260.698,09 BDT`
-- **EBIT (ganancia operativa):** `261.824.905,31 BDT` (**24,64 %** s/ ventas netas)
+- **Gastos fijos y operativos (OPEX 26 %):** `276.260.698,09 BDT`
+- **Ganancia final del negocio (EBIT):** `261.824.905,31 BDT` (**24,64 %** s/ ventas netas)
+
+## Equivalencia de Términos con el Análisis Financiero (`JUICE_FIN_NOV2026.xlsx`)
+
+El libro financiero [`Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx`](../Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) (hojas `products`, `ingredients`, `Estado_Resultados`, `Supuestos`) consume directamente esta base con la siguiente nomenclatura:
+
+| Término en `JUICE_FIN_NOV2026.xlsx` | Campo / Concepto en `base_oficial/` |
+|---|---|
+| `Precio de carta` | `precio_lista_bdt` |
+| `discounted_price (efectivo BDT)` | `precio_efectivo_bdt` |
+| `Costo de ingredientes (unitario)` | `cogs_unitario_bdt` (ingredientes + 12 % merma + empaque) |
+| `Costo de ingredientes (total)` | `cogs_total_bdt` / `(-) COGS real auditado` |
+| `(-) Rebajas en productos` | `(-) Descuentos de linea` (`descuento_linea_bdt`) |
+| `(-) Gastos fijos y operativos (26%)` | `(-) OPEX Opcion A (26%)` |
+| `Ganancia final del negocio` | `EBIT (ganancia operativa neta)` |
+| `Situación actual` | Período base $S_0$ (162 días) |
+| `Meta` | Escenario objetivo $S_1$ ($\le 5,00\%$ descuentos, $\ge 50,50\%$ margen s/ subtotal, $\ge 25,00\%$ ganancia final) |
 
 ## Regeneración y Validación
 

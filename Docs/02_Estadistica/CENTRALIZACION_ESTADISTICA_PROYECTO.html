@@ -511,7 +511,6 @@
           <li><a href="#pruebas">3. Matriz Completa de Pruebas</a></li>
           <li><a href="#costos">4. Cruce de 3 Bases de Costos</a></li>
           <li><a href="#brechas">5. Brechas y Plan de Cierre</a></li>
-          <li><a href="#guion">6. Guion de Asesoría con el Ing.</a></li>
         </ul>
       </div>
 
@@ -533,7 +532,7 @@
         <div class="doc-meta">
           <span><strong>Materia:</strong> Métodos y Programas Estadísticos IV</span>
           <span><strong>Universo:</strong> 1.000.000 órdenes · 162 días (S₀)</span>
-          <span><strong>Actualizado:</strong> 30 nov 2026</span>
+          <span><strong>Actualizado:</strong> 2 dic 2026</span>
         </div>
         <h1>Centralización Estadística del Proyecto Juice Corner BD</h1>
         <p>
@@ -555,13 +554,13 @@
         </div>
         <div class="stat-box risk">
           <div class="stat-label">Alineación descuento–margen</div>
-          <div class="stat-val">r = −0,193</div>
-          <div class="stat-sub">p = 0,415 · IC [−0,711 ; 0,238]</div>
+          <div class="stat-val">r = +0,0045</div>
+          <div class="stat-sub">p = 0,985 · IC [−0,4544 ; +0,4340]</div>
         </div>
-        <div class="stat-box accent">
+        <div class="stat-box ok">
           <div class="stat-label">Meta estadística Fase 5 (KPI 3)</div>
-          <div class="stat-val">r &gt; 0</div>
-          <div class="stat-sub">Validación pre/post sobre E3 (PuLP)</div>
+          <div class="stat-val">r = +0,896</div>
+          <div class="stat-sub">Validado en E3 LP (p &lt; 0,0001 · meta r &gt; 0)</div>
         </div>
       </div>
 
@@ -581,17 +580,17 @@
               y la <strong>ausencia de alineación descuento–margen</strong> (<em>H</em><sub>0,1</sub>: ρ = 0), además de auditar la asignación aleatoria e incumplimiento de reglas de cupones.
             </p>
             <div style="font-size: 0.82rem; color: var(--muted);">
-              Fuente: <code>Fase3_Analisis_Estadistico_JuiceCorner.Rmd</code> (910 líneas) y <code>.html</code>.
+              Fuente: <code>Fase3_Analisis_Estadistico_JuiceCorner.Rmd</code> (conectado a Etapa 1; <code>.html</code> pendiente de recompilar en RStudio).
             </div>
           </div>
-          <div class="role-card pending">
-            <span class="tag tag-warn">Rol 2 · Validación de cierre (Fase 5 / OE5–OE6)</span>
+          <div class="role-card done">
+            <span class="tag tag-ok">Rol 2 · Validación de cierre (Fase 5 / OE5–OE6 — E3)</span>
             <p style="margin-bottom: 6px;">
-              Verificar el <strong>KPI 3</strong> (<em>Alineación descuento–margen</em>) una vez que Optimización resuelva el <strong>Escenario E3</strong> en <code>PuLP</code>:
-              comprobar que la correlación pase de <em>r</em> = −0,19 a <strong><em>r</em> &gt; 0</strong> y contrastar estadísticamente el margen E3 vs. E1.
+              Verificado el <strong>KPI 3</strong> (<em>Alineación descuento–margen</em>) sobre <code>politica_descuentos_e3.csv</code> (<code>optimizacion_lp_e3.py</code>):
+              la correlación pasa de <em>r</em> = +0,0045 (<em>p</em> = 0,9851) en S₀ a <strong><em>r</em> = +0,8958</strong> (<em>p</em> &lt; 0,0001; Spearman ρ = +0,8619), cumpliendo <strong><em>r</em> &gt; 0</strong>.
             </p>
             <div style="font-size: 0.82rem; color: var(--muted);">
-              Pendiente de definir la prueba exacta pre/post con el Ing.
+              Fuente E3: <code>propuesta_optimizacion_lp_e3.html</code> y <code>politica_descuentos_e3.csv</code>.
             </div>
           </div>
         </div>
@@ -606,15 +605,15 @@
         </p>
         <ul>
           <li><strong>Auditoría e integridad (9 controles al 100,00 %):</strong> 0 líneas huérfanas, 0 nulos fuera de <code>coupon_id</code>, cuadre exacto de precios de lista, subtotales netos (<code>1.089.008.540 BDT</code>) y totales.</li>
-          <li><strong>Línea base verificada:</strong> ventas a lista <code>1.141.384.850 BDT</code>, descuento de línea <code>52.376.310 BDT</code> (9 de 20 productos con tasa fija 6,7 %–11,1 %), cupones <code>26.467.394 BDT</code> (38,65 % de órdenes), costo de ingredientes original <code>423.972.706 BDT</code>, costo de descuentos <code>7,24 %</code> sobre subtotal neto (<code>6,91 %</code> sobre lista) y margen global <code>61,07 %</code> pre-cupón (<code>60,10 %</code> post-cupón).</li>
-          <li><strong>Pruebas completas con tamaños de efecto:</strong> el script en R ya incluye el cálculo de <code>η² = 0,00418</code>, el intervalo <strong>bootstrap de 5.000 réplicas</strong> (<code>[−0,711 ; 0,238]</code>), descomposición estacional <code>STL</code>, <code>TukeyHSD</code> (0/190 pares significativos), homogeneidad de los 5.000 clientes, regresión logística (<code>glm</code> binomial) y regresión de contribución (<code>lm</code>).</li>
+          <li><strong>Línea base verificada (COGS auditado Etapa 1):</strong> ventas a lista <code>1.141.384.850 BDT</code>, descuento de línea <code>52.376.310 BDT</code> (9 de 20 productos con tasa fija 6,7 %–11,1 %), cupones <code>26.467.394 BDT</code> (38,65 % de órdenes), COGS real auditado <code>524.455.543 BDT</code>, costo de descuentos <code>7,24 %</code> sobre subtotal neto (<code>6,91 %</code> sobre lista) y margen bruto global <code>51,84 %</code> pre-cupón s/ subtotal neto (<code>50,64 %</code> post-cupón s/ ventas netas; <code>49,41 %</code> s/ subtotal neto).</li>
+          <li><strong>Pruebas completas con tamaños de efecto:</strong> el script en R ya incluye el cálculo de <code>η² = 0,00418</code>, el intervalo <strong>bootstrap de 5.000 réplicas</strong> sobre Etapa 1 (<code>[−0,4544 ; +0,4340]</code>), descomposición estacional <code>STL</code>, <code>TukeyHSD</code> (0/190 pares significativos), homogeneidad de los 5.000 clientes, regresión logística (<code>glm</code> binomial) y regresión de contribución (<code>lm</code>).</li>
         </ul>
       </section>
 
       <!-- SECTION 3 -->
       <section id="pruebas">
         <h2>3. Matriz Completa de Pruebas Estadísticas Ejecutadas</h2>
-        <p>Tabla unificada directamente desde las salidas reales de <code>Fase3_Analisis_Estadistico_JuiceCorner.html</code>:</p>
+        <p>Tabla unificada directamente desde las salidas reales de <code>Fase3_Analisis_Estadistico_JuiceCorner.Rmd</code> (COGS auditado Etapa 1):</p>
 
         <div class="filter-bar" id="filterBar">
           <button class="pill active" data-cat="all">Todas (13)</button>
@@ -695,19 +694,19 @@
               </tr>
               <tr data-cat="margen">
                 <td><span class="tag tag-risk">Alineación</span></td>
-                <td>Correlación descuento de línea vs. margen (n = 20)</td>
+                <td>Correlación descuento de línea vs. margen (n = 20, Etapa 1)</td>
                 <td>Pearson r, Spearman ρ, Kendall τ</td>
-                <td class="num">r = −0,1929 · ρ = −0,2104</td>
-                <td class="num">0,4151 / 0,3732</td>
-                <td><strong>IC 95 % boot [−0,711 ; 0,238]</strong>. No existe alineación (H₀,₁).</td>
+                <td class="num">r = +0,0045 · ρ = +0,0742</td>
+                <td class="num">0,9851 / 0,7558</td>
+                <td><strong>IC 95 % boot [−0,4544 ; +0,4340]</strong>. No existe alineación (H₀,₁).</td>
               </tr>
               <tr data-cat="margen">
                 <td><span class="tag tag-risk">Alineación</span></td>
                 <td>Margen a lista: 9 con desc. vs. 11 sin desc.</td>
                 <td>Wilcoxon Mann-Whitney</td>
-                <td class="num">60,0 % vs 69,1 %</td>
-                <td class="num">0,160</td>
-                <td>7 ítems con margen &lt; 70 % consumen 42,39M BDT de descuento.</td>
+                <td class="num">54,47 % vs 56,22 %</td>
+                <td class="num">0,7040</td>
+                <td>6 ítems con margen &lt; 60 % consumen 37,41M BDT (8 &lt; 70 %: 47,39M).</td>
               </tr>
               <tr data-cat="cupon">
                 <td><span class="tag tag-warn">Cupones</span></td>
@@ -721,9 +720,9 @@
                 <td><span class="tag tag-warn">Cupones</span></td>
                 <td>Efecto del cupón en ticket y contribución</td>
                 <td>Welch, Wilcoxon + d de Cohen</td>
-                <td class="num">+52 BDT ticket</td>
+                <td class="num">+52,84 BDT ticket</td>
                 <td class="num">&lt; 0,0001</td>
-                <td>d ≈ 0,09 (pequeño); resta <strong>−68,39 BDT</strong> de contribución/orden.</td>
+                <td>d ≈ 0,09 (pequeño); contribución <strong>512,25 vs 554,36 BDT</strong> (−42,12 BDT netos).</td>
               </tr>
               <tr data-cat="cupon">
                 <td><span class="tag tag-info">Clientes</span></td>
@@ -737,9 +736,9 @@
                 <td><span class="tag tag-info">Modelos</span></td>
                 <td>Predictores de uso de cupón y contribución</td>
                 <td>GLM binomial + LM contribución</td>
-                <td class="num">OR_sub = 1,083 · R² = 0,85</td>
+                <td class="num">OR_sub = 1,083 · R² = 0,961</td>
                 <td class="num">&lt; 0,0001</td>
-                <td>Solo explica monto mínimo; sucursal/canal no significativos (p &gt; 0,6).</td>
+                <td>+112,7 BDT/unidad · −68,0 BDT cupón; sede/canal NS (p &gt; 0,6).</td>
               </tr>
             </tbody>
           </table>
@@ -771,7 +770,7 @@
             <tbody>
               <tr>
                 <td><strong>Base 1 · Dataset original</strong></td>
-                <td><code>dataset/ingredients.csv</code> (usada en <code>.Rmd</code> e Informe)</td>
+                <td><code>dataset/ingredients.csv</code> (referencia histórica pre-auditoría; hoy el <code>.Rmd</code> e Informe usan Etapa 1)</td>
                 <td class="num">−0,1929</td>
                 <td class="num">0,4151</td>
                 <td class="num">−0,2104</td>
@@ -780,7 +779,7 @@
               </tr>
               <tr>
                 <td><strong>Base 2 · Finanzas Excel</strong></td>
-                <td><code>JUICE_FIN_NOV2026.xlsx</code> / <code>costos_margenes_productos_base.csv</code></td>
+                <td><code>JUICE_FIN_NOV2026.xlsx</code> (versión histórica pre-auditoría)</td>
                 <td class="num">−0,1643</td>
                 <td class="num">0,4887</td>
                 <td class="num">−0,0774</td>
@@ -789,9 +788,9 @@
               </tr>
               <tr>
                 <td><strong>Base 3 · Auditoría Dhaka Etapa 1</strong></td>
-                <td><code>costos_productos_bangladesh_real.csv</code> (<code>ETAPA1_PASO1</code>)</td>
+                <td><code>productos_oficiales_s0.csv</code> / <code>costos_productos_bangladesh_real.csv</code> (vigente)</td>
                 <td class="num">+0,0045</td>
-                <td class="num">0,9848</td>
+                <td class="num">0,9851</td>
                 <td class="num">+0,0742</td>
                 <td class="num">0,7558</td>
                 <td><span class="tag tag-warn">Correlación nula</span></td>
@@ -835,7 +834,7 @@
         </div>
 
         <div class="callout warn">
-          <strong>Impacto operativo:</strong> Aunque en las tres bases se confirma que no hay alineación (<em>p</em> &gt; 0,37), cuando Finanzas cierre el Paso 2 y Paso 3 de la Etapa 1 (recetas, mermas y OPEX), Estadística debe <strong>re-ejecutar el bloque de márgenes del <code>.Rmd</code> sobre la tabla única congelada</strong> para que todas las materias reporten cifras idénticas.
+          <strong>Impacto operativo:</strong> Aunque en las tres bases se confirma que no hay alineación (<em>p</em> &gt; 0,37), Finanzas cerró Etapa 1 (recetas, mermas, empaque y OPEX 26 %) y <code>Fase3_Analisis_Estadistico_JuiceCorner.Rmd</code> ya lee la tabla única congelada (<code>productos_oficiales_s0.csv</code>); únicamente resta recompilar <code>Fase3_Analisis_Estadistico_JuiceCorner.html</code> en RStudio con <code>rmarkdown</code> + <code>pandoc</code>.
         </div>
       </section>
 
@@ -853,13 +852,13 @@
           <li class="check-item">
             <input type="checkbox" data-id="c2">
             <div class="check-text">
-              <strong>Sincronizar cifras entre documentos:</strong> agregar η² = 0,00418 en la Tabla 15 del Informe Consolidado, unificar Kruskal-Wallis a <code>H = 11,45</code> (hoy dice <code>10,75</code> en Cap. I y <code>11,46</code> en Bases) y aclarar la meta oficial <code>≥ 62,0 %</code> vs. exploratoria <code>64 %</code>.
+              <strong>Sincronizar cifras entre documentos:</strong> unificar Kruskal-Wallis a <code>H = 11,45</code> en Cap. I L177 (Tabla 15 del Informe Consolidado ya incluye η² = 0,00418 y <code>H = 11,45</code>) y mantener la meta oficial vigente de Etapa 1 (margen bruto post-cupón <code>≥ 50,50 %</code> s/ subtotal neto o <code>≥ 51,75 %</code> s/ ventas netas, <code>EBIT ≥ 25,00 %</code>).
             </div>
           </li>
           <li class="check-item">
-            <input type="checkbox" data-id="c3">
+            <input type="checkbox" checked data-id="c3">
             <div class="check-text">
-              <strong>Conectar el <code>.Rmd</code> a la tabla final de costos auditados:</strong> parametrizar el chunk de costos una vez que Finanzas termine Etapa 1 Paso 2/3 (y limpiar las 2 filas con texto desplazado de <code>costos_margenes_productos_base.csv</code>).
+              <strong>Conectar el <code>.Rmd</code> a la tabla oficial congelada de Etapa 1:</strong> completado sobre <code>productos_oficiales_s0.csv</code> (restaría recompilar el HTML en RStudio).
             </div>
           </li>
           <li class="check-item">
@@ -869,61 +868,14 @@
             </div>
           </li>
           <li class="check-item">
-            <input type="checkbox" data-id="c5">
+            <input type="checkbox" checked data-id="c5">
             <div class="check-text">
-              <strong>Ejecutar validación estadística pre/post de Fase 5 (E1 vs. E3):</strong> cuando Optimización resuelva E3 en <code>PuLP</code>, verificar <em>r</em> &gt; 0 y aplicar el contraste estadístico acordado con el Ing.
+              <strong>Validación estadística de Fase 5 (E1 vs. E3):</strong> verificado sobre <code>politica_descuentos_e3.csv</code>: <em>r</em> = +0,8958 (<em>p</em> &lt; 0,0001) y ρ = +0,8619 (<em>p</em> = 0,000001), cumpliendo <em>r</em> &gt; 0.
             </div>
           </li>
         </ul>
       </section>
 
-      <!-- SECTION 6 -->
-      <section id="guion">
-        <h2>6. Guion Listo para Pedir Ayuda y Guía al Ing.</h2>
-        <p>
-          Lleva compilado el archivo <code>Docs/02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.html</code> y plantea estas 4 preguntas concretas:
-        </p>
-
-        <div class="q-card">
-          <div class="q-head">
-            <span class="q-title">1. Validación de pruebas con N = 1.000.000 y tamaños de efecto</span>
-            <button class="copy-btn" onclick="copyQuestion(this)">Copiar</button>
-          </div>
-          <div class="q-quote">
-            Ing., ya ejecutamos nuestra Fase 3 en R Markdown sobre 1.000.000 de órdenes (162 días). Como con tantos datos casi cualquier prueba da p &lt; 0,05, evaluamos la demanda por producto sobre medias diarias de 160 días completos (ANOVA F = 0,7031, p = 0,8193, η² = 0,00418; Kruskal-Wallis H = 11,45, p = 0,9078) y acompañamos χ² y Welch con V de Cramér (&lt; 0,01) y d de Cohen (0,09). ¿Aprueba esta estrategia metodológica o sugiere agregar alguna otra prueba del contenido de su materia?
-          </div>
-        </div>
-
-        <div class="q-card">
-          <div class="q-head">
-            <span class="q-title">2. Baja potencia con n = 20 productos y actualización de costos reales</span>
-            <button class="copy-btn" onclick="copyQuestion(this)">Copiar</button>
-          </div>
-          <div class="q-quote">
-            Para evaluar si el descuento sigue al margen solo tenemos 20 productos (Pearson r = −0,193, p = 0,415; Spearman ρ = −0,210, p = 0,373), por eso añadimos un IC 95 % bootstrap de 5.000 réplicas ([−0,711 ; 0,238]) y Wilcoxon entre productos con y sin descuento (p = 0,160). Además, al revisar la auditoría de costos reales en Dhaka, la correlación cambia a r = 0,005 (p = 0,985), manteniendo la conclusión de no alineación. ¿Cómo nos recomienda presentar este análisis con n = 20 y manejar la transición a costos auditados sin perder coherencia?
-          </div>
-        </div>
-
-        <div class="q-card">
-          <div class="q-head">
-            <span class="q-title">3. Contraste estadístico de cierre tras Optimización (Fase 5 / Escenario E3)</span>
-            <button class="copy-btn" onclick="copyQuestion(this)">Copiar</button>
-          </div>
-          <div class="q-quote">
-            En la siguiente etapa, Optimización calculará las tasas óptimas de descuento mediante programación lineal (Escenario E3). Para demostrar estadísticamente que la política E3 supera a la línea base E1 y revierte la desalineación (pasar de r = −0,19 a r &gt; 0), ¿qué prueba estadística pre/post nos recomienda aplicar (por ejemplo, prueba pareada de Wilcoxon/t sobre productos u órdenes simuladas, o contraste de correlaciones)?
-          </div>
-        </div>
-
-        <div class="q-card">
-          <div class="q-head">
-            <span class="q-title">4. Formato de entregable en R y bibliografía APA 7 de la cátedra</span>
-            <button class="copy-btn" onclick="copyQuestion(this)">Copiar</button>
-          </div>
-          <div class="q-quote">
-            ¿Nuestro script en R Markdown (.Rmd) y su HTML compilado cumplen el requisito práctico de programas estadísticos de su asignatura, o requiere algún formato adicional? Y para cerrar las citas en APA 7 que nos pidieron en el informe, ¿qué autor o libro guía de su materia nos recomienda citar para ANOVA, Kruskal-Wallis, Chi-cuadrado, Pearson y Spearman?
-          </div>
-        </div>
-      </section>
     </main>
   </div>
 
@@ -959,7 +911,7 @@
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
       checkboxes.forEach(cb => {
-        cb.checked = !!saved[cb.dataset.id];
+        cb.checked = Object.prototype.hasOwnProperty.call(saved, cb.dataset.id) ? !!saved[cb.dataset.id] : cb.defaultChecked;
         cb.closest('.check-item').classList.toggle('checked', cb.checked);
       });
       updateProgress();
