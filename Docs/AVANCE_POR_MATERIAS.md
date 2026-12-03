@@ -12,7 +12,7 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 | 1 | **Ingeniería de Datos y Base de Datos (OLTP + DW)** | [`01_Ingenieria_Datos_DW/`](01_Ingenieria_Datos_DW/) | Fases 1 y 2 (OE1, OE2) | **Completada (100 %)** |
 | 2 | **Estadística e Inferencia** | [`02_Estadistica/`](02_Estadistica/) | Fase 3 (OE3) | **Completada (100 %)** |
 | 3 | **Modelización Empresarial I (Econometría MCO)** | [`03_Modelizacion_MCO/`](03_Modelizacion_MCO/) | Fase 4 (OE4, OE5) | **Completada (100 %)** |
-| 4 | **Optimización (Programación Lineal)** | [`04_Optimizacion/`](04_Optimizacion/) | Fase 5 (OE5, OE6) | **En Curso (Diseño / Formulación LP)** |
+| 4 | **Optimización (Programación Lineal)** | [`04_Optimizacion/`](04_Optimizacion/) | Fase 5 (OE5, OE6) | **Completada (100 % — Modelo LP E3 resuelto)** |
 | 5 | **Finanzas y Marketing** | [`05_Finanzas_y_Marketing/`](05_Finanzas_y_Marketing/) | Fase 5 (OE1, OE6) | **En Curso (Etapa 1 cerrada / Reglas y LP en curso)** |
 
 ---
@@ -56,8 +56,8 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 
 ### 4. Optimización (Programación Lineal)
 - **Carpeta:** [`Docs/04_Optimizacion/`](04_Optimizacion/)
-- **Bases:** Investigación de Operaciones / Programación Lineal (LP con **PuLP** en Python): maximización del margen de contribución global (Escenario E3) sujeto a restricciones de presupuesto promocional ($\le 5,00\%$ del subtotal neto), piso de margen bruto post-cupón ($\ge 50,50\%$ s/ subtotal neto o $\ge 51,75\%$ s/ ventas netas), EBIT ($\ge 25,00\%$ de ventas netas), volumen constante y cotas por producto/canal.
-- **Documento de materia:** [`BASES_Y_AVANCE_OPTIMIZACION.md`](04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md)
+- **Bases:** Investigación de Operaciones / Programación Lineal (LP simplificado de 21 variables con `scipy.optimize.linprog` — HiGHS): maximización del margen de contribución global (**Escenario E3**, **2,77 %** desc., **51,96 %** s/ subtotal, **52,76 %** s/ ventas netas, **EBIT 26,76 % = 297,03M BDT**, `+47,57M` margen / `+35,20M` EBIT) manteniendo constantes volumen, precios de lista y carta comercial.
+- **Entregables resueltos:** [`BASES_Y_AVANCE_OPTIMIZACION.md`](04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md), [`optimizacion_lp_e3.py`](../optimizacion_lp_e3.py), [`propuesta_optimizacion_lp_e3.html`](../propuesta_optimizacion_lp_e3.html), [`politica_descuentos_e3.csv`](../resultados_modelizacion/politica_descuentos_e3.csv) y [`estado_resultados_e3.csv`](../resultados_modelizacion/estado_resultados_e3.csv).
 
 ### 5. Finanzas y Marketing
 - **Carpeta:** [`Docs/05_Finanzas_y_Marketing/`](05_Finanzas_y_Marketing/)

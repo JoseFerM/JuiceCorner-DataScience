@@ -37,6 +37,7 @@
   - **E1 (Línea Base):** 7,24 % costo descuentos (78,84M BDT), margen bruto post-cupón 50,64 % s/ ventas netas (538,09M BDT; 51,84 % pre-cupón s/ subtotal).
   - **E2 (Reasignación Moderada):** 2,02 % costo descuentos (23,05M BDT: 9,35M línea + 13,70M cupones), margen bruto post-cupón **53,10 %** s/ ventas netas (**52,46 %** s/ subtotal; 593,88M BDT), pre-cupón **53,67 %** (607,58M BDT), ahorro **+55,80M BDT**.
   - **Umbral de quiebre:** La demanda tendría que caer más de **9,40 %** (469.332 unidades) para anular el beneficio de E2.
+  - **E3 (LP Simplificado Resuelto — Fase 5):** **2,77 %** costo descuentos (31,27M BDT: 14,15M línea + 17,12M cupones), margen bruto post-cupón **51,96 %** s/ subtotal (**52,76 %** s/ ventas netas; 585,66M BDT, **+47,57M** vs E1) y EBIT **26,76 %** (297,03M BDT; **+35,20M**), con caída potencial MCO de apenas **~0,38 %** ($\beta_1 = -0,0792$).
 
 ---
 
@@ -47,3 +48,4 @@
 - [`Guia_Estudio_Enfoque_Matricial_MCO.md`](Guia_Estudio_Enfoque_Matricial_MCO.md) y [`Guia_Estudio_Matricial_MCO.docx`](Guia_Estudio_Matricial_MCO.docx)
 - [`Identificacion_DW_y_Estimacion_Matricial_MCO.md`](Identificacion_DW_y_Estimacion_Matricial_MCO.md)
 - Scripts y reportes en raíz: [`modelizacion_mco.py`](../../modelizacion_mco.py), [`ejecucion_matricial_y_statsmodels.py`](../../ejecucion_matricial_y_statsmodels.py), [`reporte_modelizacion_mco.html`](../../reporte_modelizacion_mco.html), [`guia_estudio_matricial_mco.html`](../../guia_estudio_matricial_mco.html).
+- Integración con Optimización LP (Fase 5): [`optimizacion_lp_e3.py`](../../optimizacion_lp_e3.py), [`propuesta_optimizacion_lp_e3.html`](../../propuesta_optimizacion_lp_e3.html) y [`../04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md`](../04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md).

@@ -34,7 +34,7 @@ Toda la arquitectura, ingeniería de datos, modelado analítico y código ejecut
   │   Docs/01_Ingenieria_Datos_DW/ (OLTP 3FN, Decálogo Kimball DW, Auditoría)│
   │   Docs/02_Estadistica/ (Inferencia ANOVA, Kruskal-Wallis, Pearson r)   │
   │   Docs/03_Modelizacion_MCO/ (Enfoque Matricial MCO y Elasticidades)    │
-  │   Docs/04_Optimizacion/ (Formulación LP PuLP - Escenario E3)           │
+  │   Docs/04_Optimizacion/ (Formulación LP simplificada E3 — scipy.linprog)│
   │   Docs/05_Finanzas_y_Marketing/ (Costos, Márgenes y Reglas Cupones)    │
   └───────────────────────────────────┬────────────────────────────────────┘
                                       │
@@ -43,8 +43,9 @@ Toda la arquitectura, ingeniería de datos, modelado analítico y código ejecut
   │   DDL: JuiceCorner_OLTP.sql, JuiceCorner_DW.sql                        │
   │   ETL: Cargar_Datos_OLTP.ps1, Ejecutar_Carga.bat, Crear_Backup.bat     │
   │   Visualizador: index.html (GitHub Pages) y visualizador_sql.html (v3) │
-  │   Econometría: modelizacion_mco.py, reporte_modelizacion_mco.html      │
-  │   Resultados: resultados_modelizacion/ (dataset 19.4k obs, coefs, E1/E2)│
+  │   Econometría & LP: modelizacion_mco.py, reporte_modelizacion_mco.html,│
+  │                     optimizacion_lp_e3.py, propuesta_optimizacion_lp_e3│
+  │   Resultados: resultados_modelizacion/ (MCO, Etapa 1 y política E3 LP) │
   └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -89,7 +90,7 @@ Diseñar, mediante un modelo de análisis y simulación de escenarios, una polí
 ### Sistema de Hipótesis
 - **Hipótesis de Investigación ($H_i$):** El diseño y aplicación de una política de descuentos comerciales alineada con el margen de contribución por producto permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen bruto post-cupón al 50,50 % o más (EBIT ≥25,00 % de ventas netas), manteniendo constantes el volumen, precios y carta comercial.
 - **Hipótesis Nula ($H_0$):** Ninguna política de descuentos estructurada a partir del margen permite reducir el costo al 5,00 % o menos y elevar el margen bruto post-cupón al 50,50 % o más (EBIT ≥25,00 %) bajo condiciones de volumen y carta constantes.
-- **Hipótesis de Demanda ($H_{0,2}$):** $\mu_1 = \mu_2 = \dots = \mu_{20}$ (ANOVA $F = 0,695, p = 0,819$; Kruskal-Wallis $p = 0,908$, no se rechaza $H_0$; la demanda es uniforme).
+- **Hipótesis de Demanda ($H_{0,2}$):** $\mu_1 = \mu_2 = \dots = \mu_{20}$ (ANOVA $F = 0,703, p = 0,819$; Kruskal-Wallis $H = 11,45, p = 0,908$, no se rechaza $H_0$; la demanda es uniforme).
 
 ---
 
@@ -141,7 +142,7 @@ Diseñar, mediante un modelo de análisis y simulación de escenarios, una polí
 
 ---
 
-## 5. Próximo Paso Estratégico: Optimización Lineal y Gobernanza (Fase 5 - OE5 y OE6 - En Curso)
+## 5. Cierre Estratégico: Optimización Lineal y Gobernanza (Fase 5 — OE5 y OE6 — Completada)
 
 ### A. Dimensión de Marketing y Blindaje de Canasta (OE6)
 - **Blindaje y Gobernanza de Cupones:** Bloqueo automático de redenciones fuera de vigencia y aplicación estricta de cupos por cliente.
@@ -149,10 +150,10 @@ Diseñar, mediante un modelo de análisis y simulación de escenarios, una polí
 - **Umbrales Mínimos Dinámicos:** Configuración de montos mínimos de compra que garanticen rentabilidad incremental real.
 - **Transición a Descuentos Estacionales:** Supresión de descuentos de línea estáticos en productos de bajo margen.
 
-### B. Dimensión Financiera y Programación Lineal (Fase 5 - OE5 / OE6)
-- **Estructura Integral de Costos Operativos (COGS y Logística):** Modelado de empaque, mano de obra y comisiones de delivery.
-- **Modelo de Optimización Lineal LP (PuLP):** Maximización de la función objetivo de margen de contribución sujeta a costo de descuentos $\le 5,00\%$, margen bruto post-cupón $\ge 50,50\%$ y EBIT $\ge 25,00\%$ (Escenario E3).
-- **Matriz Definitiva de Asignación Promocional:** Reglas automatizadas por ítem y canal para implementación en producción.
+### B. Dimensión Financiera y Programación Lineal (Fase 5 — OE5 / OE6 — Resuelta)
+- **Modelo de Optimización Lineal LP (21 variables — HiGHS):** Formulado y resuelto sobre `base_oficial/` en [`optimizacion_lp_e3.py`](optimizacion_lp_e3.py) manteniendo constantes volumen, precios de lista y carta comercial (**Escenario E3**).
+- **Resultados E3 verificados:** reduce el costo total de descuentos de **7,24 % a 2,77 %** (`31,27M BDT`), eleva el margen bruto post-cupón a **51,96 %** s/ subtotal (**52,76 %** s/ ventas netas; `585,66M BDT`, **`+47,57M`** vs $S_0$), eleva el EBIT a **26,76 %** (`297,03M BDT`, **`+35,20M`**) y lleva la alineación descuento–margen a **$r = +0,8958$** ($p < 0,0001$).
+- **Documentación y Reporte:** [`BASES_Y_AVANCE_OPTIMIZACION.md`](Docs/04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md), [`propuesta_optimizacion_lp_e3.html`](propuesta_optimizacion_lp_e3.html), [`politica_descuentos_e3.csv`](resultados_modelizacion/politica_descuentos_e3.csv) y [`estado_resultados_e3.csv`](resultados_modelizacion/estado_resultados_e3.csv).
 
 ---
 
@@ -178,7 +179,7 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
 ```
 
 ### Funcionalidades de la Plataforma:
-- **Modelización Econométrica MCO (Fase 4 & 5):** Módulo interactivo con estimación de demanda log-lineal, elasticidad-precio (β₁ = -0.0792), simulación de 3 escenarios (E1 `538.09M BDT`, E2 `593.88M BDT` con ahorro `+55.80M BDT` y E3 LP), matriz de dispersión de 20 productos, análisis de sensibilidad (umbral **9.40%**) y gráficos Chart.js alineados con las finanzas auditadas en [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) y [`index.html`](index.html).
+- **Modelización Econométrica MCO & Optimización LP (Fase 4 & 5):** Módulo interactivo con estimación de demanda log-lineal, elasticidad-precio (β₁ = -0.0792), simulación de 3 escenarios (E1 `538.09M BDT`, E2 `593.88M BDT` con `+55.80M BDT` y E3 LP resuelto `585.66M BDT` / EBIT `297.03M` con `2.77%` desc.), análisis de sensibilidad (umbral **9.40%**) y reportes autónomos en [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html), [`propuesta_optimizacion_lp_e3.html`](propuesta_optimizacion_lp_e3.html) e [`index.html`](index.html).
 - **Diccionario de Tablas Completo (28 Tablas):** Especificación campo a campo de las 19 tablas del OLTP y las 9 tablas del Data Warehouse.
 - **Laboratorio y Gráficos SQL:** Consultas analíticas predefinidas para validar ventas por mes, ranking de productos y cuadres contables.
 - **Cadenas de Conexión:** Snippets listos para conectar Excel, Power BI, Python (pyodbc, SQLAlchemy) y Node.js.
@@ -186,6 +187,7 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
 - **Despliegue en la Nube (GitHub Pages):**
   * **Visualizador Web Principal (Menú Lateral Vertical):** [https://joseferm.github.io/JuiceCorner-DataScience/](https://joseferm.github.io/JuiceCorner-DataScience/)
   * **Reporte Autónomo de Modelización MCO:** [https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html](https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html)
+  * **Propuesta y Resultados Optimización LP (E3):** [https://joseferm.github.io/JuiceCorner-DataScience/propuesta_optimizacion_lp_e3.html](https://joseferm.github.io/JuiceCorner-DataScience/propuesta_optimizacion_lp_e3.html)
   * **Explicación y Comparativa Financiera (S0 Auditado):** [https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html](https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html)
 
 ---
@@ -286,7 +288,7 @@ Donde:
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **E1 — Línea Base Actual (S₀)** | **7.24%** *(s/ subtotal neto)* | **49.41%** *(50.64% s/ ventas netas; 51.84% pre-cupón)* | 78.843.704 | 538.085.603 | 0 BDT (Ref.) |
 | **E2 — Reasignación Moderada** | **2.02%** *(s/ lista; 2.04% s/ subtotal E2)* | **52.46%** *(53.67% pre-cupón)* | 23.046.530 | 593.882.777 | **+55.797.174 BDT** |
-| **E3 — Meta Optimizada LP (Fase 5)** | **≤ 5.00%** *(s/ subtotal neto)* | **≥ 50.50%** *(s/ subtotal neto; ≥ 51.75% s/ ventas netas)* | ≤ 54.450.427 | Ahorro ≥ 24,39M BDT | **Resolución con PuLP** |
+| **E3 — Óptimo LP Resuelto (Fase 5)** | **2.77%** *(31.27M: 14.15M línea + 17.12M cupón)* | **51.96%** *(52.76% s/ VN; EBIT 26.76% = 297.03M)* | 31.271.290 | 585.658.011 | **+47.572.408 BDT** *(+35.20M EBIT)* |
 
 > [!TIP]
 > **Umbral de Quiebre de Equilibrio (9.40%):** En el análisis de sensibilidad recalibrado con el COGS auditado de Etapa 1, la demanda total tendría que contraerse más de un **9.40%** (pérdida de 469.332 unidades) para que el Escenario E2 deje de ser superior a la línea base E1. Dado que la elasticidad-precio estimada es $\beta_1 = -0.0792$, la caída real esperada es menor a **0.5%**, asegurando la viabilidad comercial y financiera de la reasignación.
@@ -317,7 +319,7 @@ JuiceCorner-DataScience/
 │   ├── 01_Ingenieria_Datos_DW/                       # Justificación OLTP 3FN, Decálogo Kimball DW y auditoría
 │   ├── 02_Estadistica/                               # Inferencia (Rmd, reporte interactivo HTML, ANOVA, Kruskal-Wallis, Pearson r)
 │   ├── 03_Modelizacion_MCO/                          # Guía matricial MCO, Documentos A/B, bases y avance
-│   ├── 04_Optimizacion/                              # Bases y formulación LP (PuLP - Escenario E3)
+│   ├── 04_Optimizacion/                              # Bases y modelo LP simplificado resuelto (E3 — HiGHS)
 │   ├── 05_Finanzas_y_Marketing/                      # Modelo financiero Excel (Etapa 1), auditoría de insumos, costos y cupones
 │   ├── img/                                          # Figuras técnicas de soporte (figuras 1 a 6)
 │   └── visualizador_studio_preview.png               # Captura de pantalla de la plataforma SQL & BI Studio
@@ -336,7 +338,9 @@ JuiceCorner-DataScience/
 ├── actualizar_excel_finanzas.py                      # Etapa 1: actualización automatizada de JUICE_FIN_NOV2026.xlsx
 ├── modelizacion_mco.py                               # Script MCO OLS + White HC1 recalibrado con COGS Etapa 1
 ├── reporte_modelizacion_mco.html                     # Reporte ejecutivo y analítico de la modelización MCO
-├── resultados_modelizacion/                          # Salidas MCO (19.4k obs, coefs, E1/E2) y tablas auditadas de Etapa 1
+├── optimizacion_lp_e3.py                             # Solver LP simplificado (21 variables — HiGHS) para Escenario E3
+├── propuesta_optimizacion_lp_e3.html                 # Reporte interactivo de política óptima E3 y comparativa P&L
+├── resultados_modelizacion/                          # Salidas MCO (19.4k obs, coefs, E1/E2), Etapa 1 y política E3 LP
 ├── JuiceCorner_DW.sql                                # DDL del Data Warehouse dimensional (Modelo Estrella)
 ├── JuiceCorner_OLTP.sql                              # DDL de la base de datos transaccional (19 tablas 3FN)
 └── README.md                                         # Portal de documentación centralizada del proyecto

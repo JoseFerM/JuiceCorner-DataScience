@@ -562,7 +562,7 @@
               <span>🎓 Marco Introductorio & Sustentación (Esta pantalla)</span>
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-              <strong>Qué decir:</strong> <em>"Buenos días/tardes. El proyecto aborda la erosión del margen de Juice Corner BD en Dhaka, Bangladesh. A partir del censo de 1.000.000 de órdenes demostramos que la empresa gasta el 7,24 % en descuentos desalineados de la rentabilidad (r = -0,19). Nuestro objetivo general es diseñar una nueva política que reduzca el gasto a ≤ 5,00 % y eleve el margen bruto post-cupón del 50,64 % al 51,75 %, recuperando más de 24 millones de BDT semestrales sin subir los precios de la carta."</em>
+              <strong>Qué decir:</strong> <em>"Buenos días/tardes. El proyecto aborda la erosión del margen de Juice Corner BD en Dhaka, Bangladesh. A partir del censo de 1.000.000 de órdenes demostramos que la empresa gasta el 7,24 % en descuentos desalineados de la rentabilidad (r = +0,0045 auditado Etapa 1; r = -0,19 en base R previa). Nuestro objetivo general es diseñar una nueva política que reduzca el gasto a ≤ 5,00 % y eleve el margen bruto post-cupón del 50,64 % al 51,75 % o más (49,41 % → ≥ 50,50 % s/ subtotal neto), recuperando más de 24 millones de BDT semestrales sin subir los precios de la carta."</em>
             </p>
           </div>
 
@@ -1076,7 +1076,15 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
             </a>
             <a href="reporte_modelizacion_mco.html" target="_blank" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow-lg shadow-indigo-600/30">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-              <span>Abrir Reporte Ejecutivo Autónomo</span>
+              <span>Abrir Reporte Ejecutivo MCO</span>
+            </a>
+            <a href="propuesta_optimizacion_lp_e3.html" target="_blank" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition shadow-lg shadow-cyan-600/30">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              <span>Propuesta Optimización LP (E3)</span>
+            </a>
+            <a href="resultados_modelizacion/politica_descuentos_e3.csv" download class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-slate-200 text-xs font-medium transition border border-slate-700">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Política Óptima E3 CSV</span>
             </a>
             <a href="resultados_modelizacion/coeficientes_mco.csv" download class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-slate-200 text-xs font-medium transition border border-slate-700">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -1145,16 +1153,17 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">Simulación de Escenarios: Descuentos vs Margen</h3>
-              <p class="text-xs text-slate-500">Comparativa E1 (Actual) vs E2 (Moderado) vs E3 (Meta LP)</p>
+              <p class="text-xs text-slate-500">Comparativa E1 (Actual) vs E2 (Moderado) vs E3 (LP Óptimo Resuelto)</p>
             </div>
             <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-bold">Escenarios</span>
           </div>
           <div class="relative h-64">
             <canvas id="chartEscenarios"></canvas>
           </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between">
-            <span>E1: 7.24% desc / 49.41% margen</span>
-            <span class="font-bold text-emerald-600 dark:text-emerald-400">E2: 2.02% desc / 52.46% margen (+55.80M BDT)</span>
+          <div class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap justify-between gap-2">
+            <span>E1: 7.24% / 50.64% VN</span>
+            <span class="font-semibold text-amber-600 dark:text-amber-400">E2: 2.02% / 53.10% VN</span>
+            <span class="font-bold text-emerald-600 dark:text-emerald-400">E3 LP: 2.77% / 52.76% VN (EBIT 26.76%)</span>
           </div>
         </div>
 
@@ -1477,17 +1486,18 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
         <div class="glass-card rounded-2xl p-5 shadow-sm border border-emerald-500/40 dark:border-emerald-500/40 space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Escenario 3 (E3)</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Fase 5 (LP)</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Fase 5 (LP Resuelto)</span>
           </div>
-          <h4 class="text-base font-bold text-slate-800 dark:text-slate-200">Optimización Lineal Simplex</h4>
+          <h4 class="text-base font-bold text-slate-800 dark:text-slate-200">Optimización Lineal Simplex (HiGHS)</h4>
           <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-            <div class="flex justify-between"><span class="text-slate-500">Costo Descuentos:</span><span class="font-bold font-mono text-emerald-600">&le; 5.00% (&le; 54.45M BDT)</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Margen Bruto (Post-cupón):</span><span class="font-bold font-mono text-emerald-600">&ge; 51.75%</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Volumen Global:</span><span class="font-bold font-mono">4.995.377 un. (Constante)</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Resolución:</span><span class="font-bold font-mono text-indigo-600">PuLP / scipy.optimize</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Costo Descuentos:</span><span class="font-bold font-mono text-emerald-600">2.77% (31.27M BDT)</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Margen Post-Cupón:</span><span class="font-bold font-mono text-emerald-600">51.96% s/ Subt. · 52.76% s/ VN</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Margen / EBIT Final:</span><span class="font-bold font-mono text-emerald-600">585.66M (+47.57M) · EBIT 26.76%</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Solver y Variables:</span><span class="font-bold font-mono text-indigo-600">21 vars (scipy.optimize)</span></div>
           </div>
           <p class="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-            Formalización matemática como modelo de Programación Lineal con 20 variables de decisión y restricciones de capacidad y demanda.
+            Política óptima por tramo (0%, 0–5%, 4–12%) con volumen y carta constantes; alineación sube a r = +0.8958.
+            <a href="propuesta_optimizacion_lp_e3.html" target="_blank" class="text-cyan-500 hover:underline font-bold ml-1">Ver reporte LP E3 →</a>
           </p>
         </div>
       </div>
@@ -1626,20 +1636,20 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
                   <strong>"Los parámetros estimados alimentan la simulación de escenarios (actual, moderado y optimizado) con volumen constante"</strong>
                 </td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300">
-                  3 escenarios simulados: E1 (7.24% desc, 49.41% margen s/ subtotal), E2 (2.02% desc, 52.46% margen, +55.80M BDT ahorro), E3 (Meta LP &le;5% / &ge;51.75%).
+                  3 escenarios simulados: E1 (7.24% desc, 49.41% margen s/ subt.), E2 (2.02% desc, 52.46% margen, +55.80M BDT) y E3 LP resuelto (2.77% desc, 51.96% s/ subt. / 52.76% s/ VN, +47.57M margen, EBIT 26.76%).
                 </td>
                 <td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">✅ COMPLETADO</span></td>
-                <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">E2 validado de inmediato; E3 formulado para Fase 5</td>
+                <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">E2 y <a href="propuesta_optimizacion_lp_e3.html" target="_blank" class="text-indigo-600 dark:text-indigo-400 hover:underline font-bold">E3 LP resuelto</a> en Fase 5</td>
               </tr>
               <tr>
                 <td class="py-3 px-3">
                   <strong>"Validar cómo reasignar la mezcla hacia ítems rentables para elevar el margen bruto post-cupón al 51,75% o más"</strong>
                 </td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300">
-                  E2 alcanza 52.46% solo reasignando tasas de descuento y eliminando subsidios en productos de bajo margen (&lt;50%). Para optimizar aún más en Fase 5, se controla la emisión de cupones y se focaliza el Tramo 3 (≥60% margen).
+                  Tanto E2 (53.10% s/ VN) como E3 LP óptimo (52.76% s/ VN, 51.96% s/ subt. y EBIT 26.76% = 297.03M BDT) cumplen las metas S₁ manteniendo volumen, precios de lista y carta constantes.
                 </td>
-                <td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold text-[11px]">🎯 FASE 5 (LP)</span></td>
-                <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">Resolución mediante Programación Lineal con solver PuLP</td>
+                <td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">✅ COMPLETADO</span></td>
+                <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium"><code>optimizacion_lp_e3.py</code> (21 variables HiGHS)</td>
               </tr>
             </tbody>
           </table>
@@ -2780,17 +2790,17 @@ ORDER BY auditoria_id DESC;`,
         chartEscenariosInstance = new Chart(ctxEsc.getContext('2d'), {
           type: 'bar',
           data: {
-            labels: ['E1: Actual (S₀)', 'E2: Reasignación Moderada', 'E3: Meta LP (Fase 5)'],
+            labels: ['E1: Actual (S₀)', 'E2: Reasignación Moderada', 'E3: LP Óptimo (Fase 5)'],
             datasets: [
               {
                 label: 'Costo Descuentos (% Subtotal)',
-                data: [7.24, 2.02, 5.00],
+                data: [7.24, 2.02, 2.77],
                 backgroundColor: ['rgba(239, 68, 68, 0.85)', 'rgba(16, 185, 129, 0.85)', 'rgba(59, 130, 246, 0.85)'],
                 borderRadius: 8
               },
               {
                 label: 'Margen Bruto Global (%)',
-                data: [50.64, 53.10, 51.75],
+                data: [50.64, 53.10, 52.76],
                 backgroundColor: ['rgba(244, 63, 94, 0.4)', 'rgba(99, 102, 241, 0.85)', 'rgba(16, 185, 129, 0.85)'],
                 borderRadius: 8
               }
