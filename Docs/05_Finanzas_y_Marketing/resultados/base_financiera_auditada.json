@@ -1,0 +1,64 @@
+{
+  "proyecto": "Juice Corner BD (Dhaka, Bangladesh)",
+  "moneda": "BDT",
+  "periodo_base_s0": {
+    "fecha_inicio": "2026-01-11",
+    "fecha_fin": "2026-06-21",
+    "dias": 162,
+    "ordenes": 1000000,
+    "unidades_totales": 4995377
+  },
+  "catalogo": {
+    "total_productos": 20,
+    "total_insumos": 45,
+    "insumos_originales_validados": 18,
+    "insumos_originales_corregidos": 2,
+    "insumos_nuevos_documentados": 23,
+    "empaques_documentados": 2,
+    "merma_fresca_pct": 12.0
+  },
+  "resultados_s0": {
+    "ventas_brutas_lista_bdt": 1141384850.0,
+    "descuentos_linea_bdt": 52376310.0,
+    "subtotal_neto_bdt": 1089008540.0,
+    "cupones_bdt": 26467393.5,
+    "ventas_netas_bdt": 1062541146.5,
+    "cogs_real_auditado_bdt": 524455543.1,
+    "margen_bruto_pre_cupon_bdt": 564552996.9,
+    "margen_bruto_post_cupon_bdt": 538085603.4,
+    "margen_bruto_post_cupon_pct_subtotal": 49.41,
+    "margen_bruto_post_cupon_pct_ventas_netas": 50.64,
+    "opex_26pct_bdt": 276260698.09,
+    "ebit_bdt": 261824905.31,
+    "ebit_pct_ventas_netas": 24.64,
+    "punto_equilibrio_bdt": 545523531.99,
+    "punto_equilibrio_unidades": 2564696.64,
+    "descuento_total_pct_subtotal": 7.24
+  },
+  "metas_s1": {
+    "descuento_total_max_pct_subtotal": 5.0,
+    "margen_bruto_post_cupon_min_pct_subtotal": 50.5,
+    "margen_bruto_post_cupon_min_pct_ventas_netas": 51.75,
+    "ebit_min_pct_ventas_netas": 25.0,
+    "productos_bajo_45pct_en_promo": 0
+  },
+  "excel_financiero_oficial": {
+    "archivo": "Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx",
+    "hojas": [
+      "products",
+      "ingredients",
+      "Estado_Resultados",
+      "Supuestos"
+    ],
+    "equivalencia_terminos": {
+      "Precio de carta": "precio_lista_bdt",
+      "Costo de ingredientes (unitario)": "cogs_unitario_bdt",
+      "Rebajas en productos": "descuento_linea_bdt",
+      "Costo de ingredientes (total)": "cogs_total_bdt",
+      "Gastos fijos y operativos (26%)": "opex_26pct_bdt",
+      "Ganancia final del negocio": "ebit_bdt",
+      "Situacion actual": "S0 (base 162 dias)",
+      "Meta": "S1 (politica objetivo)"
+    }
+  }
+}

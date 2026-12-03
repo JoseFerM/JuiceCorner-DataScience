@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelo LP Simplificado (Fase 5 — Escenario E3) | Juice Corner BD</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --card-alt: #162032; --border: #334155;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399;
+    --amber: #fbbf24; --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding: 28px 20px; }
+  .container { max-width: 1180px; margin: 0 auto; }
+  header { margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+  header h1 { font-size: 1.75rem; color: #fff; margin-bottom: 6px; }
+  header p { color: var(--muted); font-size: 0.95rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .val { font-size: 1.55rem; font-weight: 700; color: #fff; margin: 4px 0; }
+  .kpi .sub { font-size: 0.82rem; color: var(--green); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 22px; }
+  h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 12px; }
+  h3 { font-size: 1rem; color: #fff; margin: 14px 0 6px; }
+  p, li { font-size: 0.93rem; color: var(--text); }
+  ul { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 6px; }
+  .math-box { background: var(--card-alt); border-left: 3px solid var(--accent); padding: 13px 16px; border-radius: 0 8px 8px 0; font-family: "Cascadia Code", Consolas, monospace; font-size: 0.88rem; margin: 10px 0; overflow-x: auto; }
+  .goal-box { background: rgba(56,189,248,0.08); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 0.92rem; }
+  .warn-box { background: rgba(251,191,36,0.08); border-left: 3px solid var(--amber); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 0.9rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--card-alt); color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover td { background: rgba(56,189,248,0.05); }
+  .badge { padding: 2px 7px; border-radius: 5px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
+  .badge-green { background: rgba(52,211,153,0.16); color: var(--green); }
+  .badge-amber { background: rgba(251,191,36,0.16); color: var(--amber); }
+  .badge-red { background: rgba(248,113,113,0.16); color: var(--red); }
+  .pos { color: var(--green); } .neg { color: var(--red); }
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Modelo de Programación Lineal Simplificado — Política de Descuentos (E3)</h1>
+    <p>Juice Corner BD (Dhaka) · 21 Variables · Volumen, Precios de Lista y Carta Constantes · Base Oficial Auditada (4.995.377 uds)</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="label">Descuento Total s/ Subtotal</div>
+      <div class="val">2.77%</div>
+      <div class="sub">S₀: 7.24% → Meta &le; 5.00%</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Margen Bruto Post-Cupón (s/ Subt.)</div>
+      <div class="val">51.96%</div>
+      <div class="sub">S₀: 49.41% → Meta &ge; 50.50%</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Margen Bruto Post-Cupón (s/ VN)</div>
+      <div class="val">52.76%</div>
+      <div class="sub">S₀: 50.64% → Meta &ge; 51.75%</div>
+    </div>
+    <div class="kpi">
+      <div class="label">EBIT (Ganancia Final s/ VN)</div>
+      <div class="val">26.76%</div>
+      <div class="sub">S₀: 24.64% (297.03M BDT) → Meta &ge; 25.00%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. Coherencia con el Objetivo General y Justificante de Simplicidad</h2>
+    <div class="goal-box">
+      <strong>Objetivo General del Proyecto:</strong> Diseñar una política de descuentos para los 20 productos de Juice Corner BD que reduzca los descuentos del <strong>7,24 % al 5 % o menos</strong> del subtotal neto y aumente el margen global, <strong>manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta</strong>.
+    </div>
+    <ul>
+      <li><strong>Por qué es un LP puro y simple (solo 21 variables):</strong> Como el volumen por producto <code>Qᵢ⁰</code>, los precios de lista <code>Pᵢ</code> y el costo unitario <code>Cᵢ</code> se mantienen constantes, las únicas incógnitas son las <strong>20 tasas de descuento de línea (<code>d₁...d₂₀</code>)</strong> y el <strong>presupuesto de cupones (<code>K</code>)</strong>. No hay términos bilineales (<code>dᵢ &middot; qᵢ</code>) ni hace falta modelar 45 ecuaciones de ingredientes porque el consumo de insumos es idéntico al de S₀.</li>
+      <li><strong>Reglas comerciales claras por tramo S₁ (<code>06_parametros_optimizacion_lp.csv</code>):</strong>
+        <ul>
+          <li><code>EXCLUIR_PROMO</code> (margen &lt; 45 %, 3 ítems): <strong>0 %</strong> fijo (cero subsidio a productos poco rentables).</li>
+          <li><code>LIMITAR_PROMO</code> (45–60 %, 10 ítems): <strong>0–5 %</strong> (2–5 % si es estacional para mantener rotación).</li>
+          <li><code>PROMOVER</code> (&ge; 60 %, 7 ítems): <strong>4–12 %</strong> (piso mínimo del 4 % para sostener atractivo comercial).</li>
+        </ul>
+      </li>
+      <li><strong>Cupones controlados (<code>K</code>):</strong> Se fija una banda operativa de cupones focalizados entre <strong>1,5 % y 2,5 %</strong> de las ventas a lista (bajando desde 26,47M BDT en S₀ a 17,12M BDT).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2. Formulación Matemática Exacta (Programación Lineal)</h2>
+    <h3>Variables de Decisión (21 variables)</h3>
+    <div class="math-box">
+      dᵢ &ge; 0 : tasa de descuento de línea para el producto i &isin; {1, ..., 20}<br>
+      K &ge; 0 &nbsp;: presupuesto total de cupones a nivel orden (en BDT)
+    </div>
+    <h3>Función Objetivo (Maximizar Margen Bruto Post-Cupón en BDT)</h3>
+    <div class="math-box">
+      Max Z = &Sigma;ᵢ [ Pᵢ&middot;(1 - dᵢ) - Cᵢ ] &middot; Qᵢ⁰ - K<br>
+      <span style="color:#94a3b8">(Equivalente lineal a minimizar el gasto total promocional: Min &Sigma;ᵢ (Pᵢ&middot;Qᵢ⁰)&middot;dᵢ + K)</span>
+    </div>
+    <h3>Restricciones Lineales (4 grupos)</h3>
+    <div class="math-box">
+      1) Tope de descuento total &le; 5.00% s/ subtotal neto:<br>
+         &nbsp;&nbsp; 1.05 &middot; &Sigma;ᵢ (Pᵢ&middot;Qᵢ⁰)&middot;dᵢ + K &le; 0.05 &middot; &Sigma;ᵢ (Pᵢ&middot;Qᵢ⁰)<br><br>
+      2) Piso de margen bruto post-cupón &ge; 50.50% s/ subtotal (&ge; 51.75% s/ VN) y EBIT &ge; 25%:<br>
+         &nbsp;&nbsp; Z &ge; 0.505 &middot; &Sigma;ᵢ Pᵢ&middot;Qᵢ⁰&middot;(1 - dᵢ) &nbsp;&nbsp; y &nbsp;&nbsp; Z &ge; 0.5175 &middot; [&Sigma;ᵢ Pᵢ&middot;Qᵢ⁰&middot;(1 - dᵢ) - K]<br><br>
+      3) Cotas por tramo S₁ (20 productos):<br>
+         &nbsp;&nbsp; dᵢ<sup>min</sup> &le; dᵢ &le; dᵢ<sup>max</sup> &nbsp;&nbsp; &forall; i &isin; {1,...,20}<br><br>
+      4) Banda de cupones focalizados:<br>
+         &nbsp;&nbsp; 0.015 &middot; R⁰ &le; K &le; 0.025 &middot; R⁰ &nbsp;&nbsp; (donde R⁰ = &Sigma;ᵢ Pᵢ&middot;Qᵢ⁰ = 1,141,384,850 BDT)
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Comparativa Financiera: Situación Actual (S₀) vs. Política LP Óptima (E3)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Concepto (Estado de Resultados)</th>
+          <th class="num">S₀ Real Auditado</th>
+          <th class="num">E3 LP Simplificado</th>
+          <th class="num">Variación vs. S₀</th>
+          <th class="num">Meta S₁</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Ventas Brutas a Precio de Lista</td><td class="num">1,141.38M</td><td class="num">1,141.38M</td><td class="num">0.00M (constante)</td><td class="num">Constante</td></tr>
+        <tr><td>(-) Descuentos de Línea</td><td class="num">52.38M</td><td class="num">14.15M</td><td class="num pos">-38.23M</td><td class="num">—</td></tr>
+        <tr><td>(-) Cupones a Nivel Orden</td><td class="num">26.47M</td><td class="num">17.12M</td><td class="num pos">-9.35M</td><td class="num">—</td></tr>
+        <tr><td><strong>(-) Descuentos Totales (% s/ Subtotal)</strong></td><td class="num neg">78.84M (7.24%)</td><td class="num pos"><strong>31.27M (2.77%)</strong></td><td class="num pos">-47.57M</td><td class="num">&le; 5.00%</td></tr>
+        <tr><td>Subtotal Neto</td><td class="num">1,089.01M</td><td class="num">1,127.23M</td><td class="num pos">+38.23M</td><td class="num">—</td></tr>
+        <tr><td>Ventas Netas (Post-Cupón)</td><td class="num">1,062.54M</td><td class="num">1,110.11M</td><td class="num pos">+47.57M</td><td class="num">—</td></tr>
+        <tr><td>(-) COGS Real Auditado</td><td class="num">524.46M</td><td class="num">524.46M</td><td class="num">0.00M (vol. constante)</td><td class="num">—</td></tr>
+        <tr><td><strong>Margen Bruto Post-Cupón</strong></td><td class="num">538.09M</td><td class="num pos"><strong>585.66M</strong></td><td class="num pos">+47.57M</td><td class="num">—</td></tr>
+        <tr><td><strong>% Margen s/ Subtotal Neto</strong></td><td class="num neg">49.41%</td><td class="num pos"><strong>51.96%</strong></td><td class="num pos">+2.55 pp</td><td class="num">&ge; 50.50%</td></tr>
+        <tr><td><strong>% Margen s/ Ventas Netas</strong></td><td class="num neg">50.64%</td><td class="num pos"><strong>52.76%</strong></td><td class="num pos">+2.12 pp</td><td class="num">&ge; 51.75%</td></tr>
+        <tr><td>(-) OPEX (26% Ventas Netas)</td><td class="num">276.26M</td><td class="num">288.63M</td><td class="num">+12.37M</td><td class="num">26.00%</td></tr>
+        <tr><td><strong>EBIT (Ganancia Final)</strong></td><td class="num">261.82M (24.64%)</td><td class="num pos"><strong>297.03M (26.76%)</strong></td><td class="num pos">+35.20M</td><td class="num">&ge; 25.00%</td></tr>
+      </tbody>
+    </table>
+    <div class="warn-box">
+      <strong>Validación con elasticidad MCO (&beta;₁ = -0,0792):</strong> La reducción de descuentos de 7,24 % a 2,77 % implica una variación de precio efectivo de ~4,82 %, lo que bajo elasticidad -0,0792 representa una caída potencial de volumen de apenas <strong>~0,38 %</strong> (muy por debajo del umbral de equilibrio de 9,40 %).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Política Óptima de Descuentos por Producto (20 Productos)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Producto</th><th>Regla S₁</th><th>Estacional</th>
+          <th class="num">Pᵢ</th><th class="num">Cᵢ</th><th class="num">Qᵢ⁰ (fijo)</th>
+          <th class="num">Banda dᵢ</th><th class="num">dᵢ⁰ (S₀)</th><th class="num">dᵢ* (E3)</th>
+          <th class="num">Margen S₀</th><th class="num">Margen E3</th><th class="num">&Delta; Margen</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>Pure Mango Splash</strong></td>
+        <td><span class="badge badge-green">PROMOVER</span></td>
+        <td>Sí</td>
+        <td class="num">180</td>
+        <td class="num">51.92</td>
+        <td class="num">249,353</td>
+        <td class="num">4%–12%</td>
+        <td class="num">11.11%</td>
+        <td class="num"><strong>4.00%</strong></td>
+        <td class="num">26.95M</td>
+        <td class="num"><strong>30.14M</strong></td>
+        <td class="num pos">+3.19M</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>Watermelon Cooler</strong></td>
+        <td><span class="badge badge-green">PROMOVER</span></td>
+        <td>Sí</td>
+        <td class="num">150</td>
+        <td class="num">44.28</td>
+        <td class="num">250,602</td>
+        <td class="num">4%–12%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>4.00%</strong></td>
+        <td class="num">26.49M</td>
+        <td class="num"><strong>24.99M</strong></td>
+        <td class="num neg">-1.50M</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Orange Citrus Detox</strong></td>
+        <td><span class="badge badge-green">PROMOVER</span></td>
+        <td>No</td>
+        <td class="num">200</td>
+        <td class="num">79.56</td>
+        <td class="num">249,013</td>
+        <td class="num">4%–12%</td>
+        <td class="num">10.00%</td>
+        <td class="num"><strong>4.00%</strong></td>
+        <td class="num">25.01M</td>
+        <td class="num"><strong>28.00M</strong></td>
+        <td class="num pos">+2.99M</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>Green Apple Delight</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">220</td>
+        <td class="num">108.62</td>
+        <td class="num">249,623</td>
+        <td class="num">0%–5%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">27.80M</td>
+        <td class="num"><strong>27.80M</strong></td>
+        <td class="num ">+0.00M</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>Avocado Banana Energy</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">280</td>
+        <td class="num">141.80</td>
+        <td class="num">249,740</td>
+        <td class="num">0%–5%</td>
+        <td class="num">10.71%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">27.02M</td>
+        <td class="num"><strong>34.51M</strong></td>
+        <td class="num pos">+7.49M</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><strong>Berry Blast Smoothie</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">300</td>
+        <td class="num">149.32</td>
+        <td class="num">249,858</td>
+        <td class="num">0%–5%</td>
+        <td class="num">10.00%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">30.15M</td>
+        <td class="num"><strong>37.65M</strong></td>
+        <td class="num pos">+7.50M</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><strong>Tropical Mango Smoothie</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>Sí</td>
+        <td class="num">250</td>
+        <td class="num">101.88</td>
+        <td class="num">250,621</td>
+        <td class="num">2%–5%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>2.00%</strong></td>
+        <td class="num">37.12M</td>
+        <td class="num"><strong>35.87M</strong></td>
+        <td class="num neg">-1.25M</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><strong>Green Detox Smoothie</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">260</td>
+        <td class="num">142.04</td>
+        <td class="num">249,841</td>
+        <td class="num">0%–5%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">29.47M</td>
+        <td class="num"><strong>29.47M</strong></td>
+        <td class="num ">+0.00M</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><strong>Classic Chocolate Shake</strong></td>
+        <td><span class="badge badge-red">EXCLUIR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">220</td>
+        <td class="num">123.50</td>
+        <td class="num">249,667</td>
+        <td class="num">0%–0%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">24.09M</td>
+        <td class="num"><strong>24.09M</strong></td>
+        <td class="num ">+0.00M</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><strong>Vanilla Bean Milkshake</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">200</td>
+        <td class="num">99.50</td>
+        <td class="num">248,416</td>
+        <td class="num">0%–5%</td>
+        <td class="num">10.00%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">20.00M</td>
+        <td class="num"><strong>24.97M</strong></td>
+        <td class="num pos">+4.97M</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td><strong>Strawberry Cream Shake</strong></td>
+        <td><span class="badge badge-red">EXCLUIR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">240</td>
+        <td class="num">145.84</td>
+        <td class="num">248,870</td>
+        <td class="num">0%–0%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">23.43M</td>
+        <td class="num"><strong>23.43M</strong></td>
+        <td class="num ">+0.00M</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td><strong>Oreo Crunch Shake</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">250</td>
+        <td class="num">124.00</td>
+        <td class="num">249,393</td>
+        <td class="num">0%–5%</td>
+        <td class="num">8.00%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">26.44M</td>
+        <td class="num"><strong>31.42M</strong></td>
+        <td class="num pos">+4.99M</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td><strong>Virgin Mojito</strong></td>
+        <td><span class="badge badge-green">PROMOVER</span></td>
+        <td>No</td>
+        <td class="num">160</td>
+        <td class="num">53.80</td>
+        <td class="num">250,110</td>
+        <td class="num">4%–12%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>4.00%</strong></td>
+        <td class="num">26.56M</td>
+        <td class="num"><strong>24.96M</strong></td>
+        <td class="num neg">-1.60M</td>
+      </tr>
+      <tr>
+        <td>14</td>
+        <td><strong>Blue Lagoon Mocktail</strong></td>
+        <td><span class="badge badge-green">PROMOVER</span></td>
+        <td>No</td>
+        <td class="num">180</td>
+        <td class="num">56.31</td>
+        <td class="num">249,804</td>
+        <td class="num">4%–12%</td>
+        <td class="num">11.11%</td>
+        <td class="num"><strong>4.00%</strong></td>
+        <td class="num">25.90M</td>
+        <td class="num"><strong>29.10M</strong></td>
+        <td class="num pos">+3.20M</td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td><strong>Sunrise Citrus Fizz</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">190</td>
+        <td class="num">85.07</td>
+        <td class="num">249,903</td>
+        <td class="num">0%–5%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">26.22M</td>
+        <td class="num"><strong>26.22M</strong></td>
+        <td class="num ">+0.00M</td>
+      </tr>
+      <tr>
+        <td>16</td>
+        <td><strong>Pina Colada Mocktail</strong></td>
+        <td><span class="badge badge-green">PROMOVER</span></td>
+        <td>No</td>
+        <td class="num">220</td>
+        <td class="num">71.54</td>
+        <td class="num">250,788</td>
+        <td class="num">4%–12%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>4.00%</strong></td>
+        <td class="num">37.23M</td>
+        <td class="num"><strong>35.03M</strong></td>
+        <td class="num neg">-2.21M</td>
+      </tr>
+      <tr>
+        <td>17</td>
+        <td><strong>Grilled Chicken Sandwich</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">250</td>
+        <td class="num">110.20</td>
+        <td class="num">250,952</td>
+        <td class="num">0%–5%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">35.08M</td>
+        <td class="num"><strong>35.08M</strong></td>
+        <td class="num ">+0.00M</td>
+      </tr>
+      <tr>
+        <td>18</td>
+        <td><strong>Club Sandwich Deluxe</strong></td>
+        <td><span class="badge badge-red">EXCLUIR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">300</td>
+        <td class="num">178.11</td>
+        <td class="num">249,542</td>
+        <td class="num">0%–0%</td>
+        <td class="num">6.67%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">25.43M</td>
+        <td class="num"><strong>30.42M</strong></td>
+        <td class="num pos">+4.99M</td>
+      </tr>
+      <tr>
+        <td>19</td>
+        <td><strong>Exotic Fruit Bowl</strong></td>
+        <td><span class="badge badge-green">PROMOVER</span></td>
+        <td>Sí</td>
+        <td class="num">200</td>
+        <td class="num">70.72</td>
+        <td class="num">250,016</td>
+        <td class="num">4%–12%</td>
+        <td class="num">0.00%</td>
+        <td class="num"><strong>4.00%</strong></td>
+        <td class="num">32.32M</td>
+        <td class="num"><strong>30.32M</strong></td>
+        <td class="num neg">-2.00M</td>
+      </tr>
+      <tr>
+        <td>20</td>
+        <td><strong>Caesar Salad with Chicken</strong></td>
+        <td><span class="badge badge-amber">LIMITAR_PROMO</span></td>
+        <td>No</td>
+        <td class="num">320</td>
+        <td class="num">162.35</td>
+        <td class="num">249,265</td>
+        <td class="num">0%–5%</td>
+        <td class="num">9.38%</td>
+        <td class="num"><strong>0.00%</strong></td>
+        <td class="num">31.82M</td>
+        <td class="num"><strong>39.30M</strong></td>
+        <td class="num pos">+7.48M</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Proyecto Integrador · Juice Corner BD · Modelo LP Simplificado (21 variables) sobre <code>base_oficial/</code>
+  </footer>
+</div>
+</body>
+</html>

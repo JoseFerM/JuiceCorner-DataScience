@@ -1,0 +1,113 @@
+﻿product_id,product_name,ingredient_id,ingredient_name,quantity,unit,tipo_linea,cost_per_unit_bdt_dhaka,costo_linea_bdt,observacion
+1,Pure Mango Splash,1,Mango,0.3,kg,Original,120.0,36.0,Conservado del dataset original
+1,Pure Mango Splash,14,Sugar,0.02,kg,Original,130.0,2.6,Conservado del dataset original
+1,Pure Mango Splash,16,Ice Cubes,0.1,kg,Original,20.0,2.0,Conservado del dataset original
+1,Pure Mango Splash,0,Merma fresca (12%),0.12,factor,Merma,36.0,4.32,12% desperdicio/cascara en frutas y verduras frescas
+1,Pure Mango Splash,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+2,Watermelon Cooler,2,Watermelon,0.4,kg,Original,60.0,24.0,Conservado del dataset original
+2,Watermelon Cooler,13,Mint Leaves,5.0,gram,Original,1.5,7.5,Conservado del dataset original
+2,Watermelon Cooler,16,Ice Cubes,0.1,kg,Original,20.0,2.0,Conservado del dataset original
+2,Watermelon Cooler,0,Merma fresca (12%),0.12,factor,Merma,31.5,3.78,12% desperdicio/cascara en frutas y verduras frescas
+2,Watermelon Cooler,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+3,Orange Citrus Detox,3,Orange,0.35,kg,Original,180.0,63.0,Conservado del dataset original
+3,Orange Citrus Detox,16,Ice Cubes,0.1,kg,Original,20.0,2.0,Conservado del dataset original
+3,Orange Citrus Detox,0,Merma fresca (12%),0.12,factor,Merma,63.0,7.56,12% desperdicio/cascara en frutas y verduras frescas
+3,Orange Citrus Detox,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+4,Green Apple Delight,4,Green Apple,0.3,kg,Original,250.0,75.0,Conservado del dataset original
+4,Green Apple Delight,16,Ice Cubes,0.1,kg,Original,20.0,2.0,Conservado del dataset original
+4,Green Apple Delight,21,Celery (Apio),0.04,kg,Agregado,300.0,12.0,Faltante: apio (40g)
+4,Green Apple Delight,22,Ginger (Jengibre / Ada),0.015,kg,Agregado,130.0,1.95,Faltante: jengibre (15g)
+4,Green Apple Delight,0,Merma fresca (12%),0.12,factor,Merma,88.95,10.67,12% desperdicio/cascara en frutas y verduras frescas
+4,Green Apple Delight,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+5,Avocado Banana Energy,5,Avocado,0.1,kg,Ajuste/Reemplazo,800.0,80.0,Porcion comestible realista de palta (100g pulpa neta en batido)
+5,Avocado Banana Energy,6,Banana,1.0,piece,Original,10.0,10.0,Conservado del dataset original
+5,Avocado Banana Energy,9,Whole Milk,0.2,liter,Original,90.0,18.0,Conservado del dataset original
+5,Avocado Banana Energy,15,Honey,0.02,liter,Original,800.0,16.0,Conservado del dataset original
+5,Avocado Banana Energy,0,Merma fresca (12%),0.12,factor,Merma,90.0,10.8,12% desperdicio/cascara en frutas y verduras frescas
+5,Avocado Banana Energy,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+6,Berry Blast Smoothie,7,Strawberries,0.06,kg,Ajuste/Reemplazo,350.0,21.0,Porcion comercial de fresa en mix de berries (60g)
+6,Berry Blast Smoothie,8,Blueberries,0.04,kg,Ajuste/Reemplazo,950.0,38.0,Porcion comercial de arandano en mix de berries (40g)
+6,Berry Blast Smoothie,12,Greek Yogurt,0.08,kg,Ajuste/Reemplazo,450.0,36.0,Porcion estandar yogur griego (80g)
+6,Berry Blast Smoothie,9,Whole Milk,0.12,liter,Ajuste/Reemplazo,90.0,10.8,Base liquida leche (120ml)
+6,Berry Blast Smoothie,23,Raspberries (Frozen/Puree),0.04,kg,Agregado,850.0,34.0,Faltante: frambuesas (40g)
+6,Berry Blast Smoothie,0,Merma fresca (12%),0.12,factor,Merma,21.0,2.52,12% desperdicio/cascara en frutas y verduras frescas
+6,Berry Blast Smoothie,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+7,Tropical Mango Smoothie,1,Mango,0.2,kg,Original,120.0,24.0,Conservado del dataset original
+7,Tropical Mango Smoothie,24,Coconut Milk (Canned),0.1,liter,Ajuste/Reemplazo,600.0,60.0,Sustituye leche entera por leche de coco segun descripcion
+7,Tropical Mango Smoothie,25,Chia Seeds,0.01,kg,Agregado,800.0,8.0,Faltante: semillas de chia (10g)
+7,Tropical Mango Smoothie,0,Merma fresca (12%),0.12,factor,Merma,24.0,2.88,12% desperdicio/cascara en frutas y verduras frescas
+7,Tropical Mango Smoothie,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+8,Green Detox Smoothie,4,Green Apple,0.1,kg,Ajuste/Reemplazo,250.0,25.0,Ajuste porcion manzana verde (100g) para balancear con kiwi y espinaca
+8,Green Detox Smoothie,28,Almond Milk,0.15,liter,Ajuste/Reemplazo,400.0,60.0,Sustituye leche entera por leche de almendras (150ml)
+8,Green Detox Smoothie,26,Spinach (Palong Shak),0.06,kg,Agregado,100.0,6.0,Faltante: espinaca (60g)
+8,Green Detox Smoothie,27,Kiwi,0.06,kg,Agregado,600.0,36.0,Faltante: kiwi (60g)
+8,Green Detox Smoothie,0,Merma fresca (12%),0.12,factor,Merma,67.0,8.04,12% desperdicio/cascara en frutas y verduras frescas
+8,Green Detox Smoothie,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+9,Classic Chocolate Shake,11,Chocolate Ice Cream,0.2,liter,Original,380.0,76.0,Conservado del dataset original
+9,Classic Chocolate Shake,9,Whole Milk,0.25,liter,Original,90.0,22.5,Conservado del dataset original
+9,Classic Chocolate Shake,29,Chocolate Chips (Baking bulk),0.02,kg,Agregado,900.0,18.0,Faltante: chispas de chocolate (20g)
+9,Classic Chocolate Shake,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+10,Vanilla Bean Milkshake,10,Vanilla Ice Cream,0.2,liter,Original,350.0,70.0,Conservado del dataset original
+10,Vanilla Bean Milkshake,9,Whole Milk,0.25,liter,Original,90.0,22.5,Conservado del dataset original
+10,Vanilla Bean Milkshake,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+11,Strawberry Cream Shake,7,Strawberries,0.12,kg,Ajuste/Reemplazo,350.0,42.0,Porcion comercial de fresa en shake (120g)
+11,Strawberry Cream Shake,10,Vanilla Ice Cream,0.12,liter,Ajuste/Reemplazo,350.0,42.0,Porcion helado de vainilla (120ml)
+11,Strawberry Cream Shake,30,Dairy Cream (Whipping/Cooking),0.06,liter,Ajuste/Reemplazo,650.0,39.0,Sustituye leche por crema de leche (60ml) segun descripcion
+11,Strawberry Cream Shake,9,Whole Milk,0.12,liter,Agregado,90.0,10.8,Completa base de leche entera (120ml) junto a crema y helado
+11,Strawberry Cream Shake,0,Merma fresca (12%),0.12,factor,Merma,42.0,5.04,12% desperdicio/cascara en frutas y verduras frescas
+11,Strawberry Cream Shake,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+12,Oreo Crunch Shake,10,Vanilla Ice Cream,0.2,liter,Original,350.0,70.0,Conservado del dataset original
+12,Oreo Crunch Shake,9,Whole Milk,0.25,liter,Original,90.0,22.5,Conservado del dataset original
+12,Oreo Crunch Shake,31,Oreo Cookies (Multipack),0.035,kg,Agregado,700.0,24.5,Faltante: galletas Oreo (35g / ~3 galletas)
+12,Oreo Crunch Shake,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+13,Virgin Mojito,13,Mint Leaves,10.0,gram,Original,1.5,15.0,Conservado del dataset original
+13,Virgin Mojito,14,Sugar,0.03,kg,Original,130.0,3.9,Conservado del dataset original
+13,Virgin Mojito,16,Ice Cubes,0.15,kg,Original,20.0,3.0,Conservado del dataset original
+13,Virgin Mojito,32,Lemon / Lime (Kagozi Lebu),0.06,kg,Agregado,180.0,10.8,Faltante: jugo de lima fresca (60g)
+13,Virgin Mojito,33,Soda Water (Sparkling 2L),0.2,liter,Agregado,55.0,11.0,Faltante: agua con gas/soda (200ml)
+13,Virgin Mojito,0,Merma fresca (12%),0.12,factor,Merma,25.8,3.1,12% desperdicio/cascara en frutas y verduras frescas
+13,Virgin Mojito,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+14,Blue Lagoon Mocktail,16,Ice Cubes,0.15,kg,Original,20.0,3.0,Conservado del dataset original
+14,Blue Lagoon Mocktail,34,Blue Curacao Syrup,0.025,liter,Agregado,1050.0,26.25,Faltante: jarabe Blue Curacao (25ml)
+14,Blue Lagoon Mocktail,32,Lemon / Lime (Kagozi Lebu),0.04,kg,Agregado,180.0,7.2,Faltante: jugo de limon (40g)
+14,Blue Lagoon Mocktail,35,Sprite Soda (2L),0.2,liter,Agregado,60.0,12.0,Faltante: Sprite (200ml)
+14,Blue Lagoon Mocktail,0,Merma fresca (12%),0.12,factor,Merma,7.2,0.86,12% desperdicio/cascara en frutas y verduras frescas
+14,Blue Lagoon Mocktail,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+15,Sunrise Citrus Fizz,3,Orange,0.2,kg,Original,180.0,36.0,Conservado del dataset original
+15,Sunrise Citrus Fizz,16,Ice Cubes,0.15,kg,Original,20.0,3.0,Conservado del dataset original
+15,Sunrise Citrus Fizz,36,Grenadine Syrup,0.025,liter,Agregado,950.0,23.75,Faltante: jarabe de granadina (25ml)
+15,Sunrise Citrus Fizz,33,Soda Water (Sparkling 2L),0.2,liter,Agregado,55.0,11.0,Faltante: soda (200ml)
+15,Sunrise Citrus Fizz,0,Merma fresca (12%),0.12,factor,Merma,36.0,4.32,12% desperdicio/cascara en frutas y verduras frescas
+15,Sunrise Citrus Fizz,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+16,Pina Colada Mocktail,37,Pineapple (Anarosh),0.2,kg,Ajuste/Reemplazo,85.0,17.0,Sustituye helado de vainilla por pina fresca (200g) segun descripcion
+16,Pina Colada Mocktail,16,Ice Cubes,0.15,kg,Original,20.0,3.0,Conservado del dataset original
+16,Pina Colada Mocktail,38,Coconut Cream (Canned 400ml),0.05,liter,Agregado,850.0,42.5,Faltante: crema de coco (50ml)
+16,Pina Colada Mocktail,0,Merma fresca (12%),0.12,factor,Merma,17.0,2.04,12% desperdicio/cascara en frutas y verduras frescas
+16,Pina Colada Mocktail,44,Packaging Beverage (Vaso+Tapa+Sorbete),1.0,piece,Empaque,7.0,7.0,Empaque descartable mayorista Chawkbazar Dhaka
+17,Grilled Chicken Sandwich,17,Chicken Breast,0.15,kg,Original,380.0,57.0,Conservado del dataset original
+17,Grilled Chicken Sandwich,18,Multi-grain Bread,2.0,piece,Original,15.0,30.0,Conservado del dataset original
+17,Grilled Chicken Sandwich,20,Lettuce,0.05,kg,Original,200.0,10.0,Conservado del dataset original
+17,Grilled Chicken Sandwich,0,Merma fresca (12%),0.12,factor,Merma,10.0,1.2,12% desperdicio/cascara en frutas y verduras frescas
+17,Grilled Chicken Sandwich,45,Packaging Food (Caja/Bowl+Cubierto),1.0,piece,Empaque,12.0,12.0,Empaque descartable mayorista Chawkbazar Dhaka
+18,Club Sandwich Deluxe,17,Chicken Breast,0.1,kg,Original,380.0,38.0,Conservado del dataset original
+18,Club Sandwich Deluxe,18,Multi-grain Bread,3.0,piece,Original,15.0,45.0,Conservado del dataset original
+18,Club Sandwich Deluxe,19,Cheese Slices,2.0,piece,Original,25.0,50.0,Conservado del dataset original
+18,Club Sandwich Deluxe,20,Lettuce,0.05,kg,Original,200.0,10.0,Conservado del dataset original
+18,Club Sandwich Deluxe,39,Egg (Farm/Layer),1.0,piece,Agregado,12.5,12.5,Faltante: huevo (1 u)
+18,Club Sandwich Deluxe,40,Tomato,0.06,kg,Agregado,140.0,8.4,Faltante: tomate (60g)
+18,Club Sandwich Deluxe,0,Merma fresca (12%),0.12,factor,Merma,18.4,2.21,12% desperdicio/cascara en frutas y verduras frescas
+18,Club Sandwich Deluxe,45,Packaging Food (Caja/Bowl+Cubierto),1.0,piece,Empaque,12.0,12.0,Empaque descartable mayorista Chawkbazar Dhaka
+19,Exotic Fruit Bowl,1,Mango,0.1,kg,Original,120.0,12.0,Conservado del dataset original
+19,Exotic Fruit Bowl,2,Watermelon,0.15,kg,Original,60.0,9.0,Conservado del dataset original
+19,Exotic Fruit Bowl,6,Banana,1.0,piece,Original,10.0,10.0,Conservado del dataset original
+19,Exotic Fruit Bowl,15,Honey,0.02,liter,Original,800.0,16.0,Conservado del dataset original
+19,Exotic Fruit Bowl,25,Chia Seeds,0.01,kg,Agregado,800.0,8.0,Faltante: semillas de chia (10g)
+19,Exotic Fruit Bowl,0,Merma fresca (12%),0.12,factor,Merma,31.0,3.72,12% desperdicio/cascara en frutas y verduras frescas
+19,Exotic Fruit Bowl,45,Packaging Food (Caja/Bowl+Cubierto),1.0,piece,Empaque,12.0,12.0,Empaque descartable mayorista Chawkbazar Dhaka
+20,Caesar Salad with Chicken,17,Chicken Breast,0.15,kg,Original,380.0,57.0,Conservado del dataset original
+20,Caesar Salad with Chicken,43,Parmesan Cheese (Commercial),0.015,kg,Ajuste/Reemplazo,2200.0,33.0,Sustituye cheese slice por queso parmesano rallado (15g) segun descripcion
+20,Caesar Salad with Chicken,20,Lettuce,0.15,kg,Original,200.0,30.0,Conservado del dataset original
+20,Caesar Salad with Chicken,41,Croutons (House/Bulk),0.03,kg,Agregado,250.0,7.5,Faltante: crutones (30g)
+20,Caesar Salad with Chicken,42,Caesar Dressing,0.035,liter,Agregado,550.0,19.25,Faltante: aderezo Cesar (35ml)
+20,Caesar Salad with Chicken,0,Merma fresca (12%),0.12,factor,Merma,30.0,3.6,12% desperdicio/cascara en frutas y verduras frescas
+20,Caesar Salad with Chicken,45,Packaging Food (Caja/Bowl+Cubierto),1.0,piece,Empaque,12.0,12.0,Empaque descartable mayorista Chawkbazar Dhaka
