@@ -9,15 +9,15 @@
 #  - Cero dependencias de versión de T-SQL o asistentes manuales.
 # =========================================================================
 
-[System.Threading.Thread]::CurrentThread.CurrentCulture = [System.Globalization.CultureInfo]::InvariantCulture
-Add-Type -AssemblyName System.Data
-Add-Type -AssemblyName Microsoft.VisualBasic
-
 param (
     [string]$ServerInstance = "",
     [string]$Database = "JuiceCorner_OLTP",
     [string]$DatasetFolder = ""
 )
+
+[System.Threading.Thread]::CurrentThread.CurrentCulture = [System.Globalization.CultureInfo]::InvariantCulture
+Add-Type -AssemblyName System.Data
+Add-Type -AssemblyName Microsoft.VisualBasic
 
 Write-Host "=========================================================================" -ForegroundColor Cyan
 Write-Host "CARGADOR MASIVO: JUICE CORNER OLTP (SQL SERVER 2014+)" -ForegroundColor Cyan
@@ -89,7 +89,7 @@ $cmd = $conn.CreateCommand()
 $cmd.CommandText = "EXEC sp_MSforeachtable 'ALTER TABLE ? NOCHECK CONSTRAINT ALL';"
 $cmd.ExecuteNonQuery() | Out-Null
 
-$cleanTables = @('order_items', 'payments', 'deliveries', 'reviews', 'orders', 'product_promotions', 'product_ingredients', 'dining_tables', 'customer_addresses', 'products', 'categories', 'branches', 'delivery_zones', 'customers', 'coupons', 'promotions', 'ingredients')
+$cleanTables = @('order_items', 'payments', 'deliveries', 'reviews', 'orders', 'product_promotions', 'product_ingredients', 'dining_tables', 'customer_addresses', 'delivery_personnel', 'products', 'categories', 'branches', 'delivery_zones', 'customers', 'coupons', 'promotions', 'ingredients')
 foreach ($tbl in $cleanTables) {
     $cmd.CommandText = "DELETE FROM dbo.$tbl;"
     try { $cmd.ExecuteNonQuery() | Out-Null } catch {}
@@ -258,6 +258,70 @@ Import-FastCsv "customer_addresses.csv" "dbo.customer_addresses" {
     $r["zone_id"] = To-Int $f[$idx["zone_id"]]
     $r["address_line"] = To-Str $f[$idx["address_line"]]
     $r["is_default"] = To-Bool $f[$idx["is_default"]]
+}
+
+# 7b. delivery_personnel (cruzado con users.csv para obtener name y phone)
+$dpCsv = Join-Path $foundFolder "delivery_personnel.csv"
+$usersCsv = Join-Path $foundFolder "users.csv"
+if ((Test-Path $dpCsv) -and (Test-Path $usersCsv)) {
+    Write-Host "-> Cargando delivery_personnel.csv + users.csv en dbo.delivery_personnel..." -NoNewline
+    $usersById = @{}
+    $uParser = New-Object Microsoft.VisualBasic.FileIO.TextFieldParser($usersCsv)
+    $uParser.TextFieldType = [Microsoft.VisualBasic.FileIO.FieldType]::Delimited
+    $uParser.SetDelimiters(",")
+    $uParser.HasFieldsEnclosedInQuotes = $true
+    $uHdr = $uParser.ReadFields()
+    $uIdx = @{}
+    for ($i = 0; $i -lt $uHdr.Length; $i++) { $uIdx[$uHdr[$i].Trim()] = $i }
+    while (-not $uParser.EndOfData) {
+        $uf = $uParser.ReadFields()
+        $usersById[$uf[$uIdx["id"]]] = @{
+            name  = $uf[$uIdx["name"]]
+            phone = $uf[$uIdx["phone"]]
+        }
+    }
+    $uParser.Close()
+
+    $dpAdapter = New-Object System.Data.SqlClient.SqlDataAdapter("SELECT TOP 0 * FROM dbo.delivery_personnel", $conn)
+    $dpDt = New-Object System.Data.DataTable
+    $dpDt.Locale = [System.Globalization.CultureInfo]::InvariantCulture
+    $dpAdapter.Fill($dpDt) | Out-Null
+
+    $dpParser = New-Object Microsoft.VisualBasic.FileIO.TextFieldParser($dpCsv)
+    $dpParser.TextFieldType = [Microsoft.VisualBasic.FileIO.FieldType]::Delimited
+    $dpParser.SetDelimiters(",")
+    $dpParser.HasFieldsEnclosedInQuotes = $true
+    $dpHdr = $dpParser.ReadFields()
+    $dpIdx = @{}
+    for ($i = 0; $i -lt $dpHdr.Length; $i++) { $dpIdx[$dpHdr[$i].Trim()] = $i }
+
+    $dpCount = 0
+    while (-not $dpParser.EndOfData) {
+        $df = $dpParser.ReadFields()
+        $uid = $df[$dpIdx["user_id"]]
+        $uInfo = $usersById[$uid]
+        $row = $dpDt.NewRow()
+        $row["id"] = To-Int $df[$dpIdx["id"]]
+        $row["name"] = if ($uInfo) { To-Str $uInfo.name } else { "Repartidor $($df[$dpIdx['id']])" }
+        $row["phone"] = if ($uInfo) { To-Str $uInfo.phone } else { "N/A" }
+        $row["vehicle_type"] = To-Str $df[$dpIdx["vehicle_type"]]
+        $row["vehicle_number"] = To-Str $df[$dpIdx["vehicle_number"]]
+        $row["license_number"] = To-Str $df[$dpIdx["license_number"]]
+        $availRaw = $df[$dpIdx["availability"]]
+        $row["availability"] = ($availRaw -eq "available" -or $availRaw -eq "True" -or $availRaw -eq "1")
+        $row["current_latitude"] = To-Dec $df[$dpIdx["current_latitude"]]
+        $row["current_longitude"] = To-Dec $df[$dpIdx["current_longitude"]]
+        $dpDt.Rows.Add($row)
+        $dpCount++
+    }
+    $dpParser.Close()
+
+    $dpCopy = New-Object System.Data.SqlClient.SqlBulkCopy($conn, [System.Data.SqlClient.SqlBulkCopyOptions]::KeepIdentity, $null)
+    $dpCopy.DestinationTableName = "dbo.delivery_personnel"
+    foreach ($col in $dpDt.Columns) { $dpCopy.ColumnMappings.Add($col.ColumnName, $col.ColumnName) | Out-Null }
+    $dpCopy.WriteToServer($dpDt)
+    $dpCopy.Close()
+    Write-Host " [OK: $dpCount filas]" -ForegroundColor Green
 }
 
 # 8. coupons

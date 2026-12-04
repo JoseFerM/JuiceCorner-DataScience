@@ -13,10 +13,10 @@ En las dos capturas del panel (**Analizar Contexto Financiero**) se documentan *
    - Con esto, los descuentos totales cuadran al centavo con el Data Warehouse (DW) y con el modelo estadístico/MCO:
      - **Descuentos de línea:** `52.376.310,00 BDT`
      - **Cupones a nivel de orden:** `26.467.393,50 BDT`
-     - **Descuentos totales:** `78.843.703,50 BDT` (`7,24 %` sobre ventas; sobrecosto/erosión de `24.393.276,50 BDT` ≈ `24,39M BDT`).
+     - **Descuentos totales:** `78.843.703,50 BDT` (`7,24 %` sobre subtotal neto; sobrecosto/erosión de `24.393.276,50 BDT` ≈ `24,39M BDT`).
 2. **Recálculo y auditoría del Excel (`198 / 198` fórmulas cacheadas, `0` errores)**:
    - Se eliminaron errores (`#REF!`, `#NAME?`, `#VALUE!`, `#DIV/0!`).
-   - Se unificó la base de comparación de los indicadores $S_0$ (situación actual) con las metas $S_1$ en **base post-cupón** (evitando mezclar `51,84 %` pre-cupón con metas `>= 50,50 %` post-cupón).
+   - Se unificó la base de comparación de los indicadores $S_0$ (situación actual) con las metas $S_1$ en **base post-cupón** (evitando mezclar `51,84 %` pre-cupón con la meta `>= 51,75 %` de ventas netas).
    - Se corrigieron fórmulas dinámicas en `Estado_Resultados` (vínculo a `26 %` de OPEX y `COUNTIF` compatible con configuración regional en español, arrojando `3` productos en el tramo crítico `< 45 %`).
 3. **Clasificación de los 20 productos en 3 Tramos de Margen**:
    - **Tramo 1 (`< 45 %`):** 3 productos — *Eliminar o reformular*.
@@ -54,7 +54,7 @@ Fuente: `resultados_modelizacion/estado_resultados_s0.csv`
 | **Costo unitario (COGS)** | Ej. *Pure Mango Splash*: `costo = 104,00` (`65,91 %` en col. `%`); *Orange Citrus Detox*: `126,00` (`70 %`). | Ej. *Pure Mango Splash*: `COGS = 51,92 BDT` (margen lista `71,16 %`); *Orange Citrus Detox*: `79,56 BDT` (margen lista `60,22 %`). | Se auditaron las recetas reales de Bangladesh (`recetas_bangladesh_real.csv`) incluyendo **ingredientes + `12 %` merma + empaque**. |
 | **OPEX (Gastos operativos)** | `20 %` (`16 %` sueldos + `2 %` publicidad + `2 %` depreciaciones). | **`26 %`** (`16 %` sueldos + `2 %` publicidad + `2 %` depreciaciones + **`6 %` alquiler/servicios**). | El Excel original omitía alquiler y servicios básicos; se incorporó la Opción A completa (`26 %`). |
 | **Cupones y Descuentos** | No integraba cupones de orden ni volumen real vendido. | Descuentos de línea (`52,38M`) + Cupones reales (`26,47M`) = **`78,84M BDT`**. | Conciliación directa con `orders.csv` y el Data Warehouse. |
-| **Base de Margen** | Mezclaba porcentajes de costo/precio sin distinguir pre- vs. post-cupón. | Todo unificado en **base post-cupón** (`50,64 %` margen bruto, `24,64 %` EBIT). | Para que $S_0$ sea comparable con las metas de optimización $S_1$ (`>= 50,50 %`). |
+| **Base de Margen** | Mezclaba porcentajes de costo/precio sin distinguir pre- vs. post-cupón. | Todo unificado en **base post-cupón** (`50,64 %` margen bruto, `24,64 %` EBIT). | Para que $S_0$ sea comparable con la meta de optimización $S_1$ (`>= 51,75 %` s/ ventas netas; EBIT reportado). |
 
 ---
 

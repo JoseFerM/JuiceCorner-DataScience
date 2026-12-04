@@ -1,6 +1,8 @@
-# DECÁLOGO CONSTRUCTIVO, FUNCIONAL Y TÉCNICO (VERSIÓN 2.0 AUDITADA)
+# DECÁLOGO CONSTRUCTIVO, FUNCIONAL Y TÉCNICO (VERSIÓN 3.0)
 ## Data Warehouse – Sistema TPS de Pedidos de Restaurante (Juice Corner BD)
 ### Modelo Dimensional Tipo Estrella · Una Única Tabla de Hechos
+
+> **Historial de versiones.** v2.0 (noviembre 2026): auditoría del modelo inicial (esquema `audit`, fórmula de `monto_neto`, comodines −1, canales). **v3.0 (diciembre 2026):** costos auditados en el DW, `DIM_CUPON`, fecha y hora diarias en el hecho, reparto con ajuste de resto, carga de dimensiones con *Slowly Changing Dimension* tipo 1, tablas de apoyo `PARAM_FINANCIEROS` y `FACT_ESCENARIO`, y vistas de lectura por fase. La justificación de cada cambio está en [`Informe_Cambios_Data_Warehouse.md`](Informe_Cambios_Data_Warehouse.md).
 
 ---
 
@@ -14,13 +16,13 @@ El Data Warehouse se orienta al análisis histórico y gerencial de los pedidos 
 > **Aclaración sobre Modalidad Para Llevar (*Takeaway*):**
 > En los datos reales del TPS (`orders.csv`), el 100 % de los pedidos se distribuye únicamente entre `delivery` y `dine_in`. No existen pedidos registrados bajo *takeaway* (0 registros). En consecuencia, el modelo analítico y las reglas de negocio se definen formalmente sobre este modelo bipolar de 2 canales.
 
-Se utiliza una arquitectura de **esquema en estrella pura** centrada en una única tabla de hechos, [`dbo.FACT_VENTAS`](file:///C:/Users/Agents/Documents/3.1proyecto/JuiceCorner_DW.sql#L190-L265), vinculada directamente a siete dimensiones conformadas: Tiempo, Cliente, Producto, Sucursal, Zona de Entrega, Repartidor y Método de Pago.
+Se utiliza una arquitectura de **esquema en estrella** centrada en una única tabla de hechos, `dbo.FACT_VENTAS`, vinculada mediante claves foráneas a siete dimensiones conformadas (Tiempo, Cliente, Producto, Sucursal, Zona de Entrega, Repartidor y Método de Pago) y, por código, a una octava dimensión (`DIM_CUPON`). El Data Warehouse es la **fuente única de datos** de las fases de análisis: R, Python y Power BI leen de sus vistas.
 
 > [!IMPORTANT]
 > **Criterio Técnico Clave de Granularidad y Prorrateo:**
 > * El grano atómico de `FACT_VENTAS` es **una fila por línea de pedido (`order_items.id`)**.
 > * Los atributos de la cabecera del pedido (`orders`) se replican como dimensiones degeneradas en cada una de sus líneas.
-> * Los importes que existen a nivel global del pedido (descuento de cupón, costo de envío e impuesto) se prorratean de manera exacta entre sus líneas utilizando como factor el **peso relativo del subtotal** de la línea.
+> * Los importes que existen a nivel global del pedido (descuento de cupón, costo de envío, impuesto y descuento de cabecera) se prorratean entre sus líneas utilizando como factor el **peso relativo del subtotal** de la línea, redondeado a dos decimales; la **última línea de cada pedido recibe el resto**, de modo que cada pedido y el total cuadran al centavo con el TPS.
 > * El conteo de órdenes en reportes analíticos se obtiene exclusivamente con `COUNT(DISTINCT order_id)` y **nunca** sumando filas.
 
 ---
@@ -28,19 +30,21 @@ Se utiliza una arquitectura de **esquema en estrella pura** centrada en una úni
 ## 1. REQUERIMIENTO DEL SISTEMA ANALÍTICO
 
 1. **Propósito Gerencial:** Construir un Data Warehouse analítico para evaluar ventas brutas y netas, unidades vendidas, descuentos, costos de envío, tiempos de entrega y niveles de satisfacción del cliente, con capacidad de agregación por producto, categoría, sucursal, zona geográfica y período temporal.
-2. **Dimensiones Requeridas:** Crear las dimensiones Tiempo, Cliente, Producto, Sucursal, Zona de Entrega, Repartidor y Método de Pago.
+2. **Dimensiones Requeridas:** Crear las dimensiones Tiempo, Cliente, Producto, Sucursal, Zona de Entrega, Repartidor, Método de Pago y Cupón.
 3. **Tabla de Hechos Central:** Crear una única tabla de hechos `FACT_VENTAS` con grano atómico de una fila por línea de pedido (`order_items`).
 4. **Claves Sustitutas:** Relacionar la tabla de hechos con todas las dimensiones mediante claves sustitutas enteras generadas en el DW (`*_key`), garantizando la independencia frente a reestructuraciones operativas.
 5. **Dimensiones Degeneradas:** Conservar `order_item_id`, `order_id` y `order_number` dentro de la tabla de hechos como identificadores transaccionales para trazabilidad y cálculos de agregación a nivel de orden.
 6. **Trazabilidad ETL y Claves Naturales:** Conservar en cada dimensión la clave natural del sistema fuente (`*_nk`) para indexación y búsquedas rápidas durante las cargas incrementales del proceso ETL.
 7. **Capacidad de Análisis:** Permitir el análisis multidimensional de ventas brutas, ventas netas, descuentos de línea, impacto de cupones, promociones activas, gastos logísticos de envío, tiempos de respuesta de delivery y calificaciones de satisfacción.
-8. **Análisis Temporal Continuo:** Mantener información histórica organizada para análisis mensual, semestral y anual continuo, asegurando la visibilidad de períodos con o sin operaciones comerciales.
+8. **Análisis Temporal Continuo:** Mantener información histórica organizada para análisis mensual, semestral y anual continuo, asegurando la visibilidad de períodos con o sin operaciones comerciales, y conservar la fecha y la hora de cada pedido para el análisis diario.
+9. **Rentabilidad:** Calcular el costo de ventas (COGS) y el margen bruto por línea con el costo auditado de la Etapa 1, para que el KPI central del proyecto (margen bruto después de cupón) se obtenga directamente del Data Warehouse.
+10. **Gobierno de cupones y escenarios:** Guardar las reglas de cada cupón y su cumplimiento por pedido, los supuestos financieros oficiales y los resultados de los escenarios de política (E1, E2, E3), para que todas las fases y el tablero usen las mismas cifras.
 
 ---
 
 ## 2. MODELADO DIMENSIONAL EN ESTRELLA
 
-El modelo sigue un **esquema estrella puro**. La tabla `FACT_VENTAS` se ubica en el centro y las siete dimensiones se relacionan directamente con ella con cardinalidad $1:N$. 
+El modelo sigue un **esquema estrella**. La tabla `FACT_VENTAS` se ubica en el centro; siete dimensiones se relacionan con ella con cardinalidad $1:N$ mediante claves foráneas, y `DIM_CUPON` mediante el código del cupón (`codigo_cupon = code`). 
 
 Para preservar la pureza de la estrella y evitar un esquema copo de nieve (*snowflake*), la jerarquía de categorías se desnormaliza directamente dentro de la dimensión Producto.
 
@@ -54,14 +58,17 @@ Para preservar la pureza de la estrella y evitar un esquema copo de nieve (*snow
 | **`DIM_ZONA_ENTREGA`** | Dimensión | Zonas de cobertura de delivery, tarifas base, montos mínimos y tiempos promedio estimados. |
 | **`DIM_REPARTIDOR`** | Dimensión | Personal de reparto y tipología de vehículo asignado. |
 | **`DIM_METODO_PAGO`** | Dimensión | Medio de pago utilizado para liquidar la orden. |
+| **`DIM_CUPON`** | Dimensión (relación por código) | Reglas de cada cupón: tipo y valor del descuento, monto mínimo, vigencia y límites de uso. |
+| **`PARAM_FINANCIEROS`** | Tabla de apoyo | Supuestos financieros oficiales: OPEX fijo y variable, merma, empaque y metas de $S_1$. |
+| **`FACT_ESCENARIO`** | Tabla de apoyo (hecho agregado) | Resultados por producto de los escenarios E1, E2 y E3 (descuentos, cupones, COGS y margen). |
 | **`audit.AUDITORIA_CUADRE_PEDIDOS`** | Control ETL (Ext. al DW) | Tabla de auditoría técnica que valida la cuadratura contable entre el TPS y el DW. |
 
 ---
 
 ## 3. DIMENSIÓN TIEMPO – `DIM_TIEMPO`
 
-* **Origen Principal:** Atributo `orders.placed_at`, truncado a nivel de mes.
-* **Grano:** Un registro por mes.
+* **Origen Principal:** Calendario generado por el ETL; los pedidos se asignan con `orders.placed_at` truncado a nivel de mes.
+* **Grano:** Un registro por mes. La fecha y la hora diarias del pedido se guardan en el hecho (`fecha_pedido`, `hora_pedido`).
 
 | Campo | Tipo de Dato | Descripción | Origen / Regla |
 | :--- | :--- | :--- | :--- |
@@ -72,7 +79,7 @@ Para preservar la pureza de la estrella y evitar un esquema copo de nieve (*snow
 | `año` | `SMALLINT` | Año calendario de cuatro dígitos (ej. 2026). | `YEAR(placed_at)` |
 
 > [!NOTE]
-> **Generación Continua:** La dimensión se precarga con todos los meses consecutivos del rango de operación (años 2025 y 2026 completos), de modo que los tableros analíticos reflejen con precisión los períodos sin actividad comercial.
+> **Generación Continua:** La dimensión contiene todos los meses consecutivos de 2025 y 2026 (24 filas, 6 con ventas), de modo que los tableros reflejen los períodos sin actividad comercial. El ETL solo agrega los meses que falten.
 
 ---
 
@@ -102,7 +109,7 @@ Para preservar la pureza de la estrella y evitar un esquema copo de nieve (*snow
 
 ## 5. DIMENSIÓN PRODUCTO – `DIM_PRODUCTO`
 
-* **Origen:** Tablas `products` y `categories` desnormalizadas.
+* **Origen:** Tablas `products` y `categories` desnormalizadas, más los costos auditados de la Etapa 1 (`JuiceCorner_OLTP.auditado.parametros_optimizacion_lp`).
 
 | Campo | Tipo de Dato | Descripción | Origen / Regla |
 | :--- | :--- | :--- | :--- |
@@ -114,9 +121,19 @@ Para preservar la pureza de la estrella y evitar un esquema copo de nieve (*snow
 | `is_available` | `CHAR(1)` | Estado de disponibilidad actual en carta (`'S'` / `'N'`). | `products.is_available` |
 | `category_name` | `VARCHAR(100)` | Nombre de la categoría desnormalizada. | `categories.name` |
 | `category_description`| `VARCHAR(500)` | Descripción de la categoría desnormalizada. | `categories.description` |
+| `precio_lista` | `DECIMAL(12,2)` | Precio de lista vigente en $S_0$. | `products.price` |
+| `precio_efectivo` | `DECIMAL(12,2)` | Precio con descuento de línea vigente en $S_0$. | `ISNULL(products.discounted_price, price)` |
+| `costo_ingred` | `DECIMAL(12,2)` | Costo de ingredientes a precios de mercado de Dhaka. | `auditado` |
+| `costo_merma` | `DECIMAL(12,2)` | Merma del 12 % sobre frutas y verduras frescas. | `auditado` |
+| `costo_empaque` | `DECIMAL(12,2)` | Empaque: 7 BDT bebidas, 12 BDT comidas. | `auditado` |
+| `cogs_unitario` | `DECIMAL(12,2)` | Costo de ventas unitario = ingredientes + merma + empaque. | `auditado` |
+| `margen_lista_pct` | `DECIMAL(6,2)` | (precio de lista − COGS) ÷ precio de lista × 100. | `auditado` |
+| `tramo_margen` | `VARCHAR(40)` | Tramo oficial: < 45 %, 45–60 %, ≥ 60 %. | `auditado` |
+| `regla_politica_s1` | `VARCHAR(30)` | `EXCLUIR_PROMO`, `LIMITAR_PROMO` o `PROMOVER`. | `auditado` |
+| `d_min`, `d_max` | `DECIMAL(6,4)` | Límites de la tasa de descuento para la optimización (Fase 5). | `auditado` |
 
 > [!NOTE]
-> **Exclusión de Medidas de Precio:** Los atributos `price` y `discounted_price` de la tabla maestra de productos se excluyen de la dimensión porque son medidas variables en el tiempo. El precio unitario histórico cobrado se preserva directamente en el hecho (`FACT_VENTAS.unit_price`).
+> **Precio y costo en la dimensión (cambio de la v3.0).** La v2.0 excluía `price` y `discounted_price` por ser variables en el tiempo. En $S_0$ el precio de cada producto no cambia, y la optimización necesita el precio de lista junto al costo. La dimensión se actualiza como **tipo 1** (sobrescribe); el precio realmente cobrado en cada venta sigue en `FACT_VENTAS.unit_price`. Si en el futuro los precios o costos cambian dentro de un período de análisis, la dimensión debe pasar a tipo 2 (con vigencia).
 
 ---
 
@@ -190,8 +207,26 @@ Para preservar la pureza de la estrella y evitar un esquema copo de nieve (*snow
 
 > [!IMPORTANT]
 > **Carga Única y Pedidos sin Pago:**
-> * La dimensión se precarga una única vez con los valores del enumerado (`cash`, `card`, `bkash`, `nagad`, `rocket`, `gateway`).
+> * La dimensión se precarga con los valores del enumerado (`cash`, `card`, `bkash`, `nagad`, `rocket`, `gateway`); el ETL agrega cualquier método nuevo que aparezca en `payments.method`.
 > * En caso de órdenes canceladas o pendientes de liquidación financiera, se asigna el miembro comodín `metodo_pago_key = -1` (*"Sin pago exitoso"*).
+
+---
+
+## 9.1 DIMENSIÓN CUPÓN – `DIM_CUPON`
+
+* **Origen:** Tabla `coupons` del TPS, copiada completa en cada carga.
+* **Relación con el hecho:** por código (`FACT_VENTAS.codigo_cupon = DIM_CUPON.code`), sin clave foránea física.
+
+| Campo | Descripción |
+| :--- | :--- |
+| `code` (PK) | Código del cupón (clave de relación con el hecho). |
+| Tipo y valor del descuento | Porcentaje con tope o monto fijo. |
+| `min_order_amount` | Monto mínimo de la canasta a precio de lista. |
+| `start_date`, `end_date` | Período de vigencia. |
+| Límites de uso | Límite total y por cliente; estado activo. |
+
+> [!NOTE]
+> La dimensión copia todas las columnas de `coupons` (incluida su clave `id`) para que el análisis de cumplimiento use las reglas exactas del TPS. Por eso se recrea en cada carga y se relaciona por código en lugar de clave sustituta.
 
 ---
 
@@ -230,16 +265,23 @@ Para preservar la pureza de la estrella y evitar un esquema copo de nieve (*snow
 | `calificacion` | `TINYINT` | Medida Semi-Aditiva | Puntuación de reseña aprobada (1 a 5, o `NULL`). |
 | `minutos_entrega`| `INT` | Medida Semi-Aditiva | Minutos transcurridos desde pedido hasta entrega. |
 | `line_count` | `TINYINT` | Medida Aditiva | Constante `= 1` para conteo directo de registros. |
+| `fecha_pedido` | `DATE` | Atributo Degenerado | Fecha del pedido (`CAST(orders.placed_at AS DATE)`), para análisis diario. |
+| `hora_pedido` | `TINYINT` | Atributo Degenerado | Hora del pedido (0–23). |
+| `costo_unitario` | `DECIMAL(12,2)` | Medida No Aditiva | COGS unitario auditado de `DIM_PRODUCTO`. |
+| `costo_linea` | `DECIMAL(14,4)` | Medida Aditiva | `quantity × costo_unitario`. |
+| `margen_bruto_linea` | `DECIMAL(14,4)` | Medida Aditiva | `subtotal − descuento_cupon_prorr − costo_linea` (margen después de cupón, KPI oficial). |
+| `cupon_fuera_vigencia` | `CHAR(1)` | Indicador de Pedido | `'S'` si la fecha del pedido está fuera de `start_date..end_date` del cupón; `'N'` si cumple o no hay cupón. |
+| `cupon_bajo_minimo` | `CHAR(1)` | Indicador de Pedido | `'S'` si la venta a precio de lista del pedido es menor que `min_order_amount`; `'N'` si cumple o no hay cupón. |
 
 ### Regla Técnica de Prorrateo de Importes de Cabecera
 Dado que el grano del Data Warehouse es la línea de pedido, los importes definidos a nivel de cabecera (`orders`) se distribuyen entre sus líneas utilizando el factor de peso:
 $$\text{peso\_linea} = \frac{\text{order\_items.subtotal}}{\sum \text{order\_items.subtotal del pedido}}$$
 
-Con este factor se calculan de forma exacta:
-* $\text{descuento\_pedido\_prorr} = \text{orders.discount\_amount} \times \text{peso\_linea}$
-* $\text{descuento\_cupon\_prorr} = \text{orders.coupon\_discount} \times \text{peso\_linea}$
-* $\text{costo\_envio\_prorr} = \text{orders.delivery\_fee} \times \text{peso\_linea}$
-* $\text{impuesto\_prorr} = \text{orders.tax} \times \text{peso\_linea}$
+Con este factor, cada importe de cabecera $I$ (`discount_amount`, `coupon_discount`, `delivery_fee`, `tax`) se reparte así:
+* Líneas que no son la última del pedido: $\text{round}(I \times \text{peso\_linea},\ 2)$.
+* Última línea del pedido (mayor `order_items.id`): $I - \sum$ de lo asignado a las demás líneas.
+
+La regla de resto garantiza que la suma por pedido sea exactamente igual al importe de cabecera. Sin ella, el redondeo acumulaba diferencias de centavos (0,20 BDT en el total de cupones).
 
 ### Justificación de la Fórmula de `monto_neto`
 > [!CAUTION]
@@ -252,6 +294,8 @@ Con este factor se calculan de forma exacta:
 1. **Conteo de Órdenes:** Se debe utilizar siempre `COUNT(DISTINCT order_id)` y nunca `COUNT(*)`, ya que un pedido de múltiples productos contiene múltiples filas.
 2. **Tiempo de Entrega:** `minutos_entrega` es un atributo de orden replicado en cada línea. Para obtener el tiempo promedio de entrega en un período o zona, se debe calcular el promedio considerando órdenes distintas (evitando que órdenes grandes sesguen el promedio).
 3. **Calificaciones de Satisfacción:** `calificacion` se evalúa mediante `AVG(calificacion)`; SQL Server ignora automáticamente los valores nulos de líneas sin reseña.
+4. **Banderas de cupón:** son atributos del pedido replicados en cada línea; se cuentan con `COUNT(DISTINCT CASE WHEN … = 'S' THEN order_id END)`.
+5. **Margen:** el margen porcentual oficial es `SUM(margen_bruto_linea) / (SUM(subtotal) − SUM(descuento_cupon_prorr))`; nunca se promedian márgenes de línea.
 
 ---
 
@@ -290,11 +334,35 @@ Durante el cierre de carga del ETL, se inserta una fila de advertencia si la dif
 | `payments` (enum) | Catálogo implícito | Dominio de medios de pago en `DIM_METODO_PAGO`. |
 | `reviews` | Evento relacionado | Puntuación de producto en `FACT_VENTAS.calificacion`. |
 | `deliveries` | Transacción logística | Tiempos de entrega en `FACT_VENTAS.minutos_entrega`. |
+| `coupons` | Maestro | Reglas en `DIM_CUPON`; código y banderas de cumplimiento en `FACT_VENTAS`. |
+| `promotions` + `product_promotions` | Maestro y relación | Indicador `FACT_VENTAS.en_promocion`. |
+| `dining_tables` | Maestro | Número de mesa en `FACT_VENTAS.numero_mesa`. |
+| `customer_addresses` | Maestro relacionado | Puente `address_id → zone_id` hacia `DIM_ZONA_ENTREGA`. |
+| `auditado.parametros_optimizacion_lp` | Staging de costos (Etapa 1) | Precio, COGS y su desglose, margen, tramo y parámetros en `DIM_PRODUCTO`. |
+| `ingredients`, `product_ingredients`, `inventory` | Maestros | No se cargan: el costo se toma de la versión auditada. |
 
 ---
 
-## ANEXO TÉCNICO III: NOTA DE ALCANCE RESPECTO AL MARGEN DE CONTRIBUCIÓN
+## ANEXO TÉCNICO III: RENTABILIDAD, TABLAS DE APOYO Y VISTAS
 
-El presente Decálogo delimita y formaliza la arquitectura del subsistema transaccional de **ventas, pedidos y despachos** de Juice Corner BD. 
+**Margen de contribución (implementado en la v3.0).** El costo de ventas por línea (`costo_linea`) y el margen después de cupón (`margen_bruto_linea`) se calculan con el COGS auditado de la Etapa 1 (ingredientes a precios de mercado de Dhaka + 12 % de merma en frescos + empaque). El costo original de las recetas del dataset no se usa porque subestimaba el costo (margen de 61,1 % frente a 50,64 % auditado).
 
-Dado que el objetivo SMART principal de las siguientes fases del proyecto (Dirección Financiera y Optimización) requiere evaluar el **margen de contribución** de los 20 productos (con márgenes entre 14,4 % y 94,2 %), se planifica para dichas fases una extensión analítica mediante la integración de las tablas de insumos (`ingredients`) y formulaciones (`product_ingredients`), permitiendo calcular el `costo_ingredientes_linea` y el `margen_contribucion_estimado`.
+**Tablas de apoyo.**
+
+| Tabla | Grano | Contenido | Quién la escribe |
+| :--- | :--- | :--- | :--- |
+| `PARAM_FINANCIEROS` | Un parámetro por fila | OPEX fijo (sueldos, alquiler, depreciación: 255.009.875,16 BDT) y variable (publicidad: 2 % de ventas netas), merma, empaque y metas de $S_1$ | ETL (tarea T10) |
+| `FACT_ESCENARIO` | Escenario × producto | Unidades, ventas a lista, descuento de línea, cupones, COGS y margen post-cupón | ETL (E1, tarea T13) y Python (E2, E3) |
+
+**Vistas de lectura (una por uso).** `v_kpi_s0` (KPIs del período), `v_producto_s0` (una fila por producto), `v_panel_diario` (producto × día × sucursal × canal, sin los dos días parciales), `v_pedido` (una fila por pedido), `v_cupones_cumplimiento`, `v_cliente_segmento` y `v_escenarios`.
+
+## ANEXO TÉCNICO IV: POLÍTICA DE CARGA DEL ETL (SSIS)
+
+| Objeto | Política | Motivo |
+| :--- | :--- | :--- |
+| Dimensiones con clave natural | *Slowly Changing Dimension* tipo 1 por `*_nk` | Las claves sustitutas no cambian entre cargas y los comodines −1 se conservan. |
+| `DIM_TIEMPO`, `DIM_METODO_PAGO` | Solo se agregan los valores faltantes | Catálogos estables. |
+| `DIM_CUPON`, `PARAM_FINANCIEROS` | Se recrean en cada carga | Copias completas de su origen. |
+| `FACT_VENTAS` | Se vacía y se recarga completa | El período $S_0$ es cerrado. |
+| `FACT_ESCENARIO` | No se vacía; el ETL solo recalcula E1 | Conserva los escenarios escritos por Python. |
+| Control final | La carga falla si líneas, cupones o cuadre difieren del TPS, o si un producto no tiene costo | Garantiza la integridad antes de publicar los datos. |

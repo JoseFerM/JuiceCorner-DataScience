@@ -2,7 +2,7 @@
 
 **Estado:** Etapa 1 cerrada (base financiera auditada, COGS oficial, estado de resultados $S_0$ y meta $S_1$ definida).  
 **Objetivos vinculados:** **OE1** (diagnóstico de descuentos y márgenes) y **OE6** (política definitiva de descuentos y reglamentación de cupones).  
-**Moneda:** Taka bangladesí (BDT). **Período base $S_0$:** 11/01/2026 – 21/06/2026 (162 días; 4.995.377 unidades).
+**Moneda:** Taka bangladesí (BDT). **Período base $S_0$:** 11/01/2026 – 21/06/2026 (162 fechas; 161 períodos de 24 h y 160 días completos para análisis diarios; 4.995.377 unidades).
 
 **Archivos base de esta etapa:**
 - Modelo financiero en Excel: [`JUICE_FIN_NOV2026.xlsx`](./JUICE_FIN_NOV2026.xlsx) — hojas `products`, `ingredients`, `Estado_Resultados`, `Supuestos`.
@@ -24,7 +24,7 @@
    $$\text{Margen (\%)} = \frac{\text{Precio de venta} - \text{COGS unitario}}{\text{Precio de venta}} \times 100$$
    - **Margen bruto pre-cupón $S_0$:** **51,84 %** del subtotal neto (564.552.996,90 BDT).
    - **Margen bruto post-cupón $S_0$:** **49,41 %** del subtotal neto / **50,64 %** de ventas netas (538.085.603,40 BDT).
-   - **Meta $S_1$:** margen bruto post-cupón **≥ 50,50 %** del subtotal neto y **EBIT ≥ 25,00 %** de ventas netas.
+   - **Meta $S_1$:** margen bruto post-cupón **≥ 51,75 % de ventas netas**, manteniendo precios y carta y con una caída de volumen inferior al umbral de equilibrio. El EBIT se reporta (26,76 % en E3), no se fija como meta independiente.
 
 2. **Costo promocional y sobrecosto operativo**
    - Gasto real en descuentos $S_0$: **78.843.703,50 BDT** (**7,24 %** del subtotal neto).
@@ -163,7 +163,7 @@ La presentación estratégica ejecutiva (24 diapositivas) y la hoja `products` d
 
 1. **Diagnóstico de demanda y segmentación**
    - Demanda plana y estable (~6.200 órdenes diarias; ~250.000 unidades por ítem en $S_0$).
-   - Los cupones no generan fidelidad diferencial y restan en promedio 68 BDT de margen por pedido.
+   - Los cupones no generan fidelidad diferencial: el cupón medio es **68,47 BDT** y la pérdida neta de contribución es **−42,12 BDT por pedido con cupón**.
 
 2. **La receta pesa más que el descuento**
    - La estructura de costos se interviene en dos niveles: optimización de mermas/gramajes en recetas críticas y desmonte selectivo de descuentos de línea en productos de bajo margen.
@@ -213,11 +213,13 @@ La presentación estratégica ejecutiva (24 diapositivas) y la hoja `products` d
 | KPI | $S_0$ observado | Meta $S_1$ | Regla |
 |---|---:|---:|---|
 | Costo total de descuentos / subtotal neto | 7,24 % | **≤ 5,00 %** | Tope duro de política |
-| Margen bruto post-cupón / subtotal neto | 49,41 % | **≥ 50,50 %** | Piso de rentabilidad |
-| EBIT / ventas netas | 24,64 % | **≥ 25,00 %** | Piso operativo |
+| Margen bruto post-cupón / ventas netas | 50,64 % | **≥ 51,75 %** | Meta oficial |
+| Margen bruto post-cupón / subtotal neto (referencia) | 49,41 % | **51,96 % en E3** | Referencia de formulación |
+| EBIT / ventas netas | 24,64 % | **26,76 % en E3** | Indicador reportado, no meta |
+| Caída de volumen / umbral E3 | 0,00 % | **< 8,12 %** | Validación de sensibilidad |
 | Productos con margen de lista <45 % | 3 | **0 en promoción** | Eliminar o reformular |
 
-**Lectura:** si el costo de descuentos baja de 7,24 % a 5,00 % y el ahorro se retiene como margen (sin sacrificar volumen), el margen post-cupón sobre subtotal neto sube a **~50,5 %–51,6 %** (según cuánto del recorte provenga de descuentos de línea frente a cupones) y el EBIT sube a **~25,8 %** de ventas netas con OPEX 26 %. Las metas de **50,50 %** y **25,00 %** son, por tanto, conservadoras y verificables.
+**Lectura:** E3 reduce el costo de descuentos de 7,24 % a 2,77 %, eleva el margen post-cupón a **52,76 % de ventas netas** (51,96 % del subtotal, como referencia) y reporta un EBIT de **26,76 %** con OPEX 26 %. La caída esperada de volumen (0,38 %) es muy inferior al umbral de equilibrio de E3 (≈8,12 %), por lo que la mejora no depende de que el volumen se mantenga exacto.
 
 ---
 
@@ -226,9 +228,9 @@ La presentación estratégica ejecutiva (24 diapositivas) y la hoja `products` d
 - [x] **Etapa 1 — Paso 1:** auditoría de los 20 insumos originales contra OC; 20/20 coinciden; 2 berries corregidos; catálogo de 45 insumos con fuente y nivel de evidencia.
 - [x] **Etapa 1 — Paso 2:** las 20 recetas cerradas con el catálogo auditado; COGS unitario oficial con 12 % de merma y empaque 7/12 BDT; tramos <45 / 45–60 / ≥60 %.
 - [x] **Etapa 1 — Paso 3:** estado de resultados $S_0$ con ventas reales; OPEX Opción A (26 %); EBIT; punto de equilibrio; meta $S_1$; Excel actualizado (`products`, `ingredients`, `Estado_Resultados`, `Supuestos`).
-- [x] **Fase 5 — Optimización LP:** ejecutada sobre `base_oficial/` en [`optimizacion_lp_e3.py`](../../optimizacion_lp_e3.py) y [`propuesta_optimizacion_lp_e3.html`](../../propuesta_optimizacion_lp_e3.html) (`2,77 %` desc. ≤ 5,00 %, `51,96 %` post-cupón s/ subtotal, `52,76 %` s/ VN y `EBIT 26,76 % = 297,03M BDT`).
+- [x] **Fase 5 — Optimización LP:** ejecutada sobre `base_oficial/` en [`optimizacion_lp_e3.py`](../../optimizacion_lp_e3.py) y [`propuesta_optimizacion_lp_e3.html`](../../propuesta_optimizacion_lp_e3.html) (`2,77 %` desc. ≤ 5,00 %, `52,76 %` post-cupón s/ VN, `51,96 %` s/ subtotal como referencia y `EBIT 26,76 % = 297,03M BDT` reportado).
 - [ ] **Simulación estacional de compras:** Karwan Bazar / temporada de mango Rajshahi.
-- [x] **README actualizado:** línea base 51,84 % pre-cupón / 49,41 % post-cupón; meta 50,50 % post-cupón / EBIT ≥25,00 %; KPI, hipótesis y nota de escenarios.
-- [x] **Capítulos y presentaciones:** [`Juice_Corner_Marketing_y_Descuentos.pptx`](./Juice_Corner_Marketing_y_Descuentos.pptx) (24 láminas + gráficos XML embebidos) y el *Informe Consolidado* actualizados al COGS auditado Etapa 1 (51,84 % pre-cupón / 49,41 % s/ subtotal neto y 50,64 % s/ ventas netas post-cupón; meta S1 ≤ 5,00 % descuentos, ≥ 50,50 % post-cupón s/ subtotal neto y EBIT ≥ 25,00 %).
+- [x] **README actualizado:** línea base 51,84 % pre-cupón / 49,41 % post-cupón s/ subtotal (50,64 % s/ ventas netas); meta 51,75 % de ventas netas, caída de volumen bajo el umbral y EBIT reportado; KPI, hipótesis y nota de escenarios.
+- [x] **Capítulos y presentaciones:** [`Juice_Corner_Marketing_y_Descuentos.pptx`](./Juice_Corner_Marketing_y_Descuentos.pptx) (24 láminas + gráficos XML embebidos) y el *Informe Consolidado* actualizados al COGS auditado Etapa 1 (51,84 % pre-cupón / 49,41 % s/ subtotal neto y 50,64 % s/ ventas netas post-cupón; meta S1 ≤ 5,00 % descuentos y ≥ 51,75 % post-cupón s/ ventas netas, con EBIT reportado).
 
-> **Nota metodológica:** el COGS incluye ingredientes, merma y empaque; no incluye OPEX. El punto de equilibrio se calcula con el OPEX como bloque fijo de $S_0$ y el margen de contribución post-cupón. La meta $S_1$ mantiene constantes volumen, precios de lista y composición de la carta, tal como exige el diseño de la investigación.
+> **Nota metodológica:** el COGS incluye ingredientes, merma y empaque; no incluye OPEX. El punto de equilibrio se calcula con el OPEX como bloque fijo de $S_0$ y el margen de contribución post-cupón. La meta $S_1$ mantiene precios de lista y composición de la carta; el volumen se proyecta a la baja y se valida contra el umbral de equilibrio (≈8,12 % en E3), no se supone constante.

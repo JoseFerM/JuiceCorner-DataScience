@@ -67,17 +67,18 @@ Archivo maestro único que consolida los resultados verificados almacenados loca
   - Elasticidad precio $\beta_{\ln P} = -0{,}0792$: demanda altamente inelástica.
   - Canal `delivery`: $+0{,}2009$ en $\ln Q$ ($+22{,}3\%$ más volumen que `dine_in`).
   - **Escenario E2 (Heurístico Moderado):** `2,02 %` costo de descuentos (`23,05M BDT`), margen post-cupón `52,46 %` s/ subtotal (`53,10 %` s/ ventas netas; `593,88M BDT`), **umbral de equilibrio de caída de volumen = `9,40 %`**.
+  - **Actualización DW v3.0 (`modelizacion_mco.py`):** Verificación de efectos fijos por producto (`mco_coeficientes_modelo_A.csv`, `mco_coeficientes_modelo_B.csv`, `mco_diagnosticos.json`, 19.200 obs / 160 días completos) y simulación `E1`/`E2` por tramo 45 % / 60 % (`escenarios_e1_e2.csv`, `politica_descuentos_e2.csv`: `2,60 %` desc., `52,84 %` margen s/ VN, umbral `8,43 %`).
 
 ---
 
 ## 4. Optimización LP — Escenario E3 (`Docs/04_Optimizacion/resultados/` & `optimizacion_lp_e3.py`)
 
-- **Modelo:** Programación Lineal de **21 variables** ($d_1\dots d_{20}$ y cupones $K$), manteniendo constantes volumen ($4.995.377$ uds), precios de lista y carta.
+- **Modelo:** Programación Lineal de **21 variables** ($d_1\dots d_{20}$ y cupones $K$), con volumen de $4.995.377$ uds como caso base, precios de lista y carta constantes; la caída de volumen se valida contra el umbral de equilibrio (≈8.12 % en E3).
 - **KPIs alcanzados en E3 vs. Metas $S_1$:**
   - Descuento total s/ subtotal: **2.77 %** (Meta: $\le 5.00\%$)
-  - Margen bruto post-cupón s/ subtotal: **51.96 %** (Meta: $\ge 50.50\%$)
+  - Margen bruto post-cupón s/ subtotal: **51.96 %** (referencia; la meta oficial es s/ ventas netas)
   - Margen bruto post-cupón s/ ventas netas: **52.76 %** (Meta: $\ge 51.75\%$)
-  - EBIT s/ ventas netas: **26.76 %** (Meta: $\ge 25.00\%$)
+  - EBIT s/ ventas netas: **26.76 %** (indicador reportado, no meta)
 
 ### 4.1 Estado de Resultados Comparativo ($S_0$ vs. $E_3$)
 

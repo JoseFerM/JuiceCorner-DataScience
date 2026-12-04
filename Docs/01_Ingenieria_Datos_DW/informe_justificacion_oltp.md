@@ -9,7 +9,7 @@
 
 ## 1. Resumen Ejecutivo y Marco del Proyecto
 
-El proyecto **Juice Corner BD** aborda una problemática crítica identificada en la **Fase 1**: a pesar de registrar una demanda homogénea a lo largo de sus 20 productos (~250.000 unidades vendidas por producto en 162 días), la empresa experimenta márgenes de contribución sumamente dispares (desde 14,4 % en batidos hasta 94,2 % en mocktails) y aplica políticas de descuento y cupones de forma desarticulada, erosionando la rentabilidad global (61,1 %).
+El proyecto **Juice Corner BD** aborda una problemática crítica identificada en la **Fase 1**: a pesar de registrar una demanda homogénea a lo largo de sus 20 productos (~250.000 unidades vendidas por producto en 162 días), la empresa aplica descuentos y cupones sin relación con la rentabilidad de cada producto (márgenes a precio de lista entre 39,2 % y 71,2 % con el costo auditado) y destina el 7,24 % de su subtotal neto a descuentos, con un margen bruto después de cupón de 50,64 % de las ventas netas.
 
 Para resolver este desafío mediante Inteligencia de Negocios (BI), se requiere un repositorio transaccional (**OLTP / TPS**) que sirva de cimiento confiable para alimentar un **Data Warehouse (JuiceCorner_DW)** con esquema estrella.
 
@@ -23,7 +23,7 @@ Siguiendo el principio arquitectural **"Menos es más y mejor"** y los estándar
 ```mermaid
 flowchart LR
     A["Dataset Kaggle Crudo\n(43 tablas - PostgreSQL)"] -->|Filtrado y Limpieza\nPrincipio 'Menos es más'| B["JuiceCorner_OLTP\n(19 tablas clave - SQL Server)"]
-    B -->|Proceso ETL\nTransformación y Prorrateo| C["JuiceCorner_DW\n(1 Fact + 7 Dimensiones)"]
+    B -->|Proceso ETL\nTransformación y Prorrateo| C["JuiceCorner_DW\n(1 Fact + 8 Dimensiones)"]
 ```
 
 ---
@@ -44,7 +44,7 @@ El dataset de Kaggle representa las operaciones completas de una cadena de jugos
 
 ## 3. Justificación de las 19 Tablas Clave del OLTP
 
-Las 19 tablas que componen [`JuiceCorner_OLTP.sql`](file:///C:/Users/Agents/Documents/3.1proyecto/JuiceCorner_OLTP.sql) se agrupan en **5 dominios funcionales indispensables**. A continuación se justifica la necesidad de cada una, su volumen y su aporte directo al Data Warehouse:
+Las 19 tablas que componen [`JuiceCorner_OLTP.sql`](../../JuiceCorner_OLTP.sql) se agrupan en **5 dominios funcionales indispensables**. A continuación se justifica la necesidad de cada una, su volumen y su aporte directo al Data Warehouse:
 
 ### Dominio 1: Estructura Comercial, Menú y Ubicación
 
@@ -92,9 +92,11 @@ Las 19 tablas que componen [`JuiceCorner_OLTP.sql`](file:///C:/Users/Agents/Docu
 
 ### Dominio 5: Costos, Recetas e Inventario (Fase 1 del Proyecto)
 
+> **Actualización (diciembre 2026).** Los registros de esta tabla corresponden al diseño inicial. En la base cargada, `ingredients` tiene 20 filas, `product_ingredients` 54 e `inventory` está vacía. Estas tablas se conservan en el OLTP como registro del sistema fuente, pero **no alimentan el Data Warehouse**: la auditoría de la Etapa 1 encontró costos desactualizados o incompletos, y el costo oficial proviene del esquema `auditado` (sección 7).
+
 | # | Tabla OLTP | Archivo Kaggle | Registros | Justificación de Negocio (Por qué es clave) | Destino en el Data Warehouse |
 |---|---|---|:---:|---|---|
-| **17** | `ingredients` | `ingredients.csv` | 25 | Catálogo de insumos crudos (frutas, leche, azúcar, hielo, empaques) con su costo unitario real (`cost_per_unit`). | Permite calcular el Costo de Mercancía Vendida (COGS) para contrastar los márgenes de 14,4 % vs 94,2 %. |
+| **17** | `ingredients` | `ingredients.csv` | 25 | Catálogo de insumos crudos (frutas, leche, azúcar, hielo, empaques) con su costo unitario real (`cost_per_unit`). | Base original del costo; reemplazada por el catálogo auditado de 45 insumos (`auditado.insumos_catalogo`). |
 | **18** | `product_ingredients`| `product_ingredients.csv`| 45 | Ficha técnica o escandallo de receta: indica cuántos gramos o mililitros de cada insumo consume cada producto de la carta. | Base de cálculo analítico: $\text{Costo Producto} = \sum (\text{cantidad} \times \text{costo\_insumo})$. |
 | **19** | `inventory` | *(Modelo propio derivado)* | 75 | Control de stock físico de ingredientes disponible por cada una de las 3 sucursales. | Permite a la gerencia monitorear quiebres de inventario vinculados a productos de alto margen. |
 
@@ -161,7 +163,7 @@ graph TD
 
 ## 5. Decisiones de Diseño Arquitectural: "Menos es Más y Mejor"
 
-Al construir [`JuiceCorner_OLTP.sql`](file:///C:/Users/Agents/Documents/3.1proyecto/JuiceCorner_OLTP.sql), se resolvieron cuatro problemas estructurales presentes en el esquema original:
+Al construir [`JuiceCorner_OLTP.sql`](../../JuiceCorner_OLTP.sql), se resolvieron cuatro problemas estructurales presentes en el esquema original:
 
 ### 1. Eliminación del Bucle Autorreferencial en `customers`
 * **Problema:** En Kaggle existía `FK_customers_referred_by` (`customers.referred_by` $\to$ `customers.id`). Al importar 5.000 clientes, si el cliente 10 fue invitado por el cliente 200, el motor SQL Server abortaba la carga por intentar validar una clave que aún no existía.
@@ -194,13 +196,31 @@ Al construir [`JuiceCorner_OLTP.sql`](file:///C:/Users/Agents/Documents/3.1proye
 | **Ubicación Delivery** | `delivery_zones.csv` | `delivery_zones` | `DIM_ZONA_ENTREGA` | Evalúa si las tarifas de envío cubren los costos operativos por zona geográfica. |
 | **Flota Logística** | `delivery_personnel.csv` | `delivery_personnel` | `DIM_REPARTIDOR` | Mide la eficiencia y tiempos promedio de entrega por tipo de vehículo (moto vs. bicicleta). |
 | **Canal Financiero** | `payments.method` | `payments` | `DIM_METODO_PAGO` | Analiza el peso de pagos digitales móviles (*bKash*, *Nagad*, *Rocket*) frente a efectivo y tarjeta. |
-| **Recetas y Costeo** | `ingredients.csv` + `product_ingredients.csv` | `ingredients` + `product_ingredients` | Módulo de Costos / Fase 1 | Permite corregir la disparidad de márgenes (14,4 % vs 94,2 %) ajustando recetas o precios de lista. |
+| **Recetas y Costeo** | `ingredients.csv` + `product_ingredients.csv` | `ingredients` + `product_ingredients` | Reemplazado por `auditado` → `DIM_PRODUCTO` | El costo oficial (COGS auditado) se carga en `DIM_PRODUCTO` y en el hecho (`costo_linea`, `margen_bruto_linea`). |
 
 ---
 
-## 7. Conclusión
+## 7. Esquema `auditado`: área de preparación de costos (diciembre 2026)
 
-La base de datos definida en [`JuiceCorner_OLTP.sql`](file:///C:/Users/Agents/Documents/3.1proyecto/JuiceCorner_OLTP.sql) representa el **conjunto mínimo suficiente de datos de alta fidelidad**:
+La auditoría financiera de la Etapa 1 corrigió los costos de los insumos con precios de mercado de Dhaka, agregó la merma de frutas y verduras frescas (12 %) y el empaque. Esos datos se cargaron en un esquema separado, `auditado`, dentro de `JuiceCorner_OLTP`:
+
+| Tabla | Filas | Contenido |
+| :--- | :---: | :--- |
+| `insumos_catalogo` / `ingredients` | 45 | Catálogo auditado de insumos con precio y fuente |
+| `recetas_productos` | 112 | Líneas de receta con merma y empaque |
+| `product_ingredients` | 95 | Receta sin las líneas de merma |
+| `parametros_optimizacion_lp` | 20 | Precio, COGS y su desglose, margen, tramo y parámetros por producto (**fuente del DW**) |
+| `costos_margenes_productos`, `productos_oficiales_s0` | 20 | Resultados por producto de la Etapa 1 |
+| `estado_resultados_s0`, `base_financiera_json` | 12, 1 | Estado de resultados y resumen financiero de $S_0$ |
+| `auditoria_insumos_originales`, `chequeos_calidad_oc`, `impacto_correcciones_recetas` | 20, 6, 3 | Respaldo de la auditoría |
+
+**Por qué un esquema aparte.** Separa los datos ya auditados (analíticos) de las 19 tablas transaccionales (`dbo`), que se mantienen fieles al sistema fuente. El esquema actúa como área de preparación (*staging*) del ETL: el paquete SSIS solo lee `parametros_optimizacion_lp`. Varias tablas repiten información (por ejemplo, `insumos_catalogo` e `ingredients`); se conservan como respaldo, pero la única fuente para el DW es `parametros_optimizacion_lp`.
+
+**Tabla `dbo.users` (20 filas).** Existe en la base cargada pero no en el script `JuiceCorner_OLTP.sql` ni en el modelo de 19 tablas. *Pendiente:* documentar su origen y uso, o eliminarla.
+
+## 8. Conclusión
+
+La base de datos definida en [`JuiceCorner_OLTP.sql`](../../JuiceCorner_OLTP.sql) representa el **conjunto mínimo suficiente de datos de alta fidelidad**:
 1. Es **100 % compatible** con la volumetría transaccional de Kaggle (1 millón de órdenes y 2,5 millones de detalles).
 2. Es **técnicamente limpia**: libre de ciclos de clave foránea redundantes y con tipos de datos nativos optimizados para Microsoft SQL Server.
 3. Es **estrictamente funcional al Data Warehouse**: cada una de sus 19 tablas tiene una justificación directa en el esquema estrella analítico (`JuiceCorner_DW`) y responde a las preguntas de rentabilidad planteadas en la Fase 1.

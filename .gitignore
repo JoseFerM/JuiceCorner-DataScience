@@ -16,6 +16,11 @@ dataset/*.tar.gz
 *.ndf
 *.bak
 *.trn
+Docs/DW/
+
+# Compilados temporales de Visual Studio Integration Services (SSIS)
+SSIS/*/bin/
+SSIS/*/obj/
 
 # Logs y Archivos Temporales de Ejecución
 *.log

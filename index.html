@@ -562,7 +562,7 @@
               <span>🎓 Marco Introductorio & Sustentación (Esta pantalla)</span>
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-              <strong>Qué decir:</strong> <em>"Buenos días/tardes. El proyecto aborda la erosión del margen de Juice Corner BD en Dhaka, Bangladesh. A partir del censo de 1.000.000 de órdenes demostramos que la empresa gasta el 7,24 % en descuentos desalineados de la rentabilidad (r = +0,0045 auditado Etapa 1; r = -0,19 en base R previa). Nuestro objetivo general es diseñar una nueva política que reduzca el gasto a ≤ 5,00 % y eleve el margen bruto post-cupón del 50,64 % al 51,75 % o más (49,41 % → ≥ 50,50 % s/ subtotal neto), recuperando más de 24 millones de BDT semestrales sin subir los precios de la carta."</em>
+              <strong>Qué decir:</strong> <em>"Buenos días/tardes. El proyecto aborda la erosión del margen de Juice Corner BD en Dhaka, Bangladesh. A partir del censo de 1.000.000 de órdenes demostramos que la empresa gasta el 7,24 % en descuentos desalineados de la rentabilidad (r = +0,0045 auditado Etapa 1; r = -0,19 en base R previa). Nuestro objetivo general es diseñar una nueva política que reduzca el gasto a ≤ 5,00 % y eleve el margen bruto post-cupón del 50,64 % al 51,75 % o más (referencia: 49,41 % → 50,50 % s/ subtotal; meta oficial: 51,75 % s/ ventas netas), recuperando más de 24 millones de BDT semestrales sin subir los precios de la carta."</em>
             </p>
           </div>
 
@@ -1496,7 +1496,7 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
             <div class="flex justify-between"><span class="text-slate-500">Solver y Variables:</span><span class="font-bold font-mono text-indigo-600">21 vars (scipy.optimize)</span></div>
           </div>
           <p class="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-            Política óptima por tramo (0%, 0–5%, 4–12%) con volumen y carta constantes; alineación sube a r = +0.8958.
+            Política óptima por tramo (0%, 0–5%, 4–12%) con precios y carta constantes y caída de volumen validada (0,38 % < 8,12 %); alineación sube a r = +0.8958.
             <a href="propuesta_optimizacion_lp_e3.html" target="_blank" class="text-cyan-500 hover:underline font-bold ml-1">Ver reporte LP E3 →</a>
           </p>
         </div>
@@ -1633,7 +1633,7 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
               </tr>
               <tr>
                 <td class="py-3 px-3">
-                  <strong>"Los parámetros estimados alimentan la simulación de escenarios (actual, moderado y optimizado) con volumen constante"</strong>
+                  <strong>"Los parámetros estimados alimentan la simulación de escenarios (actual, moderado y optimizado) con volumen base y validación de caída contra el umbral"</strong>
                 </td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300">
                   3 escenarios simulados: E1 (7.24% desc, 49.41% margen s/ subt.), E2 (2.02% desc, 52.46% margen, +55.80M BDT) y E3 LP resuelto (2.77% desc, 51.96% s/ subt. / 52.76% s/ VN, +47.57M margen, EBIT 26.76%).

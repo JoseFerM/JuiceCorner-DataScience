@@ -9,8 +9,8 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 | # | Materia / Área | Carpeta | Fase / OE | Estado |
 | :--- | :--- | :--- | :--- | :--- |
 | 0 | **Proyecto Integrador (Marco Metodológico)** | [`00_Proyecto_Integrador/`](00_Proyecto_Integrador/) | Transversal (OE1–OE6) | **Completada (Cap. I, Fases 1–4 y Avance)** |
-| 1 | **Ingeniería de Datos y Base de Datos (OLTP + DW)** | [`01_Ingenieria_Datos_DW/`](01_Ingenieria_Datos_DW/) | Fases 1 y 2 (OE1, OE2) | **Completada (100 %)** |
-| 2 | **Estadística e Inferencia** | [`02_Estadistica/`](02_Estadistica/) | Fase 3 (OE3) | **Completada (100 %)** |
+| 1 | **Ingeniería de Datos y Base de Datos (OLTP + DW)** | [`01_Ingenieria_Datos_DW/`](01_Ingenieria_Datos_DW/) | Fases 1 y 2 (OE1, OE2) | **Completada (100 % — DW v3.0 + SSIS)** |
+| 2 | **Estadística e Inferencia** | [`02_Estadistica/`](02_Estadistica/) | Fase 3 (OE3) | **Migrada al DW (100 % .Rmd)** |
 | 3 | **Modelización Empresarial I (Econometría MCO)** | [`03_Modelizacion_MCO/`](03_Modelizacion_MCO/) | Fase 4 (OE4, OE5) | **Completada (100 %)** |
 | 4 | **Optimización (Programación Lineal)** | [`04_Optimizacion/`](04_Optimizacion/) | Fase 5 (OE5, OE6) | **Completada (100 % — Modelo LP E3 resuelto)** |
 | 5 | **Finanzas y Marketing** | [`05_Finanzas_y_Marketing/`](05_Finanzas_y_Marketing/) | Fase 5 (OE1, OE6) | **En Curso (Etapa 1 cerrada / Reglas y LP en curso)** |
@@ -21,25 +21,26 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 
 ### 0. Proyecto Integrador — Marco Metodológico Rector
 - **Carpeta:** [`Docs/00_Proyecto_Integrador/`](00_Proyecto_Integrador/)
-- **Bases:** Planteamiento del problema, árbol del problema, objetivos SMART (Objetivo General y OE1–OE6), sistema de hipótesis ($H_i, H_0, H_{0,2}$) y delimitación temporal sobre el dataset original de **162 días** (11/01/2026 al 21/06/2026, ~5,5 meses / semestre base $S_0$) para calibrar las metas del próximo semestre ($S_1$: costo de descuentos $\le 5,00\%$ del subtotal neto, margen bruto post-cupón $\ge 50,50\%$ s/ subtotal neto o $\ge 51,75\%$ s/ ventas netas, y EBIT $\ge 25,00\%$ de ventas netas).
+- **Bases:** Planteamiento del problema, árbol del problema, objetivos SMART (Objetivo General y OE1–OE6), sistema de hipótesis ($H_i, H_0, H_{0,2}$) y delimitación temporal sobre el dataset original de **162 fechas** (11/01/2026 al 21/06/2026; 161 períodos de 24 h y 160 días completos para análisis diarios; semestre base $S_0$) para calibrar las metas del próximo semestre ($S_1$: costo de descuentos $\le 5,00\%$ del subtotal neto, margen bruto post-cupón $\ge 51,75\%$ de ventas netas, caída de volumen bajo el umbral de equilibrio y EBIT reportado).
 - **Documentos clave:**
   - [`Capitulo_I_Marco_Introductorio_Limpio.md`](00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md) (y `.html`)
-  - [`Informe_Consolidado_Fases_1_a_4.md`](00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) (`.html`, `.docx`) — *Informe consolidado vigente (Capítulos I–III / Fases 1–4)*
-  - [`Avance.docx`](00_Proyecto_Integrador/Avance.docx) — *Versión histórica previa (Fases 1–3)*
+  - [`Informe_Consolidado_Fases_1_a_4.md`](00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) (`.html`, `.docx`) — *Informe consolidado vigente (Capítulos I–IV / Fases 1–5)*
+  - [`presentacion_primordial.html`](00_Proyecto_Integrador/presentacion_primordial.html) y [`generar_presentacion_pptx.py`](00_Proyecto_Integrador/generar_presentacion_pptx.py) — *Material de presentación ejecutiva*
 
 ### 1. Ingeniería de Datos y Base de Datos (OLTP + Data Warehouse)
-- **Carpeta:** [`Docs/01_Ingenieria_Datos_DW/`](01_Ingenieria_Datos_DW/)
-- **Bases:** Modelado relacional en Tercera Forma Normal (3FN, 19 tablas en [`JuiceCorner_OLTP.sql`](../JuiceCorner_OLTP.sql)), arquitectura dimensional Kimball en esquema estrella (`FACT_VENTAS` + 7 dimensiones en [`JuiceCorner_DW.sql`](../JuiceCorner_DW.sql)), gobernanza **ISO 8000**, **ISO/IEC 25012** y **DMBOK**, claves sustitutas comodín (`sk = -1`) y carga masiva streaming mediante `.NET SqlBulkCopy` ([`Cargar_Datos_OLTP.ps1`](../Cargar_Datos_OLTP.ps1)).
+- **Carpeta:** [`Docs/01_Ingenieria_Datos_DW/`](01_Ingenieria_Datos_DW/), [`SSIS/`](../SSIS/) y [`sql_dw/`](../sql_dw/)
+- **Bases:** Modelado relacional en Tercera Forma Normal (3FN, 19 tablas + esquema `auditado` de costos en `JuiceCorner_OLTP`), arquitectura dimensional Kimball en esquema estrella (`FACT_VENTAS` + 8 dimensiones incluyendo `DIM_CUPON`, `PARAM_FINANCIEROS`, `FACT_ESCENARIO` y 7 vistas de lectura por fase), gobernanza **ISO 8000**, **ISO/IEC 25012** y **DMBOK**, claves sustitutas comodín (`sk = -1`), prorrateo con ajuste de resto, carga OLTP vía `.NET SqlBulkCopy` ([`Cargar_Datos_OLTP.ps1`](../Cargar_Datos_OLTP.ps1)) y paquete SSIS [`DW_JUICE_CORNER.dtsx`](../SSIS/).
 - **Documentos clave:**
   - [`informe_justificacion_oltp.md`](01_Ingenieria_Datos_DW/informe_justificacion_oltp.md)
-  - [`Decalogo_Data_Warehouse_Restaurante_Corregido.md`](01_Ingenieria_Datos_DW/Decalogo_Data_Warehouse_Restaurante_Corregido.md)
-  - [`Informe_Cambios_Data_Warehouse.md`](01_Ingenieria_Datos_DW/Informe_Cambios_Data_Warehouse.md)
+  - [`Decalogo_Data_Warehouse_Restaurante_Corregido.md`](01_Ingenieria_Datos_DW/Decalogo_Data_Warehouse_Restaurante_Corregido.md) *(v3.0)*
+  - [`Informe_Cambios_Data_Warehouse.md`](01_Ingenieria_Datos_DW/Informe_Cambios_Data_Warehouse.md) *(v3.0, obs. 1–16)*
+  - [`SSIS_JuiceCorner_DW_consultas.sql`](../SSIS/SSIS_JuiceCorner_DW_consultas.sql) y scripts [`sql_dw/`](../sql_dw/README.md) (`Completar_DW_Fases_3_a_6.sql`, `Vistas_DW_Fases_3_a_6.sql`, `Controles_DW.sql`, `Validacion_Costos_DW.sql`)
 
 ### 2. Estadística e Inferencia
 - **Carpeta:** [`Docs/02_Estadistica/`](02_Estadistica/)
 - **Bases:** Contraste de hipótesis ($\alpha = 0,05$), pruebas paramétricas y no paramétricas de homogeneidad de demanda (ANOVA, Kruskal-Wallis), asociación categórica ($V$ de Cramér) y correlación lineal (Pearson $r$) entre tasa de descuento y margen a precio de lista.
 - **Documentos y Scripts clave:**
-  - [`Fase3_Analisis_Estadistico_JuiceCorner.Rmd`](02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.Rmd) — *Script completo de inferencia y pruebas de hipótesis en R*
+  - [`Fase3_Analisis_Estadistico_JuiceCorner.Rmd`](02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.Rmd) — *Script completo de inferencia y pruebas de hipótesis en R conectado a `JuiceCorner_DW`*
   - [`Fase3_Analisis_Estadistico_JuiceCorner.html`](02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.html) — *Reporte interactivo compilado con visualizaciones y tablas*
   - [`BASES_Y_AVANCE_ESTADISTICA.md`](02_Estadistica/BASES_Y_AVANCE_ESTADISTICA.md) — *Documento metodológico y síntesis de la materia*
 
@@ -56,12 +57,12 @@ Este documento consolida la estructura documental de [`Docs/`](./) organizada po
 
 ### 4. Optimización (Programación Lineal)
 - **Carpeta:** [`Docs/04_Optimizacion/`](04_Optimizacion/)
-- **Bases:** Investigación de Operaciones / Programación Lineal (LP simplificado de 21 variables con `scipy.optimize.linprog` — HiGHS): maximización del margen de contribución global (**Escenario E3**, **2,77 %** desc., **51,96 %** s/ subtotal, **52,76 %** s/ ventas netas, **EBIT 26,76 % = 297,03M BDT**, `+47,57M` margen / `+35,20M` EBIT) manteniendo constantes volumen, precios de lista y carta comercial.
+- **Bases:** Investigación de Operaciones / Programación Lineal (LP simplificado de 21 variables con `scipy.optimize.linprog` — HiGHS): maximización del margen de contribución global (**Escenario E3**, **2,77 %** desc., **52,76 %** s/ ventas netas, **51,96 %** s/ subtotal como referencia, **EBIT 26,76 % = 297,03M BDT** reportado, `+47,57M` margen / `+35,20M` EBIT), con volumen base, precios de lista y carta constantes, y caída de volumen validada contra el umbral (≈8,12 %).
 - **Entregables resueltos:** [`BASES_Y_AVANCE_OPTIMIZACION.md`](04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md), [`optimizacion_lp_e3.py`](../optimizacion_lp_e3.py), [`propuesta_optimizacion_lp_e3.html`](../propuesta_optimizacion_lp_e3.html), [`politica_descuentos_e3.csv`](../resultados_modelizacion/politica_descuentos_e3.csv) y [`estado_resultados_e3.csv`](../resultados_modelizacion/estado_resultados_e3.csv).
 
 ### 5. Finanzas y Marketing
 - **Carpeta:** [`Docs/05_Finanzas_y_Marketing/`](05_Finanzas_y_Marketing/)
-- **Bases:** Estructura de costos (COGS / ingredientes, empaque, logística y comisiones de delivery), margen de contribución pre-cupón y post-cupón, diagnóstico de erosión comercial (78,84M BDT en descuentos; 68 BDT perdidos por orden con cupón), gobernanza y blindaje de cupones (`EID50`, `VIP100`), y focalización en el canal `delivery` (+22,3 % volumen).
+- **Bases:** Estructura de costos (COGS / ingredientes, empaque, logística y comisiones de delivery), margen de contribución pre-cupón y post-cupón, diagnóstico de erosión comercial (78,84M BDT en descuentos; cupón medio 68,47 BDT y −42,12 BDT netos por orden con cupón), gobernanza y blindaje de cupones (`EID50`, `VIP100`), y focalización en el canal `delivery` (+22,3 % volumen).
 - **Documentos y Modelos clave:**
   - [`base_oficial/`](../base_oficial/README.md) — *Base Oficial Auditada (fuente única de verdad: 45 insumos, 20 recetas, COGS, $S_0$, parámetros LP y JSON resumen)*
   - [`JUICE_FIN_NOV2026.xlsx`](05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) — *Modelo financiero base en Excel (costos, precios, descuentos y márgenes)*

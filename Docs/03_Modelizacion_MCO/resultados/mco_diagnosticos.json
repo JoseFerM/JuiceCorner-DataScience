@@ -1,0 +1,20 @@
+{
+  "fuente": "CSV del repositorio",
+  "identificacion": {
+    "desv_max_precio_dentro_producto": 0.0,
+    "desv_max_descuento_dentro_producto": 8.704036996254919e-16,
+    "precio_identificable": false,
+    "descuento_identificable": false
+  },
+  "n_obs": 19200,
+  "dias": 160,
+  "clusters_producto": 20,
+  "r2_modelo_A": 0.5240179483948021,
+  "r2_modelo_B": 0.06783194173817375,
+  "r2_solo_delivery": 0.5179862830234615,
+  "asimetria_residuos_A": -0.17130378657913478,
+  "curtosis_exceso_residuos_A": 0.09897230883445163,
+  "jarque_bera_A": 101.74037368113689,
+  "jarque_bera_p_A": 8.079017739863697e-23,
+  "ln_ratio_pedidos_delivery_salon": 0.19903091293998548
+}

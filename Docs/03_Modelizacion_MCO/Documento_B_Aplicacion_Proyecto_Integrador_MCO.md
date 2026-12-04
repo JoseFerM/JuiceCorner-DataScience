@@ -111,16 +111,16 @@ modelo_hc1 = sm.OLS(df['ln_Q'], X_sm).fit(cov_type='HC1')
 ## 6. MEDICIÓN DE KPIS Y CUMPLIMIENTO DEL OBJETIVO GENERAL
 
 El **Objetivo General del Proyecto Integrador** consiste en:
-> *"Reducir la proporción de descuentos otorgados del 7.24% al 5.00% o menos del subtotal neto y aumentar el margen de contribución global del 61.1% al 62.0% o más, manteniendo constante el volumen de unidades vendidas y los precios de lista."*
+> *"Reducir la proporción de descuentos otorgados del 7,24 % al 5,00 % o menos del subtotal neto y elevar el margen bruto post-cupón del 50,64 % al 51,75 % o más de las ventas netas, manteniendo los precios de lista y la composición de la carta y con una caída de volumen inferior al umbral de equilibrio."*
 
 Los resultados del modelo econométrico fundamentan y cumplen las metas del proyecto de la siguiente forma:
 
 1. **KPI Elasticidad Precio de la Demanda ($\beta_1 = -0.0792$):**  
-   Al ser fuertemente inelástica, la empresa tolera eliminar descuentos sin perder clientela. Reducir los descuentos del 7.24% al 5.00% (un recorte neto de 2.24 pp) contrae el volumen físico de ventas en apenas un **$0.18\%$**, lo cual confirma la condición de *"mantener constante el volumen de unidades vendidas"*.
+   Al ser fuertemente inelástica, la empresa tolera eliminar descuentos sin perder clientela. Reducir los descuentos del 7,24 % al 5,00 % (un recorte neto de 2,24 pp) contrae el volumen físico de ventas en apenas un **0,18 %**; en E3 la caída esperada es **0,38 %**, muy por debajo del umbral de equilibrio de **≈8,12 %**. Esto valida el riesgo volumétrico, no un supuesto de volumen exactamente constante.
 2. **KPI Eficiencia Promocional ($\beta_2 = +0.0006$):**  
    Demuestra que los descuentos directos otorgan un beneficio comercial casi nulo (+0.06% de demanda por 1 pp de descuento), validando su eliminación para sanear el margen de la carta.
 3. **KPI Control de Canibalización ($\beta_3 = -0.0113$):**  
-   El coeficiente negativo prueba que los cupones generales estaban subsidiando ventas existentes sin generar rotación neta. Su recorte directo libera fondos que incrementan automáticamente el margen de contribución al $62.0\%$.
+   El coeficiente negativo prueba que los cupones generales estaban subsidiando ventas existentes sin generar rotación neta. Su recorte directo libera fondos que elevan el margen bruto post-cupón; la meta oficial es **≥ 51,75 % de ventas netas** (E3: 52,76 %), no un 62,0 % de margen de contribución.
 4. **KPI Expansión del Canal Delivery ($\delta_1 = +0.2009$):**  
    El canal de entrega a domicilio genera un **$+20.09\%$** más de demanda que el salón tradicional. Es el canal estratégico para canalizar el volumen comercial de la empresa.
 5. **KPI Homogeneidad de Red ($\gamma_1, \gamma_2$ no significativas):**  

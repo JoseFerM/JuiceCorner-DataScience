@@ -1,494 +1,294 @@
-# =============================================================================
-# MODELIZACIÓN EMPRESARIAL I — Modelo Econométrico MCO
-# Proyecto Integrador 4to Semestre LCD — Grupo 1: Juice Corner BD
-# =============================================================================
-# Ecuación sugerida por la docente:
-#   ln(Q_it) = β₀ + β₁·ln(P_it) + β₂·D_it + β₃·Desc_it
-#              + δ₁·Delivery_it + Σγ_k·Sucursal_kt + u_it
-#
-# Estimación: Mínimos Cuadrados Ordinarios (MCO) en Python
-# =============================================================================
+"""
+modelizacion_mco.py — Fase 3 (Modelización Empresarial I) · Juice Corner BD
 
-import pandas as pd
+Lee los datos de las vistas de JuiceCorner_DW (fuente única) y:
+  1. Comprueba qué efectos se pueden identificar con los datos.
+  2. Estima un modelo log-lineal MCO descriptivo de la demanda diaria con
+     efectos fijos por producto y errores estándar agrupados por producto.
+  3. Simula los escenarios E1 (línea base) y E2 (reasignación por tramo de
+     margen) con precios, carta y volumen constantes, y calcula el umbral de
+     caída de volumen de equilibrio de E2.
+  4. Escribe E2 en dbo.FACT_ESCENARIO y deja los resultados en CSV.
+
+Uso:
+  python modelizacion_mco.py --server T002-Fila4-23
+  python modelizacion_mco.py --csv          (sin SQL Server: usa los CSV del repo)
+
+Requisitos: pandas, numpy, scipy y, para leer el DW, pyodbc
+(pip install pyodbc) con el "ODBC Driver 17 for SQL Server" o superior.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+
 import numpy as np
-import statsmodels.api as sm
-from statsmodels.stats.diagnostic import het_breuschpagan, het_white
-from statsmodels.stats.stattools import durbin_watson
+import pandas as pd
 from scipy import stats
-import warnings, os
 
-warnings.filterwarnings('ignore')
+BASE = Path(__file__).resolve().parent
+SALIDA = BASE / "resultados_modelizacion"
+SALIDA.mkdir(exist_ok=True)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 0. CONFIGURACIÓN DE RUTAS
-# ─────────────────────────────────────────────────────────────────────────────
-DATA = r'C:\Users\Agents\Documents\3.1proyecto\dataset'
-OUT  = r'C:\Users\Agents\Documents\3.1proyecto\resultados_modelizacion'
-os.makedirs(OUT, exist_ok=True)
+# ---------------------------------------------------------------------------
+# Parámetros de los escenarios (definiciones únicas del Capítulo I)
+# ---------------------------------------------------------------------------
+TRAMO_FACTOR_E2 = {"EXCLUIR_PROMO": 0.0, "LIMITAR_PROMO": 0.25, "PROMOVER": 0.50}
+PENETRACION_CUPON_S0 = 386527 / 1_000_000  # órdenes con cupón / órdenes en S0
+PENETRACION_CUPON_E2 = 0.20            # E2: cupones solo en el 20 % de las órdenes
+META_DESC_PCT_SUBTOTAL = 5.00
+META_MARGEN_PCT_VN = 51.75
 
-print("=" * 80)
-print("MODELIZACIÓN EMPRESARIAL I — MODELO ECONOMÉTRICO MCO")
-print("Juice Corner BD — Elasticidad, Descuentos y Mezcla de Productos")
-print("=" * 80)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 1. CARGA DE DATOS
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n📂 Cargando datasets...")
+# ---------------------------------------------------------------------------
+# 1. Carga de datos
+# ---------------------------------------------------------------------------
+def conectar(server: str, database: str = "JuiceCorner_DW"):
+    import pyodbc
+    drivers = [d for d in pyodbc.drivers() if "SQL Server" in d]
+    driver = next((d for d in ("ODBC Driver 18 for SQL Server", "ODBC Driver 17 for SQL Server",
+                               "SQL Server Native Client 11.0", "SQL Server") if d in drivers), None)
+    if driver is None:
+        raise RuntimeError(f"No hay driver ODBC de SQL Server instalado. Disponibles: {pyodbc.drivers()}")
+    extra = ";TrustServerCertificate=yes" if "18" in driver else ""
+    return pyodbc.connect(f"DRIVER={{{driver}}};SERVER={server};DATABASE={database};"
+                          f"Trusted_Connection=yes{extra}")
 
-orders      = pd.read_csv(f'{DATA}/orders.csv')
-order_items = pd.read_csv(f'{DATA}/order_items.csv')
-products    = pd.read_csv(f'{DATA}/products.csv')
-coupons     = pd.read_csv(f'{DATA}/coupons.csv')
-coupon_red  = pd.read_csv(f'{DATA}/coupon_redemptions.csv')
-ingredients = pd.read_csv(f'{DATA}/ingredients.csv')
-prod_ing    = pd.read_csv(f'{DATA}/product_ingredients.csv')
-branches    = pd.read_csv(f'{DATA}/branches.csv')
 
-print(f"   Órdenes:        {len(orders):>12,}")
-print(f"   Líneas pedido:  {len(order_items):>12,}")
-print(f"   Productos:      {len(products):>12,}")
-print(f"   Ingredientes:   {len(ingredients):>12,}")
+def cargar_desde_dw(con):
+    q = lambda sql: pd.read_sql(sql, con)
+    panel = q("SELECT product_id, fecha, branch_id, tipo_pedido, Q, pedidos, P_lista, D_pct, cupon_pct "
+              "FROM dbo.v_panel_diario")
+    prod = q("SELECT product_id, producto, precio_lista, cogs_unitario, margen_lista_pct, tramo_margen, "
+             "regla_politica_s1, unidades, subtotal_neto_bdt, descuento_linea_bdt, cupones_asignados_bdt, "
+             "cogs_total_bdt FROM dbo.v_producto_s0")
+    keys = q("SELECT producto_key, product_id_nk AS product_id FROM dbo.DIM_PRODUCTO")
+    param = q("SELECT parametro, valor FROM dbo.PARAM_FINANCIEROS").set_index("parametro")["valor"].astype(float)
+    return panel, prod.merge(keys, on="product_id"), param
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 2. COSTO UNITARIO AUDITADO POR PRODUCTO (desde productos_oficiales_s0.csv)
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n💰 Cargando costo unitario auditado por producto (COGS = ingredientes + 12% merma + empaque)...")
 
-prod_oficiales = pd.read_csv('resultados_modelizacion/productos_oficiales_s0.csv')
-costo_producto = prod_oficiales[['product_id', 'cogs_unitario_bdt']].rename(
-    columns={'cogs_unitario_bdt': 'costo_unitario'}
-)
+def cargar_desde_csv():
+    """Alternativa sin SQL Server: mismos datos desde los CSV del repositorio."""
+    p = pd.read_csv(SALIDA / "dataset_regresion_mco.csv", parse_dates=["fecha"])
+    p = p[(p.fecha >= "2026-01-12") & (p.fecha <= "2026-06-20")]          # igual que v_panel_diario
+    panel = p.rename(columns={"order_type": "tipo_pedido", "Q_it": "Q", "n_ordenes": "pedidos",
+                              "P_it_avg": "P_lista", "D_it_avg": "D_pct", "Desc_it_avg": "cupon_pct"})
+    b = pd.read_csv(BASE / "base_oficial" / "06_parametros_optimizacion_lp.csv")
+    prod = pd.DataFrame({
+        "product_id": b.product_id, "producto": b.producto, "precio_lista": b.precio_lista_bdt,
+        "cogs_unitario": b.cogs_unitario_bdt, "margen_lista_pct": b.margen_lista_pct,
+        "tramo_margen": b.tramo_margen, "regla_politica_s1": b.regla_politica_s1,
+        "unidades": b.unidades, "subtotal_neto_bdt": b.subtotal_neto_bdt,
+        "descuento_linea_bdt": b.descuento_linea_bdt, "cogs_total_bdt": b.cogs_total_bdt})
+    # Sin el DW, el cupón se asigna a cada producto en proporción a su subtotal neto
+    prod["cupones_asignados_bdt"] = 26467393.50 * prod.subtotal_neto_bdt / prod.subtotal_neto_bdt.sum()
+    prod["producto_key"] = np.nan
+    param = pd.Series({"opex_fijo_s0_bdt": 255009875.16, "opex_publicidad_pct": 2.0})
+    return panel, prod, param
 
-# Unir con productos
-products = products.merge(costo_producto, left_on='id', right_on='product_id', how='left')
-products['margen_unitario'] = products['price'] - products['costo_unitario']
-products['margen_pct'] = (products['margen_unitario'] / products['price'] * 100).round(2)
 
-# Tasa de descuento de lista (si tiene discounted_price)
-products['desc_linea_pct'] = np.where(
-    products['discounted_price'].notna(),
-    ((products['price'] - products['discounted_price']) / products['price'] * 100).round(2),
-    0.0
-)
+# ---------------------------------------------------------------------------
+# 2. MCO con errores agrupados (implementado con numpy para no depender de statsmodels)
+# ---------------------------------------------------------------------------
+def mco(y, X, nombres, grupos=None):
+    n, k = X.shape
+    XtX_inv = np.linalg.pinv(X.T @ X)
+    b = XtX_inv @ X.T @ y
+    e = y - X @ b
+    if grupos is None:                                   # HC1
+        meat = (X * e[:, None] ** 2).T @ X
+        V = XtX_inv @ meat @ XtX_inv * n / (n - k)
+        gl = n - k
+    else:                                                # CR1: agrupado por cluster
+        meat = np.zeros((k, k))
+        for g in np.unique(grupos):
+            m = grupos == g
+            s = X[m].T @ e[m]
+            meat += np.outer(s, s)
+        G = len(np.unique(grupos))
+        V = XtX_inv @ meat @ XtX_inv * (G / (G - 1)) * ((n - 1) / (n - k))
+        gl = G - 1
+    se = np.sqrt(np.diag(V))
+    t = b / se
+    p = 2 * stats.t.sf(np.abs(t), gl)
+    r2 = 1 - (e ** 2).sum() / ((y - y.mean()) ** 2).sum()
+    tabla = pd.DataFrame({"coef": b, "error_std": se, "t": t, "p_valor": p}, index=nombres)
+    return tabla, e, r2
 
-print("\n📊 Tabla de Productos con Costos y Márgenes:")
-print("-" * 100)
-print(f"{'ID':>3} {'Producto':<30} {'Precio':>8} {'Costo':>8} {'Margen':>8} {'Margen%':>8} {'Desc%':>7}")
-print("-" * 100)
-for _, p in products.iterrows():
-    print(f"{p['id']:>3} {p['name']:<30} {p['price']:>8.0f} {p['costo_unitario']:>8.2f} "
-          f"{p['margen_unitario']:>8.2f} {p['margen_pct']:>7.1f}% {p['desc_linea_pct']:>6.1f}%")
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 3. CONSTRUCCIÓN DEL DATASET PARA REGRESIÓN
-#    Nivel de agregación: producto × día × sucursal × canal
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n🔧 Construyendo dataset de regresión (nivel: producto × día × sucursal × canal)...")
+def preparar_panel(panel):
+    d = panel.copy()
+    d["fecha"] = pd.to_datetime(d.fecha)
+    d["ln_Q"] = np.log(d.Q)
+    d["ln_Q_por_pedido"] = np.log(d.Q / d.pedidos)
+    d["delivery"] = (d.tipo_pedido == "delivery").astype(float)
+    d["suc_2"] = (d.branch_id == 2).astype(float)
+    d["suc_3"] = (d.branch_id == 3).astype(float)
+    d["cupon_pct"] = d.cupon_pct.astype(float)
+    d["fin_de_semana"] = d.fecha.dt.dayofweek.isin([4, 5]).astype(float)   # viernes y sábado (Bangladesh)
+    return d
 
-# Preparar campos de órdenes
-orders['placed_at'] = pd.to_datetime(orders['placed_at'])
-orders['fecha'] = orders['placed_at'].dt.date
 
-# Unir order_items con orders
-df = order_items.merge(
-    orders[['id', 'branch_id', 'order_type', 'coupon_id', 'fecha',
-            'subtotal', 'discount_amount', 'coupon_discount']],
-    left_on='order_id', right_on='id', suffixes=('', '_order')
-)
+def identificacion(d):
+    """Precio y descuento solo sirven como regresores si varían dentro de cada producto."""
+    var = d.groupby("product_id")[["P_lista", "D_pct"]].std().max()
+    return {"desv_max_precio_dentro_producto": float(var.P_lista),
+            "desv_max_descuento_dentro_producto": float(var.D_pct),
+            "precio_identificable": bool(var.P_lista > 1e-9),
+            "descuento_identificable": bool(var.D_pct > 1e-9)}
 
-# Unir con productos para obtener precio de lista y costo
-df = df.merge(
-    products[['id', 'name', 'price', 'costo_unitario', 'margen_unitario', 'desc_linea_pct']],
-    left_on='product_id', right_on='id', suffixes=('', '_prod')
-)
 
-# ── Variables del modelo ──
+def estimar(d):
+    fe = pd.get_dummies(d.product_id, prefix="prod", drop_first=True).astype(float)
+    reg = ["delivery", "suc_2", "suc_3", "cupon_pct", "fin_de_semana"]
+    X = np.column_stack([np.ones(len(d)), d[reg].values, fe.values])
+    nombres = ["const"] + reg + list(fe.columns)
+    grupos = d.product_id.values
 
-# D_it: Tasa de descuento de línea real aplicada (porcentaje)
-df['D_it'] = (df['discount'] / (df['unit_price'] * df['quantity'])) * 100
-df['D_it'] = df['D_it'].clip(0, 100)
+    # Modelo A: unidades diarias (nivel)
+    tA, eA, r2A = mco(d.ln_Q.values, X, nombres, grupos)
+    # Modelo B: unidades por pedido (quita el efecto del número de pedidos de cada canal)
+    tB, eB, r2B = mco(d.ln_Q_por_pedido.values, X, nombres, grupos)
 
-# Desc_it: Intensidad del cupón sobre la orden (peso porcentual)
-df['tiene_cupon'] = df['coupon_id'].notna().astype(int)
-df['Desc_it'] = np.where(
-    df['subtotal'] > 0,
-    (df['coupon_discount'].fillna(0) / df['subtotal']) * 100,
-    0
-)
+    _, _, r2_solo_delivery = mco(d.ln_Q.values, np.column_stack([np.ones(len(d)), d.delivery.values]),
+                                 ["const", "delivery"])
+    jb = stats.jarque_bera(eA)
+    diag = {
+        "n_obs": int(len(d)), "dias": int(d.fecha.nunique()), "clusters_producto": int(d.product_id.nunique()),
+        "r2_modelo_A": r2A, "r2_modelo_B": r2B, "r2_solo_delivery": r2_solo_delivery,
+        "asimetria_residuos_A": float(stats.skew(eA)), "curtosis_exceso_residuos_A": float(stats.kurtosis(eA)),
+        "jarque_bera_A": float(jb.statistic), "jarque_bera_p_A": float(jb.pvalue),
+        "ln_ratio_pedidos_delivery_salon": float(np.log(
+            d[d.delivery == 1].pedidos.sum() / d[d.delivery == 0].pedidos.sum())),
+    }
+    return tA, tB, diag
 
-# Delivery_it: Variable dummy (1=delivery, 0=dine_in)
-df['Delivery_it'] = (df['order_type'] == 'delivery').astype(int)
 
-# Variables dummy de sucursal (base = sucursal 1 Dhanmondi)
-df['Sucursal_2'] = (df['branch_id'] == 2).astype(int)  # Gulshan
-df['Sucursal_3'] = (df['branch_id'] == 3).astype(int)  # Banani
+# ---------------------------------------------------------------------------
+# 3. Escenarios E1 y E2
+# ---------------------------------------------------------------------------
+def escenarios(prod, param):
+    p = prod.copy()
+    p["ventas_lista_bdt"] = p.unidades * p.precio_lista
+    p["descuento_linea_pct"] = p.descuento_linea_bdt / p.ventas_lista_bdt * 100
 
-# ── Agregación: producto × día × sucursal × canal ──
-agg = df.groupby(['product_id', 'name', 'fecha', 'branch_id', 'order_type']).agg(
-    Q_it       = ('quantity', 'sum'),          # Total unidades vendidas
-    P_it_avg   = ('unit_price', 'mean'),       # Precio promedio efectivo
-    D_it_avg   = ('D_it', 'mean'),             # Tasa de descuento promedio
-    Desc_it_avg= ('Desc_it', 'mean'),          # Intensidad de cupón promedio
-    n_ordenes  = ('order_id', 'nunique'),       # Número de órdenes
-).reset_index()
+    def resumen(df, desc_col, cup_col, nombre):
+        vl, dl, cu, cogs = df.ventas_lista_bdt.sum(), df[desc_col].sum(), df[cup_col].sum(), df.cogs_total_bdt.sum()
+        sub = vl - dl
+        vn = sub - cu
+        margen = vn - cogs
+        opex = param["opex_fijo_s0_bdt"] + vn * param["opex_publicidad_pct"] / 100
+        r = stats.pearsonr(df[desc_col] / df.ventas_lista_bdt, df.margen_lista_pct)
+        return {"escenario": nombre, "ventas_lista_bdt": vl, "descuento_linea_bdt": dl, "cupones_bdt": cu,
+                "subtotal_neto_bdt": sub, "ventas_netas_bdt": vn, "cogs_bdt": cogs,
+                "costo_descuentos_pct_subtotal": (dl + cu) / sub * 100,
+                "margen_post_cupon_bdt": margen, "margen_post_pct_vn": margen / vn * 100,
+                "ebit_bdt": margen - opex, "ebit_pct_vn": (margen - opex) / vn * 100,
+                "r_descuento_margen": r.statistic, "p_r": r.pvalue,
+                "productos_menor_45_con_descuento": int(((df.margen_lista_pct < 45) & (df[desc_col] > 0)).sum())}
 
-# Variables dummy (tomar la primera ocurrencia ya que son constantes dentro del grupo)
-agg['Delivery_it'] = (agg['order_type'] == 'delivery').astype(int)
-agg['Sucursal_2']  = (agg['branch_id'] == 2).astype(int)
-agg['Sucursal_3']  = (agg['branch_id'] == 3).astype(int)
+    e1 = resumen(p, "descuento_linea_bdt", "cupones_asignados_bdt", "E1")
+    p["factor_e2"] = p.regla_politica_s1.map(TRAMO_FACTOR_E2)
+    if p.factor_e2.isna().any():
+        raise ValueError(f"Regla S1 sin factor en E2: {p.loc[p.factor_e2.isna(), 'regla_politica_s1'].unique()}")
+    p["descuento_linea_e2"] = p.descuento_linea_bdt * p.factor_e2
+    p["cupones_e2"] = p.cupones_asignados_bdt * PENETRACION_CUPON_E2 / PENETRACION_CUPON_S0
+    e2 = resumen(p, "descuento_linea_e2", "cupones_e2", "E2")
 
-# Filtrar Q > 0 y P > 0 para logaritmos
-agg = agg[(agg['Q_it'] > 0) & (agg['P_it_avg'] > 0)].copy()
+    # Umbral de equilibrio: caída proporcional de volumen (unidades, ventas, cupones y COGS)
+    # que iguala el margen de E2 al de E1. Con todo proporcional: 1 - M1 / M2.
+    e2["umbral_caida_volumen_pct"] = (1 - e1["margen_post_cupon_bdt"] / e2["margen_post_cupon_bdt"]) * 100
+    e1["umbral_caida_volumen_pct"] = 0.0
+    return pd.DataFrame([e1, e2]), p
 
-# Variables logarítmicas
-agg['ln_Q']  = np.log(agg['Q_it'])
-agg['ln_P']  = np.log(agg['P_it_avg'])
 
-print(f"   Observaciones del modelo: {len(agg):,}")
-print(f"   Productos únicos: {agg['product_id'].nunique()}")
-print(f"   Días únicos: {agg['fecha'].nunique()}")
+def guardar_e2_en_dw(con, p):
+    if p.producto_key.isna().any():
+        return
+    cur = con.cursor()
+    cur.execute("DELETE FROM dbo.FACT_ESCENARIO WHERE escenario = 'E2'")
+    filas = [("E2", int(r.producto_key), "Reasignación por tramo de margen (45/60) y cupones al 20 %",
+              int(r.unidades), float(r.ventas_lista_bdt),
+              float(r.descuento_linea_e2 / r.ventas_lista_bdt * 100), float(r.descuento_linea_e2),
+              float(r.cupones_e2), float(r.cogs_total_bdt),
+              float(r.ventas_lista_bdt - r.descuento_linea_e2 - r.cupones_e2 - r.cogs_total_bdt),
+              "modelizacion_mco.py") for r in p.itertuples()]
+    cur.executemany(
+        "INSERT INTO dbo.FACT_ESCENARIO (escenario, producto_key, descripcion, unidades, ventas_lista_bdt, "
+        "descuento_linea_pct, descuento_linea_bdt, cupones_bdt, cogs_bdt, margen_post_cupon_bdt, fuente) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?)", filas)
+    con.commit()
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 4. ESTIMACIÓN DEL MODELO MCO
-#    ln(Q_it) = β₀ + β₁·ln(P_it) + β₂·D_it + β₃·Desc_it 
-#               + δ₁·Delivery_it + γ₁·Sucursal_2 + γ₂·Sucursal_3 + u_it
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n" + "=" * 80)
-print("4. ESTIMACIÓN DEL MODELO MCO (Mínimos Cuadrados Ordinarios)")
-print("=" * 80)
 
-# Variables independientes
-X_vars = ['ln_P', 'D_it_avg', 'Desc_it_avg', 'Delivery_it', 'Sucursal_2', 'Sucursal_3']
-X = agg[X_vars].copy()
-X = sm.add_constant(X)  # β₀ (intercepto)
+# ---------------------------------------------------------------------------
+# 4. Programa principal
+# ---------------------------------------------------------------------------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--server", default=os.environ.get("JC_SQL_SERVER", "localhost"))
+    ap.add_argument("--csv", action="store_true", help="usar los CSV del repo en lugar del DW")
+    a = ap.parse_args()
 
-y = agg['ln_Q'].copy()
-
-# Ajuste del modelo
-modelo = sm.OLS(y, X).fit()
-
-print("\n" + str(modelo.summary()))
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 5. INTERPRETACIÓN DE COEFICIENTES
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n" + "=" * 80)
-print("5. INTERPRETACIÓN ECONÓMICA DE LOS COEFICIENTES")
-print("=" * 80)
-
-coefs = modelo.params
-pvals = modelo.pvalues
-
-interpretaciones = {
-    'const':       ('β₀ (Intercepto)', 
-                    'Nivel base de demanda cuando todas las variables son 0'),
-    'ln_P':        ('β₁ (Elasticidad precio)', 
-                    'Un ↑1% en precio → cambio de {:.4f}% en cantidad demandada'),
-    'D_it_avg':    ('β₂ (Efecto descuento de línea)', 
-                    'Un ↑1pp en descuento de línea → cambio de {:.4f}% en cantidad'),
-    'Desc_it_avg': ('β₃ (Efecto cupón de orden)',
-                    'Un ↑1pp en intensidad del cupón → cambio de {:.4f}% en cantidad'),
-    'Delivery_it': ('δ₁ (Efecto canal delivery)',
-                    'Ser delivery vs dine_in → cambio de {:.4f}% en cantidad'),
-    'Sucursal_2':  ('γ₁ (Efecto Sucursal Gulshan)',
-                    'Estar en Gulshan vs Dhanmondi → cambio de {:.4f}% en cantidad'),
-    'Sucursal_3':  ('γ₂ (Efecto Sucursal Banani)',
-                    'Estar en Banani vs Dhanmondi → cambio de {:.4f}% en cantidad'),
-}
-
-for var, (nombre, desc) in interpretaciones.items():
-    b = coefs[var]
-    p = pvals[var]
-    sig = "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else "n.s."
-    print(f"\n  {nombre}: {b:>10.6f}  (p={p:.4f}) {sig}")
-    if var != 'const':
-        pct_change = (np.exp(b) - 1) * 100  # Para variables en niveles
-        if var == 'ln_P':
-            print(f"    → Elasticidad: {b:.4f} (un ↑1% en precio → {b:.4f}% en demanda)")
-            if abs(b) < 1:
-                print(f"    → DEMANDA INELÁSTICA (|β₁| = {abs(b):.4f} < 1)")
-            else:
-                print(f"    → DEMANDA ELÁSTICA (|β₁| = {abs(b):.4f} > 1)")
-        else:
-            print(f"    → {desc.format(b * 100)}")
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 6. DIAGNÓSTICO DE SUPUESTOS CLÁSICOS DEL MCO
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n" + "=" * 80)
-print("6. DIAGNÓSTICO DE SUPUESTOS CLÁSICOS")
-print("=" * 80)
-
-residuos = modelo.resid
-fitted   = modelo.fittedvalues
-
-# 6.1 Normalidad de residuos
-stat_jb, p_jb = stats.jarque_bera(residuos)[:2]
-stat_sw, p_sw = stats.shapiro(residuos[:5000]) if len(residuos) > 5000 else stats.shapiro(residuos)
-print(f"\n  6.1 Normalidad de residuos:")
-print(f"      Jarque-Bera:  stat={stat_jb:.4f}, p={p_jb:.6f}")
-print(f"      Shapiro-Wilk: stat={stat_sw:.4f}, p={p_sw:.6f}")
-print(f"      → {'Se rechaza' if p_jb < 0.05 else 'No se rechaza'} normalidad (α=0.05)")
-print(f"      NOTA: Con muestras grandes (n>{len(residuos):,}), es común rechazar normalidad.")
-print(f"            Por el TCL, los estimadores MCO son asintóticamente normales.")
-
-# 6.2 Homocedasticidad (Breusch-Pagan)
-bp_stat, bp_p, _, _ = het_breuschpagan(residuos, X)
-print(f"\n  6.2 Homocedasticidad (Breusch-Pagan):")
-print(f"      LM={bp_stat:.4f}, p={bp_p:.6f}")
-print(f"      → {'Hay heterocedasticidad' if bp_p < 0.05 else 'No hay heterocedasticidad'} (α=0.05)")
-if bp_p < 0.05:
-    print(f"      → Se recomienda usar errores estándar robustos (HC1)")
-
-# 6.3 Autocorrelación (Durbin-Watson)
-dw = durbin_watson(residuos)
-print(f"\n  6.3 Autocorrelación (Durbin-Watson):")
-print(f"      DW={dw:.4f}")
-print(f"      → {'Sin autocorrelación' if 1.5 < dw < 2.5 else 'Posible autocorrelación'}")
-
-# 6.4 Multicolinealidad (VIF)
-from statsmodels.stats.outliers_influence import variance_inflation_factor
-print(f"\n  6.4 Multicolinealidad (VIF):")
-for i, col in enumerate(X.columns):
-    if col == 'const':
-        continue
-    vif = variance_inflation_factor(X.values, i)
-    print(f"      {col:<15}: VIF = {vif:.4f} {'⚠️ ALTO' if vif > 10 else '✓ OK'}")
-
-# ── Si hay heterocedasticidad, reestimar con errores robustos ──
-print("\n" + "=" * 80)
-print("MODELO CON ERRORES ESTÁNDAR ROBUSTOS (HC1)")
-print("=" * 80)
-modelo_robusto = sm.OLS(y, X).fit(cov_type='HC1')
-print(modelo_robusto.summary())
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 7. PRUEBA F GLOBAL Y R² AJUSTADO
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n" + "=" * 80)
-print("7. EVALUACIÓN GLOBAL DEL MODELO")
-print("=" * 80)
-print(f"  R²:          {modelo.rsquared:.6f}")
-print(f"  R² ajustado: {modelo.rsquared_adj:.6f}")
-print(f"  F-statistic: {modelo.fvalue:.4f}")
-print(f"  Prob(F):     {modelo.f_pvalue:.6e}")
-print(f"  AIC:         {modelo.aic:.2f}")
-print(f"  BIC:         {modelo.bic:.2f}")
-print(f"  Observaciones: {int(modelo.nobs):,}")
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 8. CONSTRUCCIÓN DE LOS 3 ESCENARIOS
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n" + "=" * 80)
-print("8. SIMULACIÓN DE ESCENARIOS (Modelización Empresarial)")
-print("=" * 80)
-
-# Resumen por producto para escenarios
-resumen = df.groupby(['product_id', 'name']).agg(
-    unidades_vendidas = ('quantity', 'sum'),
-    ingreso_bruto     = ('subtotal', 'sum'),
-    desc_linea_total  = ('discount', 'sum'),
-    precio_lista      = ('price', 'first'),
-    costo_unit        = ('costo_unitario', 'first'),
-    margen_unit       = ('margen_unitario', 'first'),
-    margen_pct        = ('unit_price', lambda x: 0),  # Se calcula abajo
-).reset_index()
-
-# Recalcular con valores correctos
-resumen['precio_efectivo'] = resumen['ingreso_bruto'] / resumen['unidades_vendidas']
-resumen['costo_total']     = resumen['costo_unit'] * resumen['unidades_vendidas']
-resumen['margen_total']    = resumen['ingreso_bruto'] - resumen['costo_total']
-resumen['margen_pct']      = (resumen['margen_total'] / resumen['ingreso_bruto'] * 100).round(2)
-resumen['participacion']   = (resumen['unidades_vendidas'] / resumen['unidades_vendidas'].sum() * 100).round(2)
-resumen['desc_pct']        = (resumen['desc_linea_total'] / (resumen['precio_lista'] * resumen['unidades_vendidas']) * 100).round(2)
-
-# Totales del cupón a nivel de orden
-cupon_total = orders['coupon_discount'].fillna(0).sum()
-subtotal_neto = orders['subtotal'].sum()
-
-print("\n── ESCENARIO 1: MEZCLA ACTUAL (Línea Base S0) ──")
-print(f"{'Producto':<30} {'Uds':>10} {'Part%':>6} {'Desc%':>6} {'Margen%':>8} {'Margen BDT':>12}")
-print("-" * 80)
-total_margen_e1 = 0
-total_desc_e1 = 0
-total_ingreso_e1 = 0
-for _, r in resumen.sort_values('product_id').iterrows():
-    print(f"{r['name']:<30} {r['unidades_vendidas']:>10,.0f} {r['participacion']:>5.1f}% "
-          f"{r['desc_pct']:>5.1f}% {r['margen_pct']:>7.1f}% {r['margen_total']:>12,.0f}")
-    total_margen_e1 += r['margen_total']
-    total_desc_e1 += r['desc_linea_total']
-    total_ingreso_e1 += r['ingreso_bruto']
-
-desc_total_e1 = total_desc_e1 + cupon_total
-margen_post_cupon_e1 = total_margen_e1 - cupon_total
-
-print("-" * 80)
-print(f"{'TOTAL':<30} {resumen['unidades_vendidas'].sum():>10,.0f} {'100.0':>6}% "
-      f"{(desc_total_e1/subtotal_neto*100):>5.1f}% {(margen_post_cupon_e1/total_ingreso_e1*100):>7.1f}% "
-      f"{margen_post_cupon_e1:>12,.0f}")
-print(f"\n  Subtotal neto:                {subtotal_neto:>15,.0f} BDT")
-print(f"  Descuentos de línea:          {total_desc_e1:>15,.0f} BDT")
-print(f"  Descuentos por cupón:         {cupon_total:>15,.0f} BDT")
-print(f"  TOTAL descuentos:             {desc_total_e1:>15,.0f} BDT ({desc_total_e1/subtotal_neto*100:.2f}%)")
-print(f"  Margen contribución (pre):    {total_margen_e1:>15,.0f} BDT ({total_margen_e1/total_ingreso_e1*100:.2f}%)")
-print(f"  Margen contribución (post):   {margen_post_cupon_e1:>15,.0f} BDT ({margen_post_cupon_e1/total_ingreso_e1*100:.2f}%)")
-
-# ── ESCENARIO 2: REASIGNACIÓN MODERADA ──
-print("\n\n── ESCENARIO 2: REASIGNACIÓN MODERADA ──")
-print("  Criterio: Retirar descuentos de productos con margen < 50%")
-print("            Mantener descuentos solo en productos con margen > 70%")
-print("            Reducir cupones al 20% de órdenes (vs 38.65% actual)")
-
-resumen_e2 = resumen.copy()
-
-# Regla: si margen_pct < 50%, quitar descuento de línea
-# Si margen_pct > 70%, mantener descuento pero reducido al 50% del actual
-for idx, row in resumen_e2.iterrows():
-    margen = (row['margen_unit'] / row['precio_lista']) * 100
-    if margen < 50:
-        # Quitar descuento → se recupera el ingreso
-        resumen_e2.loc[idx, 'desc_linea_ajustado'] = 0
-        resumen_e2.loc[idx, 'ingreso_e2'] = row['precio_lista'] * row['unidades_vendidas']
-    elif margen >= 70:
-        # Mantener pero moderado (50% del actual)
-        resumen_e2.loc[idx, 'desc_linea_ajustado'] = row['desc_linea_total'] * 0.5
-        resumen_e2.loc[idx, 'ingreso_e2'] = (row['precio_lista'] * row['unidades_vendidas']) - (row['desc_linea_total'] * 0.5)
+    con = None
+    if a.csv:
+        panel, prod, param = cargar_desde_csv()
+        fuente = "CSV del repositorio"
     else:
-        # Margen 50-70%: reducir al 25%
-        resumen_e2.loc[idx, 'desc_linea_ajustado'] = row['desc_linea_total'] * 0.25
-        resumen_e2.loc[idx, 'ingreso_e2'] = (row['precio_lista'] * row['unidades_vendidas']) - (row['desc_linea_total'] * 0.25)
+        con = conectar(a.server)
+        panel, prod, param = cargar_desde_dw(con)
+        fuente = f"JuiceCorner_DW en {a.server}"
+    print(f"Fuente de datos: {fuente}")
 
-resumen_e2['margen_e2'] = resumen_e2['ingreso_e2'] - resumen_e2['costo_total']
+    d = preparar_panel(panel)
+    ident = identificacion(d)
+    print("\n1. IDENTIFICACIÓN")
+    print(f"   Variación del precio dentro de cada producto:    {ident['desv_max_precio_dentro_producto']:.6f}")
+    print(f"   Variación del descuento dentro de cada producto: {ident['desv_max_descuento_dentro_producto']:.6f}")
+    if not (ident["precio_identificable"] or ident["descuento_identificable"]):
+        print("   Precio y descuento son constantes en cada producto durante todo S0: su efecto queda absorbido")
+        print("   por el efecto fijo de producto. NO se puede estimar una elasticidad-precio con estos datos.")
 
-# Cupón reducido: 20% de órdenes (vs 38.65%)
-cupon_e2 = cupon_total * (20 / 38.65)
+    tA, tB, diag = estimar(d)
+    regs = ["delivery", "suc_2", "suc_3", "cupon_pct", "fin_de_semana"]
+    print("\n2. MODELO DESCRIPTIVO DE LA DEMANDA DIARIA (efectos fijos de producto, errores agrupados por producto)")
+    print(f"   n = {diag['n_obs']:,} celdas producto × día × sucursal × canal; {diag['dias']} días completos")
+    for nombre, t, r2 in (("A: ln(unidades)", tA, diag["r2_modelo_A"]),
+                          ("B: ln(unidades por pedido)", tB, diag["r2_modelo_B"])):
+        print(f"\n   Modelo {nombre}   R² = {r2:.4f}")
+        print(t.loc[regs].round(5).to_string())
+    print(f"\n   R² con solo la variable delivery: {diag['r2_solo_delivery']:.4f}")
+    print(f"   ln(pedidos delivery / pedidos salón) = {diag['ln_ratio_pedidos_delivery_salon']:.4f} "
+          f"vs. coeficiente delivery del modelo A = {tA.loc['delivery', 'coef']:.4f}")
+    print(f"   Residuos A: asimetría {diag['asimetria_residuos_A']:.3f} "
+          f"({'cola a la izquierda' if diag['asimetria_residuos_A'] < 0 else 'cola a la derecha'}), "
+          f"curtosis en exceso {diag['curtosis_exceso_residuos_A']:.3f}, JB p = {diag['jarque_bera_p_A']:.4g}")
 
-total_desc_e2 = resumen_e2['desc_linea_ajustado'].sum() + cupon_e2
-total_ingreso_e2 = resumen_e2['ingreso_e2'].sum()
-total_margen_e2 = resumen_e2['margen_e2'].sum() - cupon_e2
-subtotal_e2 = resumen_e2.apply(lambda r: r['precio_lista'] * r['unidades_vendidas'], axis=1).sum()
+    esc, p = escenarios(prod, param)
+    print("\n3. ESCENARIOS (precios, carta y volumen constantes)")
+    cols = ["descuento_linea_bdt", "cupones_bdt", "costo_descuentos_pct_subtotal", "margen_post_cupon_bdt",
+            "margen_post_pct_vn", "ebit_bdt", "ebit_pct_vn", "r_descuento_margen",
+            "productos_menor_45_con_descuento", "umbral_caida_volumen_pct"]
+    print(esc.set_index("escenario")[cols].T.to_string(float_format=lambda v: f"{v:,.4f}"))
+    e2 = esc.set_index("escenario").loc["E2"]
+    print(f"\n   Metas S1: descuentos ≤ {META_DESC_PCT_SUBTOTAL} % → {'CUMPLE' if e2.costo_descuentos_pct_subtotal <= META_DESC_PCT_SUBTOTAL else 'NO CUMPLE'};"
+          f" margen ≥ {META_MARGEN_PCT_VN} % → {'CUMPLE' if e2.margen_post_pct_vn >= META_MARGEN_PCT_VN else 'NO CUMPLE'}")
+    print(f"   E2 deja de superar a E1 si el volumen cae más de {e2.umbral_caida_volumen_pct:.2f} %.")
 
-print(f"\n{'Producto':<30} {'Uds':>10} {'DescAnt%':>8} {'DescNew%':>8} {'Margen%':>8}")
-print("-" * 80)
-for _, r in resumen_e2.sort_values('product_id').iterrows():
-    desc_new = (r['desc_linea_ajustado'] / (r['precio_lista'] * r['unidades_vendidas']) * 100) if r['unidades_vendidas'] > 0 else 0
-    margen_new = (r['margen_e2'] / r['ingreso_e2'] * 100) if r['ingreso_e2'] > 0 else 0
-    print(f"{r['name']:<30} {r['unidades_vendidas']:>10,.0f} {r['desc_pct']:>7.1f}% {desc_new:>7.1f}% {margen_new:>7.1f}%")
+    tA.to_csv(SALIDA / "mco_coeficientes_modelo_A.csv")
+    tB.to_csv(SALIDA / "mco_coeficientes_modelo_B.csv")
+    esc.to_csv(SALIDA / "escenarios_e1_e2.csv", index=False)
+    p[["product_id", "producto", "margen_lista_pct", "regla_politica_s1", "descuento_linea_pct",
+       "descuento_linea_bdt", "descuento_linea_e2", "cupones_asignados_bdt", "cupones_e2"]].to_csv(
+        SALIDA / "politica_descuentos_e2.csv", index=False)
+    with open(SALIDA / "mco_diagnosticos.json", "w", encoding="utf-8") as f:
+        json.dump({"fuente": fuente, "identificacion": ident, **diag}, f, ensure_ascii=False, indent=2)
 
-print("-" * 80)
-print(f"\n  TOTAL descuentos E2:          {total_desc_e2:>15,.0f} BDT ({total_desc_e2/subtotal_e2*100:.2f}%)")
-print(f"  Margen contribución E2:       {total_margen_e2:>15,.0f} BDT ({total_margen_e2/total_ingreso_e2*100:.2f}%)")
-print(f"  Ahorro vs E1:                 {(desc_total_e1 - total_desc_e2):>15,.0f} BDT")
+    if con is not None:
+        guardar_e2_en_dw(con, p)
+        print("\n   E2 guardado en dbo.FACT_ESCENARIO.")
+        con.close()
+    print(f"\nResultados en {SALIDA}")
 
-# ── ESCENARIO 3: MEZCLA OPTIMIZADA (Preparación para LP) ──
-print("\n\n── ESCENARIO 3: MEZCLA OPTIMIZADA (Base para Programación Lineal) ──")
-print("  Objetivo: Maximizar margen global")
-print("  Restricciones:")
-print("    - Volumen total constante (4,995,377 unidades)")
-print("    - Demanda mínima por producto: 80% del volumen actual")
-print("    - Demanda máxima por producto: 120% del volumen actual")
-print("    - Costo total de descuentos ≤ 5.00% del subtotal")
-print("    - Precios de lista constantes")
-print("  → Este escenario se formaliza y resuelve con LP en Optimización Empresarial I")
 
-# Preparar datos para LP
-print(f"\n  Parámetros para el modelo de Programación Lineal:")
-print(f"  {'Producto':<30} {'Precio':>8} {'Costo':>8} {'Margen':>8} {'Q_min':>8} {'Q_max':>8}")
-print(f"  {'-'*78}")
-vol_total = resumen['unidades_vendidas'].sum()
-for _, r in resumen.sort_values('product_id').iterrows():
-    q_min = int(r['unidades_vendidas'] * 0.80)
-    q_max = int(r['unidades_vendidas'] * 1.20)
-    print(f"  {r['name']:<30} {r['precio_lista']:>8.0f} {r['costo_unit']:>8.2f} "
-          f"{r['margen_unit']:>8.2f} {q_min:>8,} {q_max:>8,}")
-print(f"\n  Volumen total constante: {vol_total:,.0f} unidades")
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 9. MATRIZ COMPARATIVA DE ESCENARIOS
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n" + "=" * 80)
-print("9. MATRIZ COMPARATIVA DE DESEMPEÑO POR ESCENARIO")
-print("=" * 80)
-
-print(f"\n  {'Indicador':<45} {'E1 (Actual)':>15} {'E2 (Moderado)':>15} {'E3 (Óptimo)':>15}")
-print(f"  {'-'*90}")
-print(f"  {'Volumen total (unidades)':<45} {vol_total:>15,.0f} {vol_total:>15,.0f} {vol_total:>15,.0f}")
-print(f"  {'Costo de descuentos (BDT)':<45} {desc_total_e1:>15,.0f} {total_desc_e2:>15,.0f} {'(por resolver)':>15}")
-print(f"  {'% Descuento s/ subtotal':<45} {desc_total_e1/subtotal_neto*100:>14.2f}% {total_desc_e2/subtotal_e2*100:>14.2f}% {'≤ 5.00%':>15}")
-print(f"  {'Margen contribución (BDT)':<45} {margen_post_cupon_e1:>15,.0f} {total_margen_e2:>15,.0f} {'(por resolver)':>15}")
-print(f"  {'% Margen global':<45} {margen_post_cupon_e1/total_ingreso_e1*100:>14.2f}% {total_margen_e2/total_ingreso_e2*100:>14.2f}% {'≥ 50.50%':>15}")
-print(f"  {'Ahorro vs E1 (BDT)':<45} {'—':>15} {(desc_total_e1 - total_desc_e2):>15,.0f} {'(por resolver)':>15}")
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 10. ANÁLISIS DE SENSIBILIDAD
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n" + "=" * 80)
-print("10. ANÁLISIS DE SENSIBILIDAD — Umbral de Caída de Volumen")
-print("=" * 80)
-print("  ¿Cuánto puede caer el volumen antes de que E2 deje de ser mejor que E1?")
-
-margen_e1_ref = margen_post_cupon_e1
-for caida in [0, 1, 2, 3, 5, 7, 10]:
-    vol_ajustado = vol_total * (1 - caida/100)
-    # Proporcionalmente el margen cae
-    margen_e2_ajustado = total_margen_e2 * (1 - caida/100)
-    diferencia = margen_e2_ajustado - margen_e1_ref
-    mejor = "E2 >" if diferencia > 0 else "E1 >"
-    print(f"  Caída {caida:>2}%: Vol={vol_ajustado:>12,.0f} | Margen E2={margen_e2_ajustado:>15,.0f} | "
-          f"vs E1={margen_e1_ref:>15,.0f} | {mejor} ({diferencia:>+15,.0f} BDT)")
-
-# Umbral exacto de equilibrio
-if total_margen_e2 > 0:
-    umbral = (1 - margen_e1_ref / total_margen_e2) * 100
-    print(f"\n  → UMBRAL DE EQUILIBRIO: Caída de {umbral:.2f}% en volumen")
-    print(f"    Si la demanda cae menos de {umbral:.2f}%, E2 sigue siendo superior a E1.")
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 11. EXPORTAR RESULTADOS
-# ─────────────────────────────────────────────────────────────────────────────
-print("\n" + "=" * 80)
-print("11. EXPORTANDO RESULTADOS")
-print("=" * 80)
-
-# Guardar dataset de regresión
-agg.to_csv(f'{OUT}/dataset_regresion_mco.csv', index=False)
-print(f"  ✓ Dataset regresión: {OUT}/dataset_regresion_mco.csv")
-
-# Guardar resumen de productos
-resumen.to_csv(f'{OUT}/resumen_productos_e1.csv', index=False)
-print(f"  ✓ Resumen productos E1: {OUT}/resumen_productos_e1.csv")
-
-resumen_e2.to_csv(f'{OUT}/resumen_productos_e2.csv', index=False)
-print(f"  ✓ Resumen productos E2: {OUT}/resumen_productos_e2.csv")
-
-# Guardar coeficientes del modelo
-coef_df = pd.DataFrame({
-    'Variable': modelo.params.index,
-    'Coeficiente': modelo.params.values,
-    'Std_Error': modelo.bse.values,
-    't_value': modelo.tvalues.values,
-    'p_value': modelo.pvalues.values,
-    'IC_2.5%': modelo.conf_int()[0].values,
-    'IC_97.5%': modelo.conf_int()[1].values,
-})
-coef_df.to_csv(f'{OUT}/coeficientes_mco.csv', index=False)
-print(f"  ✓ Coeficientes MCO: {OUT}/coeficientes_mco.csv")
-
-# Guardar summary como texto
-with open(f'{OUT}/modelo_mco_summary.txt', 'w', encoding='utf-8') as f:
-    f.write(str(modelo.summary()))
-    f.write('\n\n--- MODELO ROBUSTO (HC1) ---\n\n')
-    f.write(str(modelo_robusto.summary()))
-print(f"  ✓ Summary completo: {OUT}/modelo_mco_summary.txt")
-
-print("\n" + "=" * 80)
-print("✅ MODELIZACIÓN COMPLETADA EXITOSAMENTE")
-print("=" * 80)
-print(f"\nResumen para el avance de Modelización Empresarial I:")
-print(f"  • Modelo log-lineal de demanda estimado por MCO")
-print(f"  • β₁ (elasticidad precio): {coefs['ln_P']:.6f}")
-print(f"  • R² ajustado: {modelo.rsquared_adj:.6f}")
-print(f"  • 3 escenarios construidos y comparados")
-print(f"  • Análisis de sensibilidad con umbral de equilibrio")
-print(f"  • Escenario 3 listo para formalizarse con LP (Optimización)")
+if __name__ == "__main__":
+    main()

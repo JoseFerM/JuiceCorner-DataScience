@@ -53,8 +53,8 @@ El libro financiero [`Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx`](../D
 | `(-) Rebajas en productos` | `(-) Descuentos de linea` (`descuento_linea_bdt`) |
 | `(-) Gastos fijos y operativos (26%)` | `(-) OPEX Opcion A (26%)` |
 | `Ganancia final del negocio` | `EBIT (ganancia operativa neta)` |
-| `Situación actual` | Período base $S_0$ (162 días) |
-| `Meta` | Escenario objetivo $S_1$ ($\le 5,00\%$ descuentos, $\ge 50,50\%$ margen s/ subtotal, $\ge 25,00\%$ ganancia final) |
+| `Situación actual` | Período base $S_0$ (162 fechas; 160 días completos para análisis diarios) |
+| `Meta` | Escenario objetivo $S_1$ ($\le 5,00\%$ descuentos, $\ge 51,75\%$ margen post-cupón s/ ventas netas, caída de volumen bajo el umbral; EBIT reportado) |
 
 ## Regeneración y Validación
 

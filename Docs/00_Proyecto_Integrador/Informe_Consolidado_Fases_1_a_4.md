@@ -1,7 +1,6 @@
 # CAPÍTULO I: MARCO INTRODUCTORIO
 
 ## TÍTULO DEL PROYECTO
-
 **Diseño de una Política de Descuentos Alineada con la Rentabilidad por Producto, Mediante Análisis y Simulación de Escenarios, en Juice Corner BD de la Ciudad de Dhaka, Bangladesh**
 
 ---
@@ -9,63 +8,61 @@
 ## 1. PLANTEAMIENTO DEL PROBLEMA
 
 ### 1.1 Contextualización Empresarial
+Juice Corner BD es una cadena comercial del sector gastronómico especializada en la elaboración y venta de jugos naturales, batidos y snacks, con tres sucursales operativas situadas en Dhaka, Bangladesh. La empresa comercializa un menú de 20 productos a través de dos canales: consumo en salón (*dine_in*) y servicio a domicilio (*delivery*), y registra sus transacciones en moneda local, el Taka bangladesí (BDT).
 
-Juice Corner BD es una cadena comercial del sector gastronómico especializada en la elaboración y venta de jugos naturales, batidos y snacks, con tres sucursales operativas situadas en Dhaka, Bangladesh. La empresa comercializa un menú de 20 productos a través de dos canales principales: consumo en salón (*dine_in*) y servicio a domicilio (*delivery*), registrando sus transacciones en moneda local, el Taka bangladesí (BDT).
+El universo analizado comprende **1.000.000 de órdenes de compra**, **2.498.660 líneas de detalle** y **4.995.377 unidades vendidas**. El período base ($S_0$) va del **11 de enero de 2026 a las 08:00 al 21 de junio de 2026 a las 07:59**: son 161 períodos completos de 24 horas que abarcan **162 fechas de calendario**. En adelante se lo denomina "período base de 162 días". El primer y el último día de calendario son parciales (16 y 8 horas de venta), por lo que los análisis diarios usan los 160 días completos.
 
-La base transaccional de estudio comprende **162 días continuos de operación comercial** (del 11 de enero al 21 de junio de 2026, ~5,5 meses / semestre base S0) sobre el dataset original sin modificar, abarcando un universo de 1.000.000 de órdenes de compra, 2.498.660 líneas de detalle transaccional y 4.995.377 unidades físicas comercializadas.
+> **Nota sobre los datos.** El caso se construye sobre un conjunto de datos sintético de acceso público (thesohanur, s. f.). Algunos patrones son propios de datos generados (pedidos uniformes durante las 24 horas, cupones usados unas 64.000 veces con límites de 100 a 500 usos). Las conclusiones se presentan como ejercicio metodológico de inteligencia de negocios aplicado a un caso realista.
 
 ### 1.2 Diagnóstico de la Situación Problemática
+La política de descuentos de Juice Corner BD no sigue un criterio económico de margen. Durante el período base, la empresa destinó el **7,24 % de su subtotal neto a descuentos**: 78.843.703,50 BDT, de los cuales 52.376.310 BDT corresponden a descuentos de línea y 26.467.393,50 BDT a cupones.
 
-La rentabilidad operativa de Juice Corner BD se encuentra severamente erosionada debido a la aplicación de una política de descuentos empírica, dispersa y desprovista de criterios económicos de margen de contribución. Actualmente, la organización destina el **7,24 % de su subtotal neto a descuentos**, lo que representa 78.843.704 BDT: 52,38 millones correspondientes a descuentos directos de línea y 26,47 millones a cupones promocionales.
+El análisis de los registros pone de manifiesto cuatro distorsiones:
 
-El análisis cuantitativo de los registros históricos pone de manifiesto cuatro distorsiones fundamentales:
+1. **Descuentos sin relación con el margen del producto.**
+   El descuento de línea funciona como una rebaja de precio permanente en 9 de los 20 productos, sin relación con su margen. Productos de alto margen como *Blue Lagoon Mocktail* (margen a precio de lista de 68,72 %; 64,81 % después del descuento) reciben una de las tasas más altas (11,1 %, equivalente a 4.996.080 BDT). Productos de menor margen como *Strawberry Cream Shake* (39,23 %) no reciben descuento, mientras que *Club Sandwich Deluxe* (40,63 %) sí lo recibe (6,7 %).
 
-1. **Desalineación Crítica entre Descuento y Margen por Producto:**
-   No existe una relación positiva entre el descuento concedido y el margen de ganancia del producto. Productos de alto margen en la carta (como *Blue Lagoon Mocktail*, con un margen a lista auditado de 68,72 % y efectivo de 64,81 %) reciben tasas de descuento de línea agresivas (11,1 %, equivalente a 4.996.080 BDT), mientras que productos de menor margen (como *Strawberry Cream Shake*, 39,23 % de margen auditado) no reciben beneficio promocional alguno (0,0 %).
-   La correlación de Pearson entre la tasa de descuento otorgada y el margen a precio de lista resulta negativa y no significativa en la base de costos original de R (*r* = −0,19; *p* = 0,415), y prácticamente nula con el COGS auditado de Etapa 1 (*r* = +0,0045; *p* = 0,9851), descartando que la política histórica premie la rentabilidad. Los productos con descuento registran un margen medio a lista auditado de 54,47 %, frente a 56,22 % en los productos sin descuento.
+   Con el costo de ventas (COGS) auditado, la correlación de Pearson entre la tasa de descuento y el margen a precio de lista es prácticamente nula ($r = +0,0045$; $p = 0,985$). Con el costo original del dataset era $r = -0,19$ ($p = 0,415$). En ambos casos no existe una relación positiva entre descuento y rentabilidad.
 
-2. **Aplicación Global y Ciega de Cupones Promocionales:**
-   El 38,65 % de las órdenes totales (386.527 órdenes) incluye un cupón de descuento. Estos cupones se deducen a nivel de canasta general sin evaluar la composición de rentabilidad de los artículos adquiridos, reduciendo la contribución neta promedio por pedido de 554,36 BDT sin cupón a 512,25 BDT con cupón bajo el COGS auditado de Etapa 1 (**−42,12 BDT** netos; en regresión con unidades constantes el efecto parcial es **−68,00 BDT**, y en la base de ingredientes previa de R correspondía a 615 BDT frente a 653 BDT).
+2. **Cupones aplicados a toda la canasta.**
+   El 38,65 % de las órdenes (386.527) usa un cupón. El cupón se descuenta del total de la canasta sin considerar la rentabilidad de los productos que la componen. Cada orden con cupón cede en promedio **68,48 BDT** de margen (26.467.393,50 ÷ 386.527), sin evidencia de que el cupón cambie la mezcla de productos.
 
-3. **Inconsistencias y Fuga de Reglas de Negocio en Cupones:**
-   Los controles operativos del sistema de ventas evidencian vulnerabilidades críticas de gobernanza: el cupón `EID50` fue redimido fuera de su período de vigencia en el 94,4 % de sus aplicaciones; el cupón `VIP100` se concedió por debajo del importe mínimo de compra requerido en el 18,7 % de las transacciones; y los cinco cupones con límite de usos autorizado lo superaron con creces.
+3. **Reglas de cupones que no se aplican.**
+   El cupón `EID50` se redimió fuera de su período de vigencia en el 94,4 % de sus usos; el cupón `VIP100` se concedió por debajo del monto mínimo en el 18,7 % de las transacciones; y los cinco cupones con límite de usos lo superaron ampliamente.
 
-4. **Homogeneidad de Demanda que Invalida la Política Actual:**
-   A diferencia de lo que justificaría una estrategia de liquidación o atracción comercial selectiva, el volumen de ventas se distribuye de manera estrictamente plana entre los 20 productos de la empresa: cada uno concentra aproximadamente el 5 % de las ventas totales, oscilando estrechamente entre 248.416 y 250.952 unidades vendidas, con un coeficiente de variación de apenas 0,26 %. Las pruebas de hipótesis inferenciales (ANOVA con *p* = 0,819 y Kruskal-Wallis con *p* = 0,908) confirman que no existen diferencias estadísticamente significativas en la demanda de los productos. Por consiguiente, la asignación diferenciada de descuentos carece de fundamento operativo o de respuesta diferencial de mercado.
+4. **Demanda homogénea entre productos.**
+   El volumen se distribuye de manera plana entre los 20 productos: cada uno concentra cerca del 5 % de las unidades (entre 248.416 y 250.952), con un coeficiente de variación de 0,26 %. Las pruebas de hipótesis (ANOVA, $p = 0,819$; Kruskal-Wallis, $p = 0,908$) no muestran diferencias significativas en la demanda diaria de los productos durante el período. Por lo tanto, la diferencia de descuentos entre productos no responde a una diferencia de rotación.
 
-#### Tabla 1. Evidencia Cuantitativa de la Línea Base y Desalineación Estructural
-
-| Indicador Clave | Valor Observado (Línea Base S0) | Interpretación Diagnóstica |
+#### Tabla 1. Evidencia cuantitativa del período base (S0)
+| Indicador | Valor observado ($S_0$) | Interpretación |
 | :--- | :--- | :--- |
-| **Costo Total de Descuentos s/ Subtotal Neto** | **7,24 %** (78.843.704 BDT) | Absorción desproporcionada del ingreso bruto de ventas |
-| **Margen Bruto Global (Pre-cupón s/ Subtotal Neto)** | **51,84 %** | Referencia operativa antes de aplicar cupones (564,55M BDT) |
-| **Margen Bruto Global (Post-cupón s/ Ventas Netas)** | **50,64 %** | Base real auditada con COGS (538,09M BDT); meta S1: ≥ 51,75 % |
-| **Productos con Descuento de Línea** | 9 de 20 productos (tasas: 6,7 % a 11,1 %) | Concentración arbitraria sin criterio de rotación |
-| **Descuento en Producto de Alto Margen** | 11,1 % (*Blue Lagoon Mocktail*, margen lista: 68,72 %) | Erosión de margen en un artículo de Tramo 3 (≥ 60 %) |
-| **Descuento en Producto de Menor Margen** | 0,0 % (*Strawberry Cream Shake*) | Nulo incentivo en productos con alto costo relativo |
-| **Participación de Órdenes con Cupón** | **38,65 %** (386.527 órdenes) | Alta penetración promocional sin segmentación de canasta |
-| **Pérdida de Margen por Orden con Cupón** | **−42,12 BDT** *(auditado)* / **−68 BDT** *(base R / parcial)* | Reducción de 554,36 a 512,25 BDT con COGS Etapa 1 (653 a 615 BDT en base R previa) |
-| **Correlación Descuento vs. Margen (*r*)** | ***r* = −0,19** (base R; *p* = 0,415) / ***r* = +0,0045** (auditado; *p* = 0,985) | Desalineación estructural: no existe correlación positiva |
-| **Pruebas de Variación de Demanda** | ANOVA: *p* = 0,819 \| Kruskal-Wallis: *p* = 0,908 | Demanda homogénea; ningún producto justifica trato preferencial |
+| **Costo de descuentos s/ subtotal neto** | **7,24 %** (78.843.703,50 BDT) | Meta: 5,00 % o menos |
+| **Margen bruto post-cupón s/ ventas netas** | **50,64 %** (538.085.603,40 BDT) | Indicador oficial de margen; meta: 51,75 % o más |
+| **Margen bruto pre-cupón s/ subtotal neto** | 51,84 % (564.552.996,90 BDT) | Referencia antes de cupones |
+| **Productos con descuento de línea** | 9 de 20 (tasas de 6,7 % a 11,1 %) | Rebaja fija todo el período |
+| **Descuento en producto de alto margen** | 11,1 % (*Blue Lagoon Mocktail*, margen a lista 68,72 %) | Ejemplo de asignación sin criterio de margen |
+| **Descuento en producto de bajo margen** | 6,7 % (*Club Sandwich Deluxe*, 40,63 %) | Descuento en un producto con margen < 45 % |
+| **Órdenes con cupón** | **38,65 %** (386.527 órdenes) | Cupón sobre toda la canasta |
+| **Margen cedido por orden con cupón** | **68,48 BDT** | Valor medio del cupón |
+| **Correlación descuento–margen (*r*)** | $+0,0045$ ($p = 0,985$) | Sin relación positiva |
+| **Homogeneidad de la demanda** | ANOVA $p = 0,819$; Kruskal-Wallis $p = 0,908$ | Ningún producto justifica trato preferente por rotación |
 
-*Fuente: Elaboración propia con datos de thesohanur (s. f.) y auditoría de insumos Etapa 1. El margen unitario auditado incorpora ingredientes, 12 % de merma en frescos y empaque mayorista.*
+*Fuente: elaboración propia con datos de thesohanur (s. f.), validados en `JuiceCorner_DW` (vista `v_kpi_s0`), y COGS auditado de la Etapa 1 (ingredientes + 12 % de merma en frescos + empaque).*
 
-### 1.3 Consecuencias de la Inacción (Pronóstico del Problema)
-
-De mantenerse el esquema actual de descuentos:
-
-- **Concentración de Pérdidas:** Los productos con margen a lista inferior al 60 % (fuera del Tramo 3) continuarán absorbiendo la mayor parte del gasto en descuentos de línea, subsidiando ineficiencias de costo.
-- **Sobrecosto Financiero:** La empresa continuará incurriendo en un exceso de gasto promocional de al menos **24,39 millones de BDT semestrales** respecto al estándar de mercado y a la meta institucional del 5,00 % del subtotal neto.
-- **Estancamiento del Margen Operativo:** El margen bruto post-cupón permanecerá confinado en torno al 50,64 % (EBIT de 24,64 %), imposibilitando alcanzar la meta financiera mínima del 51,75 % requerida para la sostenibilidad y expansión de las sucursales.
+### 1.3 Consecuencias de la Inacción
+De mantenerse la política actual:
+- **Concentración del gasto en productos de margen bajo o medio.** El 71,4 % del descuento de línea (37,41 millones de BDT) se concentra en 6 productos con margen a lista menor a 60 %.
+- **Gasto promocional por encima de la meta.** La empresa seguirá gastando en descuentos unos 24,39 millones de BDT por período por encima de la meta institucional del 5,00 % del subtotal neto.
+- **Margen estancado.** El margen bruto post-cupón permanecerá en torno al 50,64 % de las ventas netas, por debajo de la meta del 51,75 %.
 
 ### 1.4 Árbol del Problema
 
 ```
                                       EFECTOS / CONSECUENCIAS
  ┌────────────────────────────────────────────────────────────────────────────────────────┐
- │ • Margen bruto post-cupón deprimido (50,64 %) por debajo del potencial (meta: ≥51,75 %)│
- │ • Sobrecosto semestral de 24,39 millones de BDT en promociones no justificadas             │
- │ • Reducción neta de 42,12 BDT por orden con cupón (−68,00 BDT a unidades constantes)   │
+ │ • Margen bruto post-cupón de 50,64 % de ventas netas, por debajo de la meta (≥51,75 %) │
+ │ • Gasto en descuentos ~24,39 M BDT por período por encima de la meta del 5 %           │
+ │ • 68,48 BDT de margen cedidos en cada orden con cupón                                  │
  └───────────────────────────────────────────┬────────────────────────────────────────────┘
                                              │
                                      PROBLEMA CENTRAL
@@ -76,10 +73,10 @@ De mantenerse el esquema actual de descuentos:
                                              │
                                       CAUSAS RAÍCES
  ┌───────────────────────────────────────────┴────────────────────────────────────────────┐
- │ 1. Asignación arbitraria de descuentos de línea sin ponderación del margen unitario.   │
- │ 2. Cupones promocionales genéricos aplicados a canasta completa sin discriminar mix.   │
- │ 3. Falta de controles de negocio en cupones (fuga de fechas, montos mínimos y cupos).  │
- │ 4. Inexistencia de un modelo analítico de simulación de escenarios de optimización.    │
+ │ 1. Asignación de descuentos de línea sin considerar el margen unitario.                │
+ │ 2. Cupones genéricos aplicados a toda la canasta sin discriminar la mezcla.            │
+ │ 3. Falta de controles en cupones (vigencia, montos mínimos y límites de uso).          │
+ │ 4. Ausencia de un modelo analítico de simulación y optimización de escenarios.         │
  └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -88,181 +85,178 @@ De mantenerse el esquema actual de descuentos:
 ## 2. FORMULACIÓN DEL PROBLEMA
 
 ### 2.1 Pregunta General de Investigación
-
-> **¿Cómo puede un modelo de análisis y simulación de escenarios reducir la pérdida de margen ocasionada por el otorgamiento de descuentos desalineados con la rentabilidad de los 20 productos de Juice Corner BD, manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta, durante su próximo semestre de operación (S1) en Dhaka, Bangladesh, a partir del análisis de las 1.000.000 de órdenes del semestre base observado (S0: 162 días)?**
+> **¿Cómo puede un modelo de análisis y simulación de escenarios reducir la pérdida de margen ocasionada por descuentos desalineados con la rentabilidad de los 20 productos de Juice Corner BD, manteniendo los precios de lista y la composición de la carta, durante un período de operación equivalente al período base ($S_1$, 162 días), a partir del análisis del período base observado ($S_0$)?**
 
 ---
 
 ## 3. OBJETIVOS DE LA INVESTIGACIÓN
 
 ### 3.1 Objetivo General
-
-**Diseñar, mediante un modelo de análisis y simulación de escenarios, una política de descuentos para los 20 productos de Juice Corner BD, basada en el análisis de 1.000.000 de órdenes transaccionales, que permita, en el próximo semestre de operación de la empresa (S1), reducir la proporción de descuentos otorgados del 7,24 % al 5,00 % o menos del subtotal neto y aumentar el margen bruto global post-cupón del 50,64 % al 51,75 % o más (manteniendo el piso mínimo de 50,50 % y un EBIT superior al 24,64 %), manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta.**
+**Diseñar, mediante un modelo de análisis y simulación de escenarios, una política de descuentos para los 20 productos de Juice Corner BD, basada en el análisis del período base de 162 días (1.000.000 de órdenes, $S_0$), que permita, en un período de operación equivalente ($S_1$), reducir el costo de descuentos del 7,24 % al 5,00 % o menos del subtotal neto y elevar el margen bruto post-cupón del 50,64 % al 51,75 % o más de las ventas netas, manteniendo los precios de lista y la composición de la carta, y con una caída de volumen inferior al umbral de equilibrio estimado.**
 
 ### 3.2 Objetivos Específicos
-
-1. **OE1. Diagnosticar** la estructura histórica de descuentos (de línea y por cupones) y el margen de contribución individual de los 20 productos a partir de 1.000.000 de órdenes de compra.
-   - *Entregable:* Tabla consolidada de línea base con indicadores de venta, descuentos y márgenes unitarios.
-2. **OE2. Construir** un repositorio dimensional Data Warehouse (esquema estrella con 1 tabla de hechos `FACT_VENTAS` y 7 tablas de dimensiones) que garantice la consolidación, gobernanza e integridad contable de los datos.
-   - *Entregable:* Base de datos relacional analítica validada con 0 inconsistencias en la auditoría de cuadre.
-3. **OE3. Contrastar** estadísticamente la homogeneidad de la demanda diaria por producto y la correlación existente entre la tasa de descuento otorgada y el margen de ganancia a lista.
-   - *Entregable:* Informe de pruebas estadísticas inferenciales (ANOVA, Kruskal-Wallis, Chi-cuadrado, Pearson y Spearman) con niveles de significancia (α = 0,05).
-4. **OE4. Estimar** la sensibilidad del comportamiento de la demanda y determinar el umbral de caída de volumen de equilibrio ante variaciones de descuento por canal, sucursal y categoría de producto.
-   - *Entregable:* Modelo cuantitativo de elasticidad y matriz de límites de tolerancia de volumen de venta.
-5. **OE5. Simular** escenarios de asignación promocional (línea base actual, reasignación moderada y optimización lineal orientada a margen) bajo volumen y carta constantes para el siguiente semestre operativo (S1).
-   - *Entregable:* Matriz comparativa de desempeño financiero y KPIs proyectados por escenario evaluado.
-6. **OE6. Proponer** la política definitiva de descuentos diferenciados y la reglamentación estricta de cupones que satisfaga simultáneamente el costo de descuentos ≤ 5,00 % y un margen bruto post-cupón ≥ 51,75 %.
-   - *Entregable:* Manual de políticas comerciales, reglas de validación de cupones y programa de incentivos alineado al margen.
+1. **OE1. Diagnosticar** la estructura histórica de descuentos (de línea y por cupones) y el margen de contribución de los 20 productos a partir de las 1.000.000 de órdenes del período base.
+   - *Entregable:* tabla consolidada de línea base con ventas, descuentos y márgenes por producto.
+2. **OE2. Construir** un Data Warehouse dimensional (esquema estrella con la tabla de hechos `FACT_VENTAS`, sus dimensiones y los costos auditados) que garantice la consolidación, gobernanza e integridad contable de las transacciones.
+   - *Entregable:* base analítica validada con 0 descuadres contra el sistema transaccional.
+3. **OE3. Contrastar** estadísticamente la homogeneidad de la demanda diaria por producto y la correlación entre la tasa de descuento y el margen a precio de lista.
+   - *Entregable:* informe de pruebas inferenciales (ANOVA, Kruskal-Wallis, chi-cuadrado, Pearson y Spearman) con $\alpha = 0,05$ y tamaños de efecto.
+4. **OE4. Estimar** la sensibilidad del margen a la caída de volumen y determinar el umbral de caída de volumen de equilibrio para cada escenario de política.
+   - *Entregable:* modelo de demanda y matriz de umbrales de tolerancia de volumen.
+5. **OE5. Simular** escenarios de asignación promocional (línea base, reasignación moderada y optimización lineal orientada a margen) con precios y carta constantes.
+   - *Entregable:* matriz comparativa de desempeño financiero y KPIs por escenario.
+6. **OE6. Proponer** la política definitiva de descuentos diferenciados y la reglamentación de cupones que cumpla las metas (descuentos $\le 5,00\,\%$ del subtotal neto y margen bruto post-cupón $\ge 51,75\,\%$ de las ventas netas).
+   - *Entregable:* manual de políticas comerciales, reglas de validación de cupones y plan de piloto con grupo de control.
 
 ### 3.3 Matriz de Operacionalización SMART
 
 La estructura de los objetivos específicos aplica el marco SMART propuesto por Doran (1981), asegurando criterios verificables antes de la simulación (Tabla 2).
 
-#### Tabla 2. Matriz de Operacionalización SMART de los Objetivos
+#### Tabla 2. Matriz de operacionalización SMART de los objetivos
 
 | Objetivo | S (Específico) | M (Medible) | A (Alcanzable) | R (Relevante) | T (Temporal) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **General** | Política integral de descuentos alineada al margen por producto. | Costo de descuento ≤ 5,00 %; margen bruto post-cupón ≥ 51,75 %; correlación *r* > 0. | Demanda plana demostrada y volumen constante; mejora de +1,11 pp de margen. | Corrige la principal causa de fuga de rentabilidad operativa. | Próximo semestre de operación de la empresa (S1). |
-| **OE1** | Diagnóstico de línea base transaccional y rentabilidad. | 1.000.000 órdenes analizadas; 7,24 % costo de descuento; 50,64 % margen bruto post-cupón (24,64 % EBIT). | Datos transaccionales completos disponibles y validados. | Base empírica indispensable de comparación y evaluación. | Semestre base observado (S0: 162 días). |
-| **OE2** | Data Warehouse con esquema dimensional en estrella. | 2.498.660 hechos consolidados; subtotal 1.089.008.540 BDT; 0 descuadres. | Infraestructura SQL Server y procesos ETL optimizados. | Garantiza veracidad y trazabilidad única de la información. | Semestre base observado (S0: 162 días). |
-| **OE3** | Contraste inferencial de demanda y política actual. | Pruebas paramétricas y no paramétricas al 95 % de confianza (α = 0,05). | Scripts automatizados ejecutados en lenguaje R. | Demuestra la arbitrariedad empírica del modelo comercial actual. | Semestre base observado (S0: 162 días). |
-| **OE4** | Modelación de elasticidad y caída de volumen de equilibrio. | Coeficientes de sensibilidad e intervalo de tolerancia de caída de volumen. | Métodos estadísticos y programación matemática formal. | Calibra el riesgo comercial de reducción de descuentos. | Parámetros de S0 proyectados a S1. |
-| **OE5** | Simulación de escenarios comerciales proyectados. | Proyección cuantitativa de BDT, porcentaje de descuento y margen en 3 modelos. | Modelo de programación lineal bajo volumen constante. | Permite seleccionar el escenario óptimo con base científica. | Próximo semestre de operación (S1). |
-| **OE6** | Formulación de la política definitiva de descuentos. | Costo final ≤ 5,00 % y margen bruto post-cupón ≥ 51,75 % demostrados en simulación. | Ahorro semestral de hasta 24,39 millones de BDT. | Constituye la solución gerencial definitiva al problema central. | Próximo semestre de operación (S1). |
+| **General** | Política de descuentos alineada al margen por producto. | Descuentos $\le 5,00\,\%$ del subtotal neto; margen post-cupón $\ge 51,75\,\%$ de ventas netas; correlación $r > 0$. | Demanda plana comprobada; se requiere +1,11 pp de margen. | Corrige la principal fuga de rentabilidad. | Período $S_1$ equivalente (162 días). |
+| **OE1** | Diagnóstico de línea base y rentabilidad. | 1.000.000 órdenes; 7,24 % de descuentos; 50,64 % de margen post-cupón. | Datos completos y validados en el DW. | Base de comparación indispensable. | Período base $S_0$. |
+| **OE2** | Data Warehouse en esquema estrella con costos. | 2.498.660 hechos; subtotal 1.089.008.540 BDT; COGS 524.455.543,10 BDT; 0 descuadres. | SQL Server y SSIS disponibles. | Fuente única de datos para todas las fases. | Período base $S_0$. |
+| **OE3** | Contraste inferencial de demanda y política actual. | Pruebas al 95 % de confianza con tamaño de efecto. | Scripts en R sobre vistas del DW. | Demuestra la falta de criterio de la política actual. | Período base $S_0$. |
+| **OE4** | Umbral de caída de volumen de equilibrio. | Umbral en % de unidades por escenario. | Aritética de márgenes y modelo de demanda. | Mide el riesgo comercial de retirar descuentos. | Parámetros de $S_0$ aplicados a $S_1$. |
+| **OE5** | Simulación de escenarios. | BDT, % de descuentos y margen en 3 escenarios. | Programación lineal sobre datos del DW. | Permite elegir el mejor escenario. | Período $S_1$. |
+| **OE6** | Política definitiva de descuentos y cupones. | Metas de descuento y margen demostradas en simulación. | Ahorro de referencia ≈ 24,39 M BDT. | Solución gerencial al problema central. | Período $S_1$. |
 
-*Fuente: Elaboración propia.*
+*Fuente: elaboración propia.*
 
-### 3.4 Horizonte Temporal de Evaluación y Metas Comparativas
+### 3.4 Indicadores Clave de Rendimiento (KPIs)
+Las definiciones de la Tabla 3 son únicas para todo el proyecto (informe, scripts, Data Warehouse y tablero).
 
-El desempeño de la política propuesta se evalúa en el marco temporal de la empresa (próximo semestre operativo S1), manteniendo las condiciones fundamentales de mercado del período base observado (S0: 162 días): mismo volumen total de órdenes y unidades, idénticos precios de lista e igual composición de la carta comercial.
+#### Tabla 3. Indicadores clave: definición, línea base y meta
 
-#### Tabla 3. Matriz de Metas de Desempeño: Semestre Base Observado (S0) vs. Proyección Semestral (S1)
+| KPI | Fórmula | Línea base $S_0$ | Meta $S_1$ | Fuente en el DW |
+| :--- | :--- | :--- | :--- | :--- |
+| **Costo de descuentos** | (Descuento de línea + cupones) ÷ subtotal neto × 100 | 7,24 % | ≤ 5,00 % | `v_kpi_s0.costo_descuentos_pct_subtotal` |
+| **Margen bruto post-cupón** | (Ventas netas − COGS) ÷ ventas netas × 100 | 50,64 % | ≥ 51,75 % | `v_kpi_s0.margen_post_pct_vn` |
+| **Alineación descuento–margen** | Correlación de Pearson entre tasa de descuento y margen a lista (20 productos) | $r = +0,0045$ | $r > 0$ y significativa | `v_producto_s0` |
+| **Productos con margen < 45 % en promoción** | Conteo de productos con margen a lista < 45 % y descuento > 0 | 1 (*Club Sandwich Deluxe*) | 0 | `v_producto_s0` |
+| **Umbral de caída de volumen** | Caída de unidades a partir de la cual el escenario deja de superar a $S_0$ | — | Mayor que la caída esperada | Fase 3 |
 
-| Indicador Clave de Rendimiento | S0 Observado (Línea Base / Política Actual) | S1 Meta (Política Propuesta) | Criterio de Éxito |
-| :--- | :--- | :--- | :--- |
-| **Volumen de Órdenes** | 1.000.000 | 1.000.000 | Constante |
-| **Unidades Físicas Vendidas** | 4.995.377 | 4.995.377 | Constante |
-| **Costo de Descuentos (% Subtotal)** | **7,24 %** | **≤ 5,00 %** | Reducción ≥ 2,24 pp |
-| **Monto de Descuentos (Período)** | 78.843.704 BDT | **≤ 54.450.427 BDT** | Ahorro ≥ 24,39M BDT |
-| **Margen Bruto Global (Post-cupón)** | **50,64 %** | **≥ 51,75 %** | Incremento ≥ 1,11 pp |
-| **Correlación Descuento vs. Margen** | *r* = −0,19 *(base R)* / +0,0045 *(auditado)* | **Positiva (*r* > 0)** | Alineación económica |
+*Fuente: elaboración propia con datos validados en `JuiceCorner_DW`.*
 
-*Fuente: Elaboración propia con base en la línea base verificada con los datos (Tabla 12).*
+**Definiciones.** Subtotal neto = ventas a precio de lista − descuentos de línea. Ventas netas = subtotal neto − cupones (no incluyen cargo de envío ni impuesto). COGS = ingredientes + 12 % de merma en frutas y verduras frescas + empaque.
+
+**Indicadores que se reportan, pero que no son metas:**
+- **EBIT.** Margen bruto post-cupón − OPEX. El OPEX se divide en fijo (sueldos, alquiler y depreciación: 255.009.875,16 BDT por período) y variable (publicidad: 2 % de las ventas netas). En $S_0$ el EBIT es de 261.824.905,31 BDT (24,64 % de las ventas netas).
+- **Ahorro de referencia.** ≈ 24,39 M BDT, la diferencia entre 7,24 % y 5,00 % del subtotal neto de $S_0$. El monto exacto depende del subtotal neto de cada escenario, porque al reducir los descuentos de línea el subtotal neto aumenta.
+
+### 3.5 Requerimientos de Información
+
+La Tabla 4 resume la información necesaria y su origen; la Tabla 5, los datos que no están disponibles y el supuesto con que se cubren.
+
+#### Tabla 4. Información requerida y origen
+
+| Información requerida | Origen | Uso |
+| :--- | :--- | :--- |
+| Ventas por línea, producto, día, sucursal y canal | `orders`, `order_items` → `FACT_VENTAS` | Línea base, pruebas estadísticas y panel diario |
+| Descuento de línea por producto | `products`, `order_items` | Tasa de descuento y alineación con el margen |
+| Cupones y sus reglas (valor, mínimo, vigencia y límites) | `coupons`, `orders` → `DIM_CUPON` | Costo y cumplimiento de reglas |
+| Costo unitario por producto (ingredientes, merma y empaque) | Esquema `auditado` (Etapa 1) → `DIM_PRODUCTO` | Margen por producto |
+| Clientes y frecuencia de uso de cupón | `customers`, `orders` | Segmentación de Marketing |
+| Supuestos financieros (OPEX fijo y variable, metas) | Excel de finanzas → `PARAM_FINANCIEROS` | Estado de resultados y EBIT |
+
+*Fuente: elaboración propia con base en el esquema transaccional de thesohanur (s. f.).*
+
+#### Tabla 5. Información faltante y supuestos declarados
+
+| Dato faltante | Supuesto |
+| :--- | :--- |
+| Respuesta de la demanda al cambiar un descuento | No se fija un valor: se calcula el umbral de caída de volumen de equilibrio y se propone un piloto con grupo de control |
+| Costo de reparto y comisiones de medios de pago | Fuera del COGS; se evalúa como costo variable en la Fase 4 |
+| Estacionalidad de precios de insumos en $S_1$ | Se usan los precios auditados de $S_0$ y se analiza la sensibilidad en la Fase 4 |
+
+*Fuente: elaboración propia.*
+
+### 3.6 Horizonte Temporal y Metas
+
+El período $S_1$ se define como un período de operación de la misma duración que $S_0$ (162 días), para que volúmenes y montos sean comparables uno a uno.
+
+Las metas de $S_1$ son las de la Tabla 3: costo de descuentos de 5,00 % o menos del subtotal neto (reducción de al menos 2,24 pp) y margen bruto post-cupón de 51,75 % o más de las ventas netas (aumento de al menos 1,11 pp), con una caída de unidades menor que el umbral de equilibrio del escenario elegido.
 
 ---
 
 ## 4. JUSTIFICACIÓN Y DELIMITACIÓN DE LA INVESTIGACIÓN
 
 ### 4.1 Justificación Teórica y Metodológica
-
-Desde la perspectiva teórica, la fijación y otorgamiento de descuentos comerciales no debe concebirse como un recurso promocional indiscriminado, sino como una herramienta de optimización microeconómica supeditada al margen de contribución marginal. Metodológicamente, la investigación sigue un diseño cuantitativo sistemático (Bernal, 2016; Hernández-Sampieri et al., 2014) que enlaza el modelado dimensional en estrella para datos transaccionales (Kimball & Ross, 2013), la contrastación estadística inferencial y la programación lineal determinista (Hillier & Lieberman, 2021; Taha, 2017) bajo condiciones operativas reales.
+El descuento comercial no debe concebirse como un recurso promocional indiscriminado, sino como una herramienta subordinada al margen de contribución. Metodológicamente, el proyecto integra un Data Warehouse con costos auditados, la contrastación estadística inferencial, la modelización de la demanda y la optimización lineal en una solución de inteligencia de negocios (Bernal, 2016; Hernández-Sampieri et al., 2014; Kimball & Ross, 2013).
 
 ### 4.2 Justificación Práctica y Económica
-
-La investigación responde a una necesidad crítica de gestión financiera en Juice Corner BD. La optimización del gasto promocional recupera al menos 24,39 millones de BDT en el semestre de aplicación (S1) sin recurrir a incrementos en los precios de venta al público ni requerir inversiones en infraestructura, fortaleciendo directamente el flujo operativo de la cadena gastronómica.
+Alcanzar la meta del 5 % libera, como referencia, unos 24,39 millones de BDT por período, sin aumentar precios de venta ni requerir inversión en infraestructura.
 
 ### 4.3 Delimitación de la Investigación
-
-- **Delimitación Espacial:** Exclusivamente circunscrita a las tres sucursales operativas de la cadena Juice Corner BD en la ciudad de Dhaka, Bangladesh.
-- **Delimitación Temporal:** Análisis fundamentado en la base histórica original de **162 días completos de operación regular (S0)**, del 11 de enero al 21 de junio de 2026 (~5,5 meses), con proyección de evaluación para el próximo semestre inmediato de operación (S1).
-- **Delimitación Operativa y de Alcance:** La investigación interviene única y estrictamente en las reglas de asignación de descuentos por producto y la gobernanza de cupones. Quedan explícitamente fuera del alcance las variaciones en los precios de lista de la carta, la modificación en recetas de insumos y los cambios en la oferta de productos del menú.
+- **Espacial:** las tres sucursales de Juice Corner BD en Dhaka, Bangladesh.
+- **Temporal:** período base de 162 días (11/01/2026 08:00 a 21/06/2026 07:59), proyectado a un período equivalente $S_1$.
+- **Operativa:** reglas de asignación de descuentos por producto y gobernanza de cupones. Quedan fuera de alcance los cambios en precios de lista, recetas y carta.
 
 ---
 
 ## 5. MARCO METODOLÓGICO
 
-### 5.1 Enfoque Metodológico: Cuantitativo
+### 5.1 Enfoque: Cuantitativo
+El enfoque es cuantitativo y deductivo: parte de la maximización del margen y la contrasta con el registro de 1.000.000 de órdenes del período base, con pruebas inferenciales a un nivel de significancia $\alpha = 0,05$.
 
-La investigación adopta un enfoque eminentemente **cuantitativo**. Se basa en un razonamiento formal deductivo que parte de los principios económicos de maximización de margen para contrastarlos frente al comportamiento empírico de un registro transaccional masivo de 1.000.000 de órdenes. La recolección y procesamiento se efectúa sobre datos numéricos estructurados, aplicando pruebas estadísticas inferenciales con un nivel de significancia prefijado de α = 0,05.
+### 5.2 Diseño: No Experimental y Transversal Analítico
+- **No experimental:** las variables (precios, costos, frecuencias y descuentos) se analizan tal como ocurrieron en $S_0$; los efectos de la nueva política se evalúan con modelos de simulación.
+- **Transversal analítico:** la serie de 162 días se analiza de forma consolidada por producto, canal y sucursal. Se verificó la ausencia de tendencia y de efecto por día de la semana.
 
-### 5.2 Diseño de la Investigación: No Experimental y Transversal Analítico
-
-- **No Experimental:** Las variables operativas (precios de venta, costos de insumos, frecuencias de compra y descuentos) se analizan en su condición natural histórica, sin manipulación deliberada sobre el mercado físico. Los efectos de las nuevas directrices se evalúan a través de modelos computacionales de simulación.
-- **Transversal Analítico:** Si bien el registro abarca una serie temporal de 162 días, el análisis central se estructura de forma consolidada por producto, canal y sucursal sobre el período base completo, habiéndose verificado la ausencia de tendencias seculares y de efectos por día de la semana.
-
-### 5.3 Tipo y Alcance de la Investigación: Correlacional y Explicativo
-
-- **Alcance Correlacional:** Evalúa el grado de asociación cuantitativa entre el porcentaje de descuento asignado a cada ítem y su respectivo margen de contribución, midiendo la dispersión y el sentido de los coeficientes de Pearson y Spearman.
-- **Alcance Explicativo:** Determina las causas estructurales que originan la erosión de beneficios (descuentos desalineados, canibalización por cupones ciegos y demanda homogénea no reactiva) y cuantifica formalmente el impacto marginal que la reestructuración de descuentos ejercerá sobre la rentabilidad global.
+### 5.3 Tipo y Alcance: Correlacional y Explicativo
+- **Correlacional:** mide la asociación entre la tasa de descuento de cada producto y su margen (Pearson y Spearman).
+- **Explicativo:** identifica las causas de la pérdida de margen y cuantifica el efecto de la nueva política sobre la rentabilidad.
 
 ### 5.4 Sistema de Hipótesis
 
-#### Hipótesis de Investigación (*H<sub>i</sub>*)
+#### Hipótesis de Investigación ($H_i$)
+> **$H_i$:** Una política de descuentos alineada con el margen bruto por producto permite reducir el costo de descuentos al 5,00 % o menos del subtotal neto y elevar el margen bruto post-cupón al 51,75 % o más de las ventas netas en el período $S_1$, manteniendo precios de lista y carta, siempre que la caída de volumen sea menor que el umbral de equilibrio del escenario elegido.
 
-> ***H<sub>i</sub>:*** El diseño y aplicación de una política de descuentos comerciales alineada con el margen bruto por producto permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen bruto global post-cupón de Juice Corner BD al 51,75 % o más (desde el 50,64 % actual), manteniendo constantes el volumen de unidades vendidas, los precios de lista y la carta comercial durante el próximo semestre de operación (S1).
+#### Hipótesis Nula ($H_0$)
+> **$H_0$:** Ninguna política de descuentos estructurada a partir del margen alcanza simultáneamente ambas metas sin que la caída de volumen necesaria para anular la mejora sea menor que la caída esperada.
 
-#### Hipótesis Nula (*H<sub>0</sub>*)
-
-> ***H<sub>0</sub>:*** Ninguna política de descuentos comerciales estructurada a partir del margen bruto permite reducir el costo de descuentos al 5,00 % o menos y elevar simultáneamente el margen bruto global post-cupón al 51,75 % o más bajo condiciones de volumen y carta constantes.
+*Nota metodológica:* con volumen constante, cualquier recorte de descuento eleva el margen en la misma cuantía; por ello, la parte contrastable de la hipótesis es el riesgo de volumen. Se evalúa comparando el umbral de equilibrio de cada escenario con la caída esperada, y se propone validarla con un piloto con grupo de control.
 
 #### Hipótesis Estadísticas Secundarias
+1. **Correlación descuento–margen:**
+   - $H_{0,1}: \rho = 0$.
+   - *Resultado:* $r = +0,0045$ ($p = 0,985$) con COGS auditado. No se rechaza $H_{0,1}$: la política actual no premia la rentabilidad.
+2. **Homogeneidad de la demanda entre productos:**
+   - $H_{0,2}: \mu_1 = \mu_2 = \dots = \mu_{20}$ (unidades diarias por producto).
+   - *Resultado:* ANOVA $F = 0,70$, $p = 0,819$, $\eta^2 = 0,004$; Kruskal-Wallis $H = 11,45$, $p = 0,908$. No se rechaza $H_{0,2}$: la demanda es uniforme.
 
-1. **Correlación Descuento – Margen:**
-   - *H<sub>0,1</sub>:* ρ = 0 (no existe correlación lineal entre la tasa de descuento de línea y el margen de contribución del producto).
-   - *Resultado empírico:* en la base de costos previa de R resulta *r* = −0,19 (*p* = 0,415) y con el COGS auditado de Etapa 1 es *r* = +0,0045 (*p* = 0,9851). No se rechaza *H<sub>0,1</sub>*; se corrobora que la política histórica no premia la rentabilidad.
-2. **Homogeneidad de Demanda entre Productos:**
-   - *H<sub>0,2</sub>:* μ<sub>1</sub> = μ<sub>2</sub> = … = μ<sub>20</sub> (el volumen diario de unidades vendidas es idéntico entre los 20 productos de la carta).
-   - *Resultado empírico:* ANOVA *F* = 0,703, *p* = 0,819 (Montgomery & Runger, 2020); Kruskal-Wallis *H* = 11,45, *p* = 0,908 (Siegel & Castellan, 1988). No se rechaza *H<sub>0,2</sub>*; la demanda es uniforme y no sustenta descuentos diferenciales por rotación.
+### 5.5 Métodos, Técnicas e Instrumentos
+- **Métodos teóricos:** hipotético-deductivo y analítico-sintético.
+- **Técnicas y herramientas:**
+  - *ETL:* PowerShell (.NET `SqlBulkCopy`) para la carga del sistema transaccional y un paquete SSIS para la carga del Data Warehouse.
+  - *Almacenamiento:* Microsoft SQL Server 2014 con Data Warehouse dimensional (esquema estrella) y vistas de lectura por fase.
+  - *Análisis estadístico:* R sobre las vistas del Data Warehouse.
+  - *Modelización y optimización:* Python (regresión y programación lineal) con resultados escritos de vuelta en el Data Warehouse.
+  - *Visualización:* Power BI.
 
-### 5.5 Métodos, Técnicas e Instrumentos de Investigación
-
-- **Métodos Teóricos:**
-  - *Método Hipotético-Deductivo:* Planteamiento de conjeturas de rentabilidad y contrastación cuantitativa con la evidencia empírica del repositorio analítico.
-  - *Método Analítico-Sintético:* Descomposición de la transaccionalidad por niveles (producto, cupón, canal, sucursal) y posterior síntesis en un modelo normativo corporativo.
-- **Técnicas y Herramientas Tecnológicas:**
-  - *Extracción, Transformación y Carga (ETL):* Procedimientos automatizados en scripts PowerShell (.NET `SqlBulkCopy`) y paquetes SSIS para la ingesta de datos.
-  - *Almacenamiento y Modelado Dimensional:* Sistema Gestor de Bases de Datos Microsoft SQL Server, estructurado bajo arquitectura de Data Warehouse dimensional (esquema en estrella).
-  - *Análisis Estadístico e Inferencia:* Entorno RStudio / Lenguaje R para la ejecución de tests de normalidad, contrastes de hipótesis (ANOVA, Kruskal-Wallis) y matrices de correlación.
-  - *Optimización y Simulación:* Modelos de programación lineal determinista y evaluación estocástica de escenarios de demanda.
-
-### 5.6 Población, Censo y Fuentes de Información
-
-- **Población Objeto de Estudio:** Finita y exhaustiva, constituida por la totalidad del registro transaccional del semestre base (S0: 162 días): **1.000.000 de órdenes de compra**, **2.498.660 líneas de pedido**, **20 artículos de menú**, **3 sucursales comerciales** y **6 cupones promocionales**.
-- **Criterio Muestral:** No se extrae muestra probabilística ni se calcula tamaño muestral; se efectúa un **censo poblacional íntegro (100 % de los registros)** gracias a la capacidad de procesamiento de la arquitectura analítica implementada, eliminando errores de muestreo.
-- **Fuentes de Información:**
-  - *Fuente Secundaria:* Base de datos transaccional estandarizada de restaurante y delivery, repositorio estructurado verificado e implementado en las bases `JuiceCorner_OLTP` y `JuiceCorner_DW`.
+### 5.6 Población y Fuentes de Información
+- **Población:** totalidad del registro del período base: 1.000.000 de órdenes, 2.498.660 líneas, 20 productos, 3 sucursales y 6 cupones.
+- **Criterio muestral:** censo (100 % de los registros).
+- **Fuentes:** base transaccional `JuiceCorner_OLTP` (incluido el esquema `auditado` con los costos de la Etapa 1) y Data Warehouse `JuiceCorner_DW`.
 
 ---
 
 # CAPÍTULO II: CONSTRUCCIÓN Y ORGANIZACIÓN DE LOS DATOS
 
-Este capítulo desarrolla el segundo objetivo específico (OE2) y corresponde a la Fase 2 del proyecto: la construcción del repositorio analítico bajo modelado dimensional en estrella (Kimball & Ross, 2013) que sustenta el diagnóstico, el contraste estadístico y la simulación de escenarios, alineado con la guía metodológica institucional (Universidad Privada del Valle, 2026). Su propósito es garantizar la consolidación, la gobernanza y la integridad contable de los datos transaccionales de Juice Corner BD.
+Este capítulo desarrolla el segundo objetivo específico (OE2) y corresponde a la Fase 2 del proyecto: la construcción del repositorio analítico bajo modelado dimensional en estrella (Kimball & Ross, 2013) que sustenta el diagnóstico, el contraste estadístico, el análisis financiero y la simulación de escenarios, alineado con la guía metodológica institucional (Universidad Privada del Valle, 2026). El Data Warehouse es la fuente única de datos de las fases siguientes: los scripts de R y Python y el tablero de Power BI leen de sus vistas, no de archivos CSV.
 
-## 2.1 Requerimientos de Información
+## 2.1 Identificación de Fuentes de Datos
 
-La base de datos transaccional contiene la información necesaria sobre ventas, descuentos y costos (Tabla 4). Los datos que no están disponibles se cubren mediante supuestos declarados (Tabla 5), de modo que ninguna decisión del modelo dependa de información no documentada.
+Hay dos fuentes. La primera es el sistema transaccional (TPS) de pedidos, implementado en Microsoft SQL Server 2014 en la base `JuiceCorner_OLTP`, con 19 tablas (thesohanur, s. f.). La segunda es el esquema `auditado` de la misma base, que actúa como área de preparación (*staging*) de los costos auditados en la Etapa 1 del análisis financiero: catálogo de 45 insumos, 112 líneas de receta y parámetros por producto. El Data Warehouse usa 16 tablas del TPS y la tabla `auditado.parametros_optimizacion_lp` (Tabla 6). Las tablas originales `ingredients`, `product_ingredients` e `inventory` no se cargan, porque los costos se toman de la versión auditada.
 
-#### Tabla 4. Información disponible en la base de datos
+#### Tabla 6. Tablas utilizadas como fuente
 
-| Información | Tablas de origen | Uso en el proyecto |
-| :--- | :--- | :--- |
-| Descuento de línea por producto | `products`, `order_items` | Tasa de descuento por producto |
-| Cupones | `coupons`, `orders` | Costo y uso de cupones |
-| Costo por producto | `products`, `product_ingredients`, `ingredients` | Margen por producto |
-| Ventas | `orders`, `order_items`, `branches` | Unidades, subtotal neto y mezcla |
-| Clientes | `customers`, `orders` | Uso de cupón por cliente |
-
-*Fuente: Elaboración propia con base en el esquema transaccional de thesohanur (s. f.).*
-
-#### Tabla 5. Información faltante y supuestos declarados
-
-| Dato faltante | Supuesto | Se usa en |
-| :--- | :--- | :--- |
-| Respuesta de la demanda al cambiar un descuento | No se supone un valor; se calcula la caída de volumen de equilibrio | Fase 5 |
-| Empaque, mano de obra y comisión de delivery | Porcentaje fijo sobre el precio de lista, declarado en el informe | Fase 4 |
-| Costos fijos | Valor supuesto y declarado | Fase 4 |
-
-*Fuente: Elaboración propia.*
-
-## 2.2 Identificación de Fuentes de Datos
-
-La única fuente es el sistema transaccional (TPS) de pedidos del restaurante, implementado en Microsoft SQL Server en la base `JuiceCorner_OLTP`, compuesta por 19 tablas (thesohanur, s. f.). El Data Warehouse utiliza 16 de esas tablas (Tabla 6) y excluye `ingredients`, `product_ingredients` e `inventory`, que almacenan las recetas, los costos de los insumos y el stock.
-
-#### Tabla 6. Tablas del TPS utilizadas como fuente
-
-| Tabla del TPS | Tipo | Registros | Destino en el Data Warehouse |
+| Tabla de origen | Tipo | Registros | Destino en el Data Warehouse |
 | :--- | :--- | :--- | :--- |
-| `orders` | Cabecera del pedido | 1.000.000 | Claves, atributos degenerados e importes prorrateados |
+| `orders` | Cabecera del pedido | 1.000.000 | Claves, atributos degenerados, importes prorrateados y fecha |
 | `order_items` | Detalle del pedido | 2.498.660 | `FACT_VENTAS` (grano de la tabla de hechos) |
 | `payments` | Detalle del pedido | 1.000.000 | Método de pago principal |
 | `deliveries` | Detalle del pedido | 550.245 | Repartidor y minutos de entrega |
@@ -271,16 +265,17 @@ La única fuente es el sistema transaccional (TPS) de pedidos del restaurante, i
 | `customer_addresses` | Maestro relacionado | 6.627 | Puente hacia `DIM_ZONA_ENTREGA` |
 | `delivery_zones` | Maestro | 5 | `DIM_ZONA_ENTREGA` |
 | `delivery_personnel` | Maestro | 6 | `DIM_REPARTIDOR` |
-| `products` | Maestro | 20 | `DIM_PRODUCTO` |
+| `products` | Maestro | 20 | `DIM_PRODUCTO` (atributos y precio de lista) |
 | `categories` | Catálogo | 5 | `DIM_PRODUCTO` (desnormalizado) |
 | `branches` | Maestro | 3 | `DIM_SUCURSAL` |
 | `dining_tables` | Maestro | 30 | Número de mesa (atributo degenerado) |
-| `coupons` | Maestro | 6 | Código de cupón (atributo degenerado) |
+| `coupons` | Maestro | 6 | `DIM_CUPON` y banderas de cumplimiento en el hecho |
 | `promotions` y `product_promotions` | Maestro y relación | 5 y 13 | Indicador `en_promocion` |
+| `auditado.parametros_optimizacion_lp` | Staging de costos (Etapa 1) | 20 | Costo, margen, tramo y parámetros de `DIM_PRODUCTO` |
 
-*Fuente: Elaboración propia con base en el decálogo del Data Warehouse y los archivos de origen de thesohanur (s. f.). Los registros corresponden a los archivos de origen.*
+*Fuente: Elaboración propia con base en el decálogo del Data Warehouse, los archivos de origen de thesohanur (s. f.) y la base financiera auditada de la Etapa 1.*
 
-## 2.3 Integración y Limpieza de Datos
+## 2.2 Integración y Limpieza de Datos
 
 Las reglas de integración y limpieza siguen el decálogo técnico del Data Warehouse y se resumen en la Tabla 7.
 
@@ -288,56 +283,66 @@ Las reglas de integración y limpieza siguen el decálogo técnico del Data Ware
 
 | Regla | Tratamiento |
 | :--- | :--- |
-| **Claves** | Cada dimensión tiene una clave sustituta y conserva la clave natural del TPS en una columna única (sufijo `_nk`) para las búsquedas del ETL. |
-| **Miembros comodín** | La clave −1 representa al cliente invitado, a la zona "No aplica" (salón o para llevar), al repartidor "No aplica" y al método "Sin pago". Así todas las claves foráneas del hecho son obligatorias. |
-| **Datos excluidos** | No se cargan `password_hash`, `loyalty_balance` ni `referral_code` (cliente); `license_number`, `availability` ni la ubicación en tiempo real (repartidor); `price` ni `discounted_price` (producto), porque el precio se toma de `order_items.unit_price`. |
+| **Claves** | Cada dimensión tiene una clave sustituta y conserva la clave natural del TPS en una columna única (sufijo `_nk`), que el ETL usa para buscar y actualizar registros. |
+| **Miembros comodín** | La clave −1 representa al cliente invitado, a la zona "No aplica" (salón), al repartidor "No aplica" y al método "Sin pago". Así todas las claves foráneas del hecho son obligatorias. |
+| **Datos excluidos** | No se cargan `password_hash`, `loyalty_balance` ni `referral_code` (cliente), ni `license_number`, `availability` o la ubicación en tiempo real (repartidor). |
 | **Desnormalización** | La tabla `categories` se integra en `DIM_PRODUCTO` para evitar un esquema copo de nieve, y el número de mesa se guarda en el hecho. |
 | **Tipos de datos** | Los valores BIT del TPS se convierten a S/N y el método de pago se carga desde el enumerado de 6 valores con un nombre descriptivo. |
-| **Prorrateo** | Los importes de la cabecera (cupón, envío e impuesto) se reparten entre las líneas con el peso de línea: subtotal de la línea ÷ suma de subtotales del pedido. |
-| **Monto neto** | `monto_neto` = subtotal − descuento por cupón + envío + impuesto. El subtotal de la línea ya está neto del descuento de línea, por lo que no se resta de nuevo. |
+| **Prorrateo** | El cupón, el envío, el impuesto y el descuento de cabecera se reparten entre las líneas con el peso de línea (subtotal de la línea ÷ suma de subtotales del pedido), redondeado a dos decimales. La última línea de cada pedido recibe el resto, de modo que cada pedido y el total cuadran al centavo. |
+| **Monto neto** | `monto_neto` = subtotal − cupón + envío + impuesto. El subtotal de la línea ya está neto del descuento de línea, por lo que no se resta de nuevo. |
+| **Costo y margen** | `costo_linea` = cantidad × COGS unitario auditado; `margen_bruto_linea` = subtotal − cupón − `costo_linea` (margen después de cupones, base del KPI oficial). |
+| **Cumplimiento de cupones** | `cupon_fuera_vigencia` = 'S' si la fecha del pedido está fuera del período del cupón; `cupon_bajo_minimo` = 'S' si la venta a precio de lista del pedido es menor que su monto mínimo. Los pedidos sin cupón llevan 'N'. |
 | **Pago principal** | Si un pedido tiene varios pagos, se usa el de estado exitoso con mayor monto. |
-| **Zona de entrega** | Se obtiene al cargar, con la ruta `address_id` → `zone_id`, y la carga es incremental para no reasignar pedidos antiguos. |
+| **Zona de entrega** | Se obtiene con la ruta `address_id` → `zone_id` solo para pedidos de delivery; los pedidos en salón llevan la zona −1. |
 | **Auditoría** | El ETL compara la suma de `monto_neto` de cada pedido con `orders.total_amount` y registra las diferencias en `audit.AUDITORIA_CUADRE_PEDIDOS`. |
 
-*Fuente: Elaboración propia con base en el decálogo del Data Warehouse y el script `JuiceCorner_DW.sql`.*
+*Fuente: Elaboración propia con base en el decálogo del Data Warehouse y el paquete `DW_JUICE_CORNER.dtsx`.*
 
 La fórmula del monto neto coincide con la verificación estadística del Capítulo III: en el 100 % de las órdenes, el total es igual al subtotal menos el cupón, más el envío y el impuesto. Esto confirma que no se debe restar otra vez el descuento del pedido, porque ya equivale a la suma de los descuentos de línea.
 
 El análisis de la fuente también mostró los siguientes casos que el ETL debe manejar. Hay 19 pedidos de delivery sin registro de entrega y 12 entregas todavía en camino, por lo que sus minutos de entrega quedan nulos. Hay 50 pedidos sin pago exitoso (40 pendientes y 10 reembolsados), que van al método "Sin pago". Las 748.743 reseñas están aprobadas y no se repiten por pedido y producto, así que unirlas no multiplica las filas; solo esas líneas tienen calificación y las demás quedan nulas.
 
-## 2.4 Proceso ETL
+## 2.3 Proceso ETL
 
-El proceso se construyó como un paquete de SQL Server Integration Services (`Juice Corner.dtsx`) con dos conexiones: `JuiceCorner_OLTP` como origen y `JuiceCorner_DW` como destino. Como muestra la Figura 1, el flujo de control encadena diez tareas. `LIMPIEZA` elimina la tabla de hechos y vacía las siete dimensiones, y `CREACION FACT_VENTAS` vuelve a crear la tabla de hechos con su clave primaria, su restricción única y sus claves foráneas. Después, siete flujos de datos cargan las dimensiones en este orden: cliente, repartidor, sucursal, producto, método de pago, zona de entrega y tiempo. La dimensión producto se carga con una consulta que une `products` y `categories`; la zona de entrega convierte el indicador de actividad a S/N y evita duplicados; y el tiempo toma los meses distintos de `orders.placed_at`.
+El proceso se construyó como un paquete de SQL Server Integration Services (`DW_JUICE_CORNER.dtsx`), desarrollado en Visual Studio con destino SSIS 2017 y ejecutado contra SQL Server 2014. Usa dos conexiones OLE DB: `CM_OLTP` (origen) y `CM_DW` (destino). Como muestra la Figura 1, el flujo de control encadena 14 tareas.
 
-El último flujo carga `FACT_VENTAS` con una sola consulta que une cada línea con la cabecera del pedido y busca las claves sustitutas en las dimensiones, asignando −1 cuando no hay cliente, zona, repartidor o pago. La consulta prorratea el cupón, el envío y el impuesto por peso de línea, toma el pago exitoso de mayor monto y la última reseña aprobada, marca si el producto estaba en una promoción vigente y calcula los minutos de entrega. Las dimensiones se cargan antes que el hecho para que las claves sustitutas ya existan al resolver las claves foráneas. La ejecución mostrada se completó con todas las tareas en verde.
+1. **Limpieza (T1).** Vacía solo `FACT_VENTAS` y la tabla de auditoría. Las dimensiones no se vacían, para que sus claves sustitutas no cambien entre cargas y la tabla de escenarios siga apuntando a los productos correctos.
+2. **Calendario y catálogo (T2 y T3).** Completan el calendario mensual y el catálogo de métodos de pago, agregando solo lo que falte.
+3. **Dimensiones (T4 a T8).** Cliente, sucursal, zona de entrega, repartidor y producto se cargan con flujos de datos que usan la transformación *Slowly Changing Dimension* de tipo 1: insertan los registros nuevos y sobrescriben los atributos que cambiaron, usando la clave natural. La dimensión producto une `products`, `categories` y los costos auditados.
+4. **Cupones y parámetros (T9 y T10).** Copian las reglas de los cupones a `DIM_CUPON` y los supuestos financieros a `PARAM_FINANCIEROS`.
+5. **Hecho (T11).** Un flujo de datos carga `FACT_VENTAS` con una consulta que une cada línea con la cabecera del pedido, busca las claves sustitutas, prorratea los importes de cabecera con ajuste de resto, calcula costo y margen, y marca el cumplimiento de los cupones.
+6. **Cierre (T12 a T14).** Registran los pedidos descuadrados, recalculan la línea base E1 en `FACT_ESCENARIO` y ejecutan un control final que detiene el paquete con error si las líneas, los cupones o el cuadre no coinciden con el TPS, o si algún producto no tiene costo.
+
+La ejecución mostrada se completó con todas las tareas en verde. La advertencia de T8 indica un posible truncamiento de `tramo_margen` que no ocurre, porque el valor más largo tiene 26 caracteres. Las consultas de cada tarea se documentan en el archivo `SSIS_JuiceCorner_DW_consultas.sql`.
 
 #### Figura 1. Flujo de control del paquete ETL en SQL Server Integration Services
 
 ![Flujo de control del paquete ETL](../img/figura1_flujo_etl.png)
 
-*Fuente: Elaboración propia. Imagen del flujo de control del paquete `Juice Corner.dtsx` después de una ejecución exitosa, recortada y convertida a escala de grises.*
+*Fuente: Elaboración propia. Captura del paquete `DW_JUICE_CORNER.dtsx` después de una ejecución exitosa, recortada y convertida a escala de grises.*
 
-## 2.5 Diseño del Modelo de Datos
+## 2.4 Diseño del Modelo de Datos
 
-El modelo es un esquema estrella con una única tabla de hechos, `FACT_VENTAS`, y siete dimensiones (Figura 2). El grano del hecho es una fila por línea de pedido, por lo que los pedidos se cuentan con `COUNT(DISTINCT order_id)` y nunca sumando filas. La Tabla 8 describe las dimensiones y la Tabla 9 los campos del hecho.
+El modelo es un esquema estrella con una tabla de hechos, `FACT_VENTAS`, y ocho dimensiones (Figura 2). Siete se relacionan con el hecho mediante claves foráneas; `DIM_CUPON` se relaciona por el código del cupón. El grano del hecho es una fila por línea de pedido, por lo que los pedidos se cuentan con `COUNT(DISTINCT order_id)` y nunca sumando filas. Dos tablas de apoyo completan el modelo: `PARAM_FINANCIEROS`, con los supuestos de OPEX, merma, empaque y metas, y `FACT_ESCENARIO`, donde se guardan los resultados de los escenarios E1, E2 y E3 por producto. La Tabla 8 describe las dimensiones y la Tabla 9 los campos del hecho.
 
 #### Figura 2. Modelo dimensional en estrella de JuiceCorner_DW
 
 ![Modelo dimensional en estrella](../img/figura2_modelo_estrella.png)
 
-*Fuente: Elaboración propia con base en el script `JuiceCorner_DW.sql`.*
+*Fuente: Elaboración propia con base en la estructura de `JuiceCorner_DW`.*
 
 #### Tabla 8. Dimensiones del Data Warehouse
 
-| Dimensión | Origen | Atributos principales | Filas esperadas |
+| Dimensión | Origen | Atributos principales | Filas |
 | :--- | :--- | :--- | :--- |
-| `DIM_TIEMPO` | `orders.placed_at` (mes) | Clave AAAAMM, mes, nombre del mes, semestre y año | 6 meses (ene–jun 2026) |
+| `DIM_TIEMPO` | Calendario generado | Clave AAAAMM, mes, nombre del mes, semestre y año | 24 meses (2025–2026); 6 con ventas |
 | `DIM_CLIENTE` | `customers` | Nombre, teléfono, correo, verificaciones, es_referido y fecha de registro | 5.001 |
-| `DIM_PRODUCTO` | `products` y `categories` | Nombre, descripción, temporada, disponibilidad y categoría | 20 |
+| `DIM_PRODUCTO` | `products`, `categories` y `auditado` | Nombre, categoría, temporada, precio de lista y efectivo, COGS y su desglose (ingredientes, merma y empaque), margen a lista, tramo, regla S1 y límites de descuento | 20 |
 | `DIM_SUCURSAL` | `branches` | Nombre, dirección, teléfono, coordenadas y estado | 3 |
 | `DIM_ZONA_ENTREGA` | `delivery_zones` | Nombre, tarifa base, pedido mínimo, minutos estimados y estado | 6 |
 | `DIM_REPARTIDOR` | `delivery_personnel` | Nombre, teléfono, tipo y número de vehículo | 7 |
 | `DIM_METODO_PAGO` | `payments.method` | Código y nombre del método | 7 |
+| `DIM_CUPON` | `coupons` | Código, tipo y valor del descuento, monto mínimo, vigencia y límites de uso | 6 |
 
 *Fuente: Elaboración propia. Las filas incluyen el miembro comodín −1 cuando corresponde.*
 
@@ -347,43 +352,55 @@ El modelo es un esquema estrella con una única tabla de hechos, `FACT_VENTAS`, 
 | :--- | :--- | :--- |
 | Identificadores del TPS | `order_item_id`, `order_id`, `order_number` | Línea y pedido de origen |
 | Claves foráneas | `tiempo_key`, `cliente_key`, `producto_key`, `sucursal_key`, `zona_key`, `repartidor_key`, `metodo_pago_key` | Una por dimensión, todas obligatorias |
-| Atributos degenerados | `tipo_pedido`, `estado_pedido`, `codigo_cupon`, `numero_mesa`, `en_promocion` | Contexto del pedido |
+| Atributos degenerados | `tipo_pedido`, `estado_pedido`, `codigo_cupon`, `numero_mesa`, `en_promocion` | Contexto del pedido; `codigo_cupon` enlaza con `DIM_CUPON` |
+| Fecha y hora | `fecha_pedido`, `hora_pedido` | Grano diario y horario para el análisis de la Fase 3 |
 | Medidas de línea | `quantity`, `unit_price`, `descuento_linea`, `subtotal` | Tomadas del detalle del pedido |
-| Medidas prorrateadas | `descuento_pedido_prorr`, `descuento_cupon_prorr`, `costo_envio_prorr`, `impuesto_prorr` | Importes de la cabecera repartidos por peso de línea |
+| Medidas prorrateadas | `descuento_pedido_prorr`, `descuento_cupon_prorr`, `costo_envio_prorr`, `impuesto_prorr` | Importes de la cabecera repartidos por peso de línea, con ajuste de resto |
 | Medida neta | `monto_neto` | Subtotal − cupón + envío + impuesto |
+| Costo y margen | `costo_unitario`, `costo_linea`, `margen_bruto_linea` | COGS auditado y margen después de cupones |
+| Cumplimiento de cupones | `cupon_fuera_vigencia`, `cupon_bajo_minimo` | S/N por pedido |
 | Logística y satisfacción | `calificacion`, `minutos_entrega`, `line_count` | Nulos si no hay dato; `line_count` es siempre 1 |
 
-*Fuente: Elaboración propia con base en el script `JuiceCorner_DW.sql`.*
+*Fuente: Elaboración propia con base en la estructura de `JuiceCorner_DW`.*
 
-## 2.6 Construcción del Data Warehouse y Controles de Validación
+## 2.5 Construcción del Data Warehouse y Controles de Validación
 
-El Data Warehouse se construyó en SQL Server con el script `JuiceCorner_DW.sql`, que crea la base `JuiceCorner_DW` y el esquema `audit` para las tablas de control. Define las siete dimensiones y la tabla de hechos con clave primaria, una restricción única sobre `order_item_id`, restricciones de dominio y siete claves foráneas. Además crea ocho índices analíticos (uno por clave foránea y uno compuesto por pedido, mes y sucursal) y la tabla de auditoría. El script puede ejecutarse más de una vez, porque elimina los objetos previos y solo inserta los datos iniciales cuando no existen: los cuatro miembros comodín, el catálogo de seis métodos de pago y el calendario mensual.
+El Data Warehouse se construyó en SQL Server 2014. El script `JuiceCorner_DW.sql` crea la base, el esquema `audit`, las dimensiones y la tabla de hechos con clave primaria, restricción única sobre `order_item_id`, restricciones de dominio, siete claves foráneas e índices analíticos. Los scripts `Completar_DW_Fases_3_a_6.sql` y `Vistas_DW_Fases_3_a_6.sql` agregan las columnas de costo, `DIM_CUPON`, `PARAM_FINANCIEROS`, `FACT_ESCENARIO` y siete vistas de lectura, una por uso: `v_kpi_s0`, `v_producto_s0`, `v_panel_diario`, `v_pedido`, `v_cupones_cumplimiento`, `v_cliente_segmento` y `v_escenarios`.
 
-Para verificar la carga, la Tabla 10 compara cada control con el valor esperado de la fuente. Las consultas SQL de verificación se documentan en el laboratorio analítico del visualizador web (`index.html`) y en la tabla `audit.AUDITORIA_CUADRE_PEDIDOS` generada por `JuiceCorner_DW.sql`.
+La Tabla 10 compara cada control con el valor de la fuente. Las consultas se entregan en `Controles_DW.sql` y `Validacion_Costos_DW.sql`; además, la tarea T14 del paquete repite los controles críticos en cada carga. Los resultados de la carga con SSIS fueron idénticos a los de la carga anterior en las 12 medidas comparadas.
 
 #### Tabla 10. Controles de validación de la carga
 
-| Control | Valor esperado en la fuente | Criterio de aceptación |
+| Control | Valor esperado en la fuente | Resultado en el DW |
 | :--- | :--- | :--- |
 | Filas de `FACT_VENTAS` | 2.498.660 | Coincide con `order_items` |
 | Pedidos distintos (`COUNT DISTINCT order_id`) | 1.000.000 | Coincide con `orders` |
+| Unidades | 4.995.377 | Coincide |
 | Suma de subtotal (BDT) | 1.089.008.540 | Coincide con `orders.subtotal` |
+| Descuento de línea (BDT) | 52.376.310 | Coincide |
+| Cupones prorrateados (BDT) | 26.467.393,50 | Coincide al centavo |
+| Envío e impuesto prorrateados (BDT) | 31.949.820,00 y 53.127.057,10 | Coinciden al centavo |
 | Suma de `monto_neto` (BDT) | 1.147.618.023,60 | Coincide con `orders.total_amount` |
-| Pedidos de delivery | 550.264 | Coincide con `orders.order_type` |
+| Filas en `AUDITORIA_CUADRE_PEDIDOS` | 0 | Sin pedidos descuadrados |
+| COGS total (BDT) | 524.455.543,10 | Coincide con la base financiera auditada |
+| Margen bruto post-cupón (BDT) | 538.085.603,40 (50,64 % de ventas netas) | Coincide |
+| Pedidos de delivery / sin repartidor | 550.264 / 19 | Coinciden; clave −1 asignada |
+| Pedidos con método "Sin pago" | 50 | Coincide |
 | Líneas con calificación | 748.743 | Coincide con `reviews` aprobadas |
-| Pedidos con método "Sin pago" | 50 | Coincide con pagos no exitosos |
-| Pedidos de delivery sin repartidor | 19 | Clave foránea −1 asignada |
-| Filas en `DIM_METODO_PAGO` | 7 | 6 métodos + miembro comodín |
-| Miembros comodín (−1) en las dimensiones | 4 | Cliente, zona, repartidor y método |
-| Filas en `AUDITORIA_CUADRE_PEDIDOS` | 0 | Sin diferencias de cuadre |
+| Pedidos con cupón | 386.527 | Coincide |
+| Panel diario (`v_panel_diario`) | 19.200 filas, 160 días completos | Coincide |
 
-*Fuente: Elaboración propia. Los valores esperados se calcularon con los archivos de origen; la auditoría de cuadre se ejecuta sobre las 1.000.000 de órdenes.*
+*Fuente: Elaboración propia con los resultados de `Controles_DW.sql` y `Validacion_Costos_DW.sql` (03/12/2026).*
 
-## 2.7 Limitaciones y Alcance del Modelo Dimensional
+## 2.6 Limitaciones y Decisiones Pendientes
 
-El decálogo no incluye el costo de los insumos dentro del esquema dimensional, ya que `product_ingredients` e `ingredients` residen en el sistema transaccional. Para resolver el cálculo de rentabilidad sin alterar las 16 tablas ni el esquema en estrella del Data Warehouse, en la **Etapa 1 financiera** se auditaron los 45 insumos y 20 recetas (incorporando 12 % de merma en frutas/verduras frescas y empaque mayorista de 7/12 BDT), consolidando los costos oficiales en `base_oficial/` (`construir_base_oficial.py`) sobre las ventas reales verificadas por el DW.
+Las limitaciones de la versión anterior (falta de costos, grano solo mensual y reglas de cupones fuera del Data Warehouse) quedaron resueltas. Persisten las siguientes:
 
-El tiempo tiene grano mensual en `DIM_TIEMPO`, por lo que los análisis diarios y por hora del Capítulo III consultan directamente las tablas transaccionales del TPS. El cupón se guarda como atributo degenerado en `FACT_VENTAS`, de modo que monto mínimo, vigencia y cupos se verifican desde `coupons` y `orders`. Con estas definiciones, `FACT_VENTAS` conserva 0 descuadres contables y sirve como fuente consolidada del análisis posterior.
+- **Fecha diaria como atributo degenerado.** `DIM_TIEMPO` mantiene grano mensual y la fecha y hora diarias se guardan en el hecho. Una dimensión de fecha diaria (con día de la semana y feriados) sería más fiel al modelo de Kimball.
+- **Cupón sin clave foránea física.** `DIM_CUPON` se relaciona con el hecho por código y se recrea en cada carga, porque copia todas las columnas de `coupons`.
+- **Costos estáticos.** `DIM_PRODUCTO` guarda un único COGS por producto (tipo 1), sin historia ni estacionalidad de precios de insumos; los escenarios de $S_1$ usan los costos auditados de $S_0$.
+- **Costos variables fuera del modelo.** El costo de reparto y las comisiones de los medios de pago no están en el Data Warehouse; se evalúan en la Fase 4.
+- **Versión del paquete.** El paquete tiene destino SSIS 2017 porque la herramienta disponible no ofrece 2014; se ejecuta desde Visual Studio y no se despliega en el catálogo del servidor 2014.
 
 ---
 
@@ -393,7 +410,7 @@ Este capítulo desarrolla el tercer objetivo específico (OE3) y corresponde a l
 
 ## 3.1 Datos y Método
 
-El análisis se realizó en R sobre las 1.000.000 de órdenes y 2.498.660 líneas de pedido del dataset original de 162 días (del 11 de enero al 21 de junio de 2026; thesohanur, s. f.). Antes de analizar se comprobó que los datos cuadran: las identidades contables de cada orden (subtotal, descuentos y total) se cumplen en el 100 % de los registros y no hay líneas sin orden. Las pruebas paramétricas y no paramétricas usan un nivel de significancia α = 0,05 (Montgomery & Runger, 2020; Siegel & Castellan, 1988). Como con un millón de órdenes casi cualquier diferencia resulta significativa, cada prueba se acompaña de un tamaño de efecto —*V* de Cramér para asociación categórica (Agresti, 2018; Cramér, 1946), η² para varianza explicada y *d* de Cohen para diferencias estandarizadas de medias (Cohen, 1988)— priorizando la relevancia práctica. Los análisis diarios se realizan sobre la serie completa de 160 días completos, excluyendo el primer y el último día por estar incompletos.
+El análisis se realizó en R sobre las 1.000.000 de órdenes y 2.498.660 líneas de pedido del dataset original de 162 fechas (del 11 de enero al 21 de junio de 2026; thesohanur, s. f.). Antes de analizar se comprobó que los datos cuadran: las identidades contables de cada orden (subtotal, descuentos y total) se cumplen en el 100 % de los registros y no hay líneas sin orden. Las pruebas paramétricas y no paramétricas usan un nivel de significancia α = 0,05 (Montgomery & Runger, 2020; Siegel & Castellan, 1988). Como con un millón de órdenes casi cualquier diferencia resulta significativa, cada prueba se acompaña de un tamaño de efecto —*V* de Cramér para asociación categórica (Agresti, 2018; Cramér, 1946), η² para varianza explicada y *d* de Cohen para diferencias estandarizadas de medias (Cohen, 1988)— priorizando la relevancia práctica. Los análisis diarios se realizan sobre la serie completa de 160 días completos, excluyendo el primer y el último día por estar incompletos.
 
 La Tabla 11 define los indicadores clave que se recalculan al cierre de cada fase, armonizados con la auditoría de costos Etapa 1 (COGS real con merma y empaque; margen bruto global medido después de cupones sobre ventas netas: 50,64 %, equivalente a 49,41 % sobre subtotal neto).
 
@@ -402,7 +419,7 @@ La Tabla 11 define los indicadores clave que se recalculan al cierre de cada fas
 | KPI | Fórmula | Línea base | Meta | Verificación |
 | :--- | :--- | :--- | :--- | :--- |
 | Costo de descuentos | (Descuentos de línea + descuentos por cupón) ÷ subtotal neto × 100 | 7,24 % | 5 % o menos | Fases 4 y 5 |
-| Margen bruto global (post-cupón) | (Ventas netas − COGS real auditado) ÷ ventas netas × 100 | 50,64 % *(49,41 % s/ subtotal)* | 51,75 % o más *(piso 50,50 % s/ subtotal)* | Fases 4 y 5 |
+| Margen bruto global (post-cupón) | (Ventas netas − COGS real auditado) ÷ ventas netas × 100 | 50,64 % *(49,41 % s/ subtotal)* | 51,75 % o más s/ ventas netas | Fases 4 y 5 |
 | Alineación descuento–margen | Correlación de Pearson entre la tasa de descuento y el margen a precio de lista de los 20 productos | −0,19 *(base R)* / +0,0045 *(auditado)* | Positiva (mayor que 0) | Fases 3 y 5 |
 
 *Fuente: Elaboración propia. Subtotal neto: ventas después del descuento de línea.*
@@ -515,7 +532,7 @@ Los resultados respaldan el problema planteado y precisan dónde actuar. Primero
 
 Con esto quedan verificadas las líneas base del Capítulo I (costo de descuentos de 7,24 % y margen bruto post-cupón de 50,64 %) y se fija la del tercer KPI: la correlación descuento–margen parte sin alineación positiva, con meta *r* > 0. Conviene mantener una sola definición de los indicadores: el margen bruto es de 50,64 % en base post-cupón sobre ventas netas (49,41 % sobre subtotal neto y 51,84 % pre-cupón sobre subtotal neto), y el costo de descuentos es de 6,91 % si se mide sobre las ventas a precio de lista.
 
-Las conclusiones del análisis exploratorio tienen límites. Los datos son sintéticos y cubren una ventana continua de 162 días (enero a junio de 2026, ~5,5 meses), lo que no sustituye un historial anual completo ni de varios años, y la correlación simple usa solo 20 productos y tiene poca potencia. Además, las pruebas descriptivas por sí solas no miden la respuesta causal de la demanda ante cambios en el descuento; por ello, el **apartado 3.6** estima formalmente la elasticidad-precio y de descuentos mediante un modelo econométrico MCO sobre 19.440 observaciones de panel y calcula el umbral de caída de volumen de equilibrio (**9,40 %**), mientras que el **Capítulo IV (Fase 5)** resuelve el programa lineal de optimización (escenario E3) y certifica el cumplimiento del KPI 3 (*r* = +0,8958).
+Las conclusiones del análisis exploratorio tienen límites. Los datos son sintéticos y cubren una ventana continua de 162 fechas (enero a junio de 2026, ~5,5 meses), lo que no sustituye un historial anual completo ni de varios años, y la correlación simple usa solo 20 productos y tiene poca potencia. Además, las pruebas descriptivas por sí solas no miden la respuesta causal de la demanda ante cambios en el descuento; por ello, el **apartado 3.6** estima formalmente la elasticidad-precio y de descuentos mediante un modelo econométrico MCO sobre 19.440 observaciones de panel y calcula el umbral de caída de volumen de equilibrio (**9,40 % en E2; ≈8,12 % en E3**), mientras que el **Capítulo IV (Fase 5)** resuelve el programa lineal de optimización (escenario E3) y certifica el cumplimiento del KPI 3 (*r* = +0,8958).
 
 ## 3.6 Modelización Empresarial
 
@@ -539,7 +556,7 @@ Cada variable se define así:
 
 La forma logarítmica en precio y cantidad hace que β<sub>1</sub> se lea directamente como elasticidad; las variables en niveles se interpretan como cambios porcentuales aproximados en la cantidad ante un punto porcentual adicional. La estimación sigue el tratamiento clásico del modelo lineal general (Gujarati & Porter, 2010) con matriz de covarianzas robusta a la heterocedasticidad HC1 (White, 1980).
 
-El panel tiene 19.440 observaciones y combina 20 productos, 3 sucursales y 2 canales en los 162 días de operación que registra la base transaccional, del 11 de enero al 21 de junio de 2026. Cada celda agrega las unidades del día, el precio efectivo medio, la tasa media de descuento y la intensidad media del cupón. Los escenarios se evalúan sobre el volumen del semestre base (S0) del Capítulo I, porque la elasticidad es adimensional y se aplica a esa base sin necesidad de reestimar el modelo.
+El panel tiene 19.440 observaciones y combina 20 productos, 3 sucursales y 2 canales en las 162 fechas que registra la base transaccional, del 11 de enero al 21 de junio de 2026; el panel conserva las 162 fechas para mantener el equilibrio, mientras que los análisis descriptivos diarios usan 160 días completos. Cada celda agrega las unidades del día, el precio efectivo medio, la tasa media de descuento y la intensidad media del cupón. Los escenarios se evalúan sobre el volumen del semestre base (S0) del Capítulo I, porque la elasticidad es adimensional y se aplica a esa base sin necesidad de reestimar el modelo.
 
 ### 3.6.2 Estimación y bondad de ajuste
 
@@ -613,7 +630,7 @@ Con esa regla, el costo de descuentos cae de 7,24 % a 2,02 % y el margen bruto d
 
 ### 3.6.6 Análisis de sensibilidad
 
-La ventaja de E2 no depende de que el volumen se mantenga exacto. La Tabla 19 y la Figura 6 muestran que E2 sigue por encima de E1 mientras la caída del volumen no supere **9,40 %**, equivalente a **469.332 unidades**.
+La ventaja de E2 no depende de que el volumen se mantenga exacto. La Tabla 19 y la Figura 6 muestran que E2 sigue por encima de E1 mientras la caída del volumen no supere **9,40 %**, equivalente a **469.332 unidades**. El umbral propio de E3 es **≈8,12 %**; por eso la caída esperada de 0,38 % queda muy por debajo en ambos escenarios.
 
 #### Tabla 19. Sensibilidad del margen de E2 a la caída del volumen
 
@@ -635,7 +652,7 @@ La ventaja de E2 no depende de que el volumen se mantenga exacto. La Tabla 19 y 
 
 *Fuente: Elaboración propia con los parámetros del modelo MCO y los totales de la Tabla 18.*
 
-Con la elasticidad estimada, retirar los descuentos eleva el precio efectivo medio 3,72 %, lo que reduce la cantidad en 0,3 % (0,0792 × 3,72 %). El umbral de 9,40 % es más de treinta veces esa caída, de modo que el riesgo de que E2 deje de ser superior a E1 es muy bajo.
+Con la elasticidad estimada, retirar los descuentos eleva el precio efectivo medio 3,72 %, lo que reduce la cantidad en 0,3 % (0,0792 × 3,72 %). El umbral de 9,40 % es más de treinta veces esa caída, de modo que el riesgo de que E2 deje de ser superior a E1 es muy bajo; en E3 el umbral de 8,12 % sigue siendo más de veinte veces la caída esperada.
 
 ### 3.6.7 Contraste con las orientaciones de la asignatura
 
@@ -648,14 +665,14 @@ Las cinco orientaciones de Modelización Empresarial I se contrastaron con los r
 | Si la elasticidad es baja en productos de alto margen, se pueden recortar descuentos sin perder volumen | β<sub>1</sub> = −0,0792 (p < 0,001). Blue Lagoon (68,72 % de margen auditado; 94,2 % en base original) recibe el mayor descuento (11,1 %); retirarlo reduciría sus ventas cerca de 1 %. | Confirmado |
 | Si delivery es significativo, diseñar promociones solo para ese canal | δ<sub>1</sub> = +0,2009 (p < 0,001): el domicilio vende 22,3 % más unidades que el salón. | Confirmado |
 | Si alguna sucursal es significativa, diferenciar promociones por local | γ<sub>2</sub> y γ<sub>3</sub> no significativas (p = 0,323 y p = 0,227). | No aplica |
-| Usar los parámetros estimados para simular escenarios con volumen constante | E1, E2 y E3 resueltos sobre la base auditada; E2 libera 55,80M BDT y E3 LP optimiza +47,57M BDT en margen (+35,20M en EBIT). | Completado |
+| Usar los parámetros estimados para simular escenarios con precios y carta constantes y evaluar la caída de volumen contra el umbral | E1, E2 y E3 resueltos sobre la base auditada; E2 libera 55,80M BDT y E3 LP optimiza +47,57M BDT en margen (+35,20M en EBIT). | Completado |
 | Reasignar la mezcla para elevar el margen bruto post-cupón de 50,64 % a ≥ 51,75 % | En la base auditada, E2 alcanza 53,10 % s/ VN (52,46 % s/ subtotal) y E3 LP alcanza 52,76 % s/ VN (51,96 % s/ subtotal; EBIT 26,76 %) solo mediante política de descuentos. | Completado |
 
 *Fuente: Elaboración propia con base en las orientaciones de Modelización Empresarial I y los resultados del modelo.*
 
 ### 3.6.8 Límites y cierre de la fase
 
-La modelización deja tres resultados firmes: la demanda es inelástica, los descuentos no mueven el volumen y las sucursales son homogéneas. También deja límites. El panel cubre 162 días de una base sintética, el modelo no incluye efectos fijos por producto ni elasticidades cruzadas, y la estimación agregada supone que el precio de un producto no afecta la demanda de otro. Esas restricciones no cambian la dirección de los coeficientes, pero acotan su precisión. El **Capítulo IV** resuelve formalmente el programa lineal (Escenario E3) y certifica el cierre cuantitativo de la Fase 5.
+La modelización deja tres resultados firmes: la demanda es inelástica, la caída esperada de volumen es baja (0,38 % en E3, bajo el umbral de 8,12 %) y las sucursales son homogéneas. También deja límites. El panel cubre 162 fechas de una base sintética (160 días completos para los análisis diarios), el modelo no incluye efectos fijos por producto ni elasticidades cruzadas, y la estimación agregada supone que el precio de un producto no afecta la demanda de otro. Esas restricciones no cambian la dirección de los coeficientes, pero acotan su precisión. El **Capítulo IV** resuelve formalmente el programa lineal (Escenario E3) y certifica el cierre cuantitativo de la Fase 5.
 
 ---
 
@@ -675,7 +692,7 @@ Con base en el margen unitario a precio de lista auditado, los 20 productos se c
 
 ## 4.2 Formulación Matemática del Modelo de Programación Lineal (Escenario E3)
 
-Manteniendo constantes el volumen de unidades por producto (Q<sub>i</sub><sup>0</sup>, total 4.995.377 unidades), los precios de lista (P<sub>i</sub>) y la composición de la carta comercial, el consumo de los 45 insumos y el COGS total (C<sup>0</sup> = 524.455.543,10 BDT) permanecen invariantes. Esto permite formular el problema como un modelo de **Programación Lineal (LP) puro de 21 variables** sin términos bilineales ni restricciones redundantes de inventario (Hillier & Lieberman, 2021; Taha, 2017):
+El modelo se resuelve a volumen constante como caso base: manteniendo el volumen de unidades por producto (Q<sub>i</sub><sup>0</sup>, total 4.995.377 unidades), los precios de lista (P<sub>i</sub>) y la composición de la carta comercial, el consumo de los 45 insumos y el COGS total (C<sup>0</sup> = 524.455.543,10 BDT) permanecen invariantes; la caída esperada de volumen se valida después contra el umbral de equilibrio. Esto permite formular el problema como un modelo de **Programación Lineal (LP) puro de 21 variables** sin términos bilineales ni restricciones redundantes de inventario (Hillier & Lieberman, 2021; Taha, 2017):
 
 - **Variables de decisión (21):** *d*<sub>i</sub> ≥ 0 (tasa de descuento de línea del producto *i* ∈ {1, …, 20}) y *K* ≥ 0 (presupuesto semestral asignado a cupones en BDT).
 - **Función objetivo (maximizar margen bruto post-cupón):**
@@ -684,7 +701,7 @@ Manteniendo constantes el volumen de unidades por producto (Q<sub>i</sub><sup>0<
 
 - **Restricciones lineales:**
   1. *Techo presupuestario promocional (≤ 5,00 % del subtotal neto):* 1,05 · Σ<sub>i=1..20</sub> (P<sub>i</sub> · Q<sub>i</sub><sup>0</sup>) · *d*<sub>i</sub> + *K* ≤ 0,05 · R<sup>0</sup>, donde R<sup>0</sup> = Σ P<sub>i</sub> · Q<sub>i</sub><sup>0</sup> = 1.141.384.850 BDT.
-  2. *Pisos de rentabilidad (S1):* *Z* ≥ 0,505 · Subtotal y *Z* ≥ 0,5175 · Ventas Netas (lo que con OPEX del 26 % asegura EBIT ≥ 25,00 %).
+  2. *Piso de rentabilidad (S1):* *Z* ≥ 0,5175 · Ventas Netas; se conserva *Z* ≥ 0,505 · Subtotal como cota de referencia de la formulación original. El EBIT resultante (26,76 %) se reporta, no se fija como meta independiente.
   3. *Cotas operativas por tramo (d<sub>i</sub><sup>mín</sup> ≤ d<sub>i</sub> ≤ d<sub>i</sub><sup>máx</sup>):* reglas por tramo de margen indicadas en el apartado 4.1.
   4. *Banda de cupones focalizados (K):* 0,015 · R<sup>0</sup> ≤ *K* ≤ 0,025 · R<sup>0</sup> (equivalente a entre 17,12M y 28,53M BDT).
 
@@ -707,7 +724,7 @@ La Tabla 21 compara el estado de resultados auditado (S0) frente a la solución 
 | Margen bruto pre-cupón | 564.552.997 | 602.778.789 | +38.225.792 | **53,47 %** s/ subtotal |
 | **Margen bruto post-cupón** | **538.085.603** | **585.658.016** | **+47.572.413** | **51,96 % s/ subt. · 52,76 % s/ VN** |
 | (−) OPEX base (26 % s/ VN) | −276.260.698 | −288.629.525 | −12.368.827 | −26,00 % s/ VN |
-| **EBIT (ganancia operativa neta)** | **261.824.905** | **297.028.491** | **+35.203.586** | **26,76 % s/ VN** *(meta ≥ 25,00 %)* |
+| **EBIT (ganancia operativa neta)** | **261.824.905** | **297.028.491** | **+35.203.586** | **26,76 % s/ VN** *(indicador reportado)* |
 
 *Fuente: Elaboración propia a partir de `estado_resultados_e3.csv` (`optimizacion_lp_e3.py`) y `base_oficial/`.*
 
@@ -744,7 +761,7 @@ A nivel de producto (Tabla 22), el optimizador elimina completamente el descuent
 
 La consistencia del escenario óptimo E3 se valida desde dos ángulos complementarios:
 
-1. **Riesgo volumétrico bajo la elasticidad-precio MCO:** En E3 el descuento total s/ subtotal neto baja de `7,24 %` a `2,77 %`, lo que equivale a un incremento del precio efectivo medio de la canasta de aproximadamente `+4,82 %`. Aplicando la elasticidad estimada en el apartado 3.6 (β<sub>1</sub> = −0,0792; *p* < 0,001), la contracción potencial de demanda sería de apenas **0,38 %** (4,82 % × 0,0792), más de 24 veces inferior al umbral crítico de equilibrio (`9,40 %` en E2), confirmando la validez del supuesto de volumen constante.
+1. **Riesgo volumétrico bajo la elasticidad-precio MCO:** En E3 el descuento total s/ subtotal neto baja de `7,24 %` a `2,77 %`, lo que equivale a un incremento del precio efectivo medio de la canasta de aproximadamente `+4,82 %`. Aplicando la elasticidad estimada en el apartado 3.6 (β<sub>1</sub> = −0,0792; *p* < 0,001), la contracción potencial de demanda sería de apenas **0,38 %** (4,82 % × 0,0792), más de veinte veces inferior al umbral crítico de equilibrio de E3 (`≈8,12 %`; `9,40 %` en E2), confirmando que la caída esperada no anula la mejora.
 2. **Validación estadística de alineación (KPI 3):** Al contrastar las tasas óptimas `d_opt_e3_pct` contra el margen a precio de lista de los 20 productos (`politica_descuentos_e3.csv`), la correlación lineal de **Pearson** pasa de *r* = +0,0045 (*p* = 0,9851) en S0 a ***r* = +0,8958 (*p* < 0,0001)**, y la correlación de rangos de **Spearman** pasa de ρ = +0,0742 (*p* = 0,7558) a **ρ = +0,8619 (*p* = 0,000001)**. Esto demuestra con significancia estadística estricta (α = 0,05) que E3 revierte la desalineación histórica y cumple la meta *r* > 0.
 
 #### Tabla 23. Verificación final de metas e hipótesis del proyecto (S0 vs. E3)
@@ -752,14 +769,14 @@ La consistencia del escenario óptimo E3 se valida desde dos ángulos complement
 | Indicador / Criterio | Línea Base S0 | Resultado Óptimo E3 | Meta S1 | Veredicto |
 | :--- | ---: | ---: | :--- | :--- |
 | Costo total de descuentos (% s/ subtotal) | 7,24 % | **2,77 %** | ≤ 5,00 % | **Cumplida (−4,47 pp)** |
-| Margen bruto post-cupón (% s/ subtotal) | 49,41 % | **51,96 %** | ≥ 50,50 % | **Cumplida (+2,55 pp)** |
+| Margen bruto post-cupón (% s/ subtotal, referencia) | 49,41 % | **51,96 %** | — *(referencia)* | **Referencia (+2,55 pp)** |
 | Margen bruto post-cupón (% s/ ventas netas) | 50,64 % | **52,76 %** | ≥ 51,75 % | **Cumplida (+2,12 pp)** |
-| EBIT (% s/ ventas netas, OPEX 26 %) | 24,64 % | **26,76 %** | ≥ 25,00 % | **Cumplida (+35,20M BDT)** |
+| EBIT (% s/ ventas netas, OPEX 26 %) | 24,64 % | **26,76 %** | — *(se reporta)* | **Reportado (+35,20M BDT)** |
 | Alineación descuento–margen (KPI 3) | *r* = +0,0045 (*p* = 0,9851) | ***r* = +0,8958** (*p* < 0,0001) | *r* > 0 | **Cumplida (ρ = +0,8619)** |
 
 *Fuente: Elaboración propia integrando `estado_resultados_e3.csv`, `politica_descuentos_e3.csv` y pruebas inferenciales sobre `base_oficial/`.*
 
-En síntesis, la evidencia empírica y la solución exacta del Escenario E3 permiten rechazar la hipótesis nula (*H*<sub>0</sub>) en favor de la hipótesis de investigación (*H*<sub>i</sub>): manteniendo constantes volumen, precios de lista y carta, la política optimizada satisface simultáneamente las restricciones de costo promocional (≤ 5,00 %), rentabilidad bruta (≥ 50,50 % s/ subtotal; ≥ 51,75 % s/ ventas netas) y utilidad operativa (EBIT ≥ 25,00 %). Quedan fuera de esta entrega las definiciones operativas de ejecución comercial y calendario promocional correspondientes al módulo de Marketing.
+En síntesis, la evidencia empírica y la solución exacta del Escenario E3 permiten rechazar la hipótesis nula (*H*<sub>0</sub>) en favor de la hipótesis de investigación (*H*<sub>i</sub>): manteniendo precios de lista y carta, con una caída esperada de volumen de 0,38 % muy por debajo del umbral de equilibrio de E3 (≈8,12 %), la política optimizada satisface las restricciones de costo promocional (≤ 5,00 %) y rentabilidad bruta (≥ 51,75 % s/ ventas netas), y reporta un EBIT de 26,76 %. Quedan fuera de esta entrega las definiciones operativas de ejecución comercial y calendario promocional correspondientes al módulo de Marketing.
 
 ---
 

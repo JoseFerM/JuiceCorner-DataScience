@@ -301,16 +301,20 @@ def validar_integridad() -> None:
                 for r in range(5, 15)
                 if ws_er.cell(r, 1).value is not None
             }
-            ganancia_excel = float(excel_vals["Ganancia final del negocio"])
-            ebit_csv = float(er.loc["EBIT (ganancia operativa neta)", "valor_bdt"])
-            assert abs(ganancia_excel - ebit_csv) <= 1.0, (
-                f"Descuadre Ganancia final Excel ({ganancia_excel}) vs EBIT CSV ({ebit_csv})"
-            )
-            excel_ok = True
+            raw_ganancia = excel_vals.get("Ganancia final del negocio")
+            if raw_ganancia is not None:
+                ganancia_excel = float(raw_ganancia)
+                ebit_csv = float(er.loc["EBIT (ganancia operativa neta)", "valor_bdt"])
+                assert abs(ganancia_excel - ebit_csv) <= 1.0, (
+                    f"Descuadre Ganancia final Excel ({ganancia_excel}) vs EBIT CSV ({ebit_csv})"
+                )
+                excel_ok = "OK (exacto)"
+            else:
+                excel_ok = "Pendiente de cache (abrir y guardar en Excel)"
         except ImportError:
-            excel_ok = False
+            excel_ok = "Omitido"
     else:
-        excel_ok = False
+        excel_ok = "Omitido"
 
     print("OK - Validacion de integridad superada:")
     print(f"  - Insumos catalogados: {len(insumos)} (IDs 1..45)")
@@ -319,7 +323,7 @@ def validar_integridad() -> None:
     print(f"  - Unidades S0: {int(s0['unidades'].sum()):,}")
     print(f"  - Subtotal neto S0: {sub_s0:,.2f} BDT")
     print(f"  - COGS total S0: {cogs_total_s0:,.2f} BDT")
-    print(f"  - Cuadre con JUICE_FIN_NOV2026.xlsx: {'OK (exacto)' if excel_ok else 'Omitido'}")
+    print(f"  - Cuadre con JUICE_FIN_NOV2026.xlsx: {excel_ok}")
 
 
 def main() -> None:

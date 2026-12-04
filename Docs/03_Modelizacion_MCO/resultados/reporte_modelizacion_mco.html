@@ -137,8 +137,8 @@
   </div>
   <div class="kpi green">
     <div class="value">9.40%</div>
-    <div class="label">Umbral de Equilibrio</div>
-    <div class="detail detail-green">Caída máx. tolerable en volumen</div>
+    <div class="label">Umbral de Equilibrio E2</div>
+    <div class="detail detail-green">Caída máx. tolerable · E3: 8.12%</div>
   </div>
 </div>
 
@@ -400,7 +400,7 @@
     <h2>🎯 Integración Lograda en Optimización (Fase 5 — E3)</h2>
     <div style="margin:8px 0; padding:12px; background:rgba(56,189,248,0.1); border-radius:8px;">
       <strong style="color:var(--accent)">1. Modelo LP de 21 variables resuelto</strong><br>
-      <span style="font-size:0.85rem">Max Z = Σ [Pᵢ(1 - dᵢ) - Cᵢ]·Qᵢ⁰ - K con volumen, precios de lista y carta constantes en <code>optimizacion_lp_e3.py</code>.</span>
+      <span style="font-size:0.85rem">Max Z = Σ [Pᵢ(1 - dᵢ) - Cᵢ]·Qᵢ⁰ - K con precios de lista y carta constantes y volumen base en <code>optimizacion_lp_e3.py</code>.</span>
     </div>
     <div style="margin:8px 0; padding:12px; background:rgba(56,189,248,0.1); border-radius:8px;">
       <strong style="color:var(--accent)">2. Reglas por tramo S₁ aplicadas</strong><br>
@@ -412,7 +412,7 @@
     </div>
     <div style="margin:8px 0; padding:12px; background:rgba(56,189,248,0.1); border-radius:8px;">
       <strong style="color:var(--accent)">4. Validación de sensibilidad con MCO</strong><br>
-      <span style="font-size:0.85rem">Bajo β₁ = -0.0792, el alza efectiva (~4.82%) implica apenas ~0.38% de caída potencial (umbral 9.40%).</span>
+      <span style="font-size:0.85rem">Bajo β₁ = -0.0792, el alza efectiva (~4.82%) implica ~0.38% de caída potencial, bajo el umbral E3 de 8.12% (E2: 9.40%).</span>
     </div>
   </div>
 </div>
@@ -451,14 +451,14 @@
         <td>Mantener política uniforme entre sucursales. No diferenciar por local.</td>
       </tr>
       <tr>
-        <td><strong>"Los parámetros estimados alimentan la simulación de escenarios (actual, moderado y agresivo) con volumen constante"</strong></td>
+        <td><strong>"Los parámetros estimados alimentan la simulación de escenarios (actual, moderado y agresivo) con volumen base y validación de caída contra el umbral"</strong></td>
         <td>3 escenarios construidos sobre COGS auditado Etapa 1: E1 (7.24%/49.41%), E2 (2.02%/52.46%, +55.80M BDT) y E3 LP óptimo (2.77% desc., 51.96% s/ subt., 52.76% s/ VN, +47.57M margen, EBIT 26.76%).</td>
         <td style="text-align:center"><span class="badge badge-ok" style="font-size:0.9rem">✅ COMPLETADO</span></td>
         <td><a href="propuesta_optimizacion_lp_e3.html" style="color:var(--accent)">Ver E3 LP resuelto</a></td>
       </tr>
       <tr>
         <td><strong>"Validar cómo reasignar la mezcla hacia ítems rentables para elevar el margen global"</strong></td>
-        <td>Tanto E2 (52.46%) como E3 LP óptimo (51.96% s/ subt. y 52.76% s/ VN con 26.76% EBIT) cumplen las metas S₁ manteniendo volumen, precios de lista y carta constantes.</td>
+        <td>Tanto E2 (52.46%) como E3 LP óptimo (51.96% s/ subt. y 52.76% s/ VN con 26.76% EBIT) cumplen las metas S₁ con precios de lista y carta constantes; la caída esperada de E3 (0.38%) queda bajo su umbral de 8.12%.</td>
         <td style="text-align:center"><span class="badge badge-ok" style="font-size:0.9rem">✅ COMPLETADO</span></td>
         <td>Ejecutar política en <code>optimizacion_lp_e3.py</code></td>
       </tr>
@@ -472,7 +472,7 @@
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.08); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
       <strong style="color:var(--green)">R1. Recortar o eliminar descuentos en Tramo 3 (≥ 60 %)</strong><br>
-      <span style="font-size:0.85rem">Pure Mango (71.2% margen, 11.1% desc), Blue Lagoon (68.7%, 11.1%) y Orange Citrus (60.2%, 10.0%). La elasticidad β₁=-0.079 garantiza que la demanda no caerá. <strong>Ahorro de línea: hasta 15.0M BDT/semestre (10.0M en E2).</strong></span>
+      <span style="font-size:0.85rem">Pure Mango (71.2% margen, 11.1% desc), Blue Lagoon (68.7%, 11.1%) y Orange Citrus (60.2%, 10.0%). La elasticidad β₁=-0.079 implica una caída esperada de 0.38%, bajo el umbral E3 de 8.12%. <strong>Ahorro de línea: hasta 15.0M BDT/semestre (10.0M en E2).</strong></span>
     </div>
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.08); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
@@ -482,7 +482,7 @@
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.08); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
       <strong style="color:var(--green)">R3. Restringir cupones al 20% de órdenes (vs 38.65% actual)</strong><br>
-      <span style="font-size:0.85rem">β₃ = -0.011 demuestra que los cupones no estimulan demanda incremental. Reducir penetración de 38.65% a 20% ahorra ~13M BDT sin impacto en ventas.</span>
+      <span style="font-size:0.85rem">β₃ = -0.011 demuestra que los cupones no estimulan demanda incremental. Reducir penetración de 38.65% a 20% ahorra ~13M BDT; validar la caída esperada contra el umbral E3 de 8.12%.</span>
     </div>
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.08); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
@@ -511,8 +511,8 @@
       <strong style="color:var(--accent)">Paso 2: Restricciones lineales S₁ aplicadas</strong><br>
       <span style="font-size:0.85rem; font-family:monospace">
         1.05·Σᵢ Pᵢ·Qᵢ⁰·dᵢ + K ≤ 0.05 × Σᵢ Pᵢ·Qᵢ⁰ &nbsp; (desc ≤ 5.00% subt.)<br>
-        Z ≥ 0.505 × Subt. y Z ≥ 0.5175 × VN &nbsp; (EBIT ≥ 25.00%)<br>
-        Qᵢ⁰ = 4,995,377 u. constantes · cotas S₁ por tramo (0%, 0–5%, 4–12%)<br>
+        Z ≥ 0.5175 × Ventas netas (piso oficial) y Z ≥ 0.505 × Subt. (referencia) &nbsp; (EBIT 26.76% reportado)<br>
+        Qᵢ⁰ = 4,995,377 u. base · cotas S₁ por tramo (0%, 0–5%, 4–12%); caída validada contra umbral E3<br>
         0.015·R⁰ ≤ K ≤ 0.025·R⁰ &nbsp; (banda de cupones focalizados)
       </span>
     </div>
@@ -524,7 +524,7 @@
     
     <div style="margin:10px 0; padding:14px; background:rgba(56,189,248,0.08); border-left:3px solid var(--accent); border-radius:0 8px 8px 0;">
       <strong style="color:var(--accent)">Paso 4: Validado con análisis de sensibilidad</strong><br>
-      <span style="font-size:0.85rem">Bajo β₁ = -0.0792, la caída estimada en E3 es ~0.38% (muy inferior al umbral 9.40%) y la alineación sube a r = +0.8958.</span>
+      <span style="font-size:0.85rem">Bajo β₁ = -0.0792, la caída estimada en E3 es ~0.38% (muy inferior al umbral E3 de 8.12%; E2: 9.40%) y la alineación sube a r = +0.8958.</span>
     </div>
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.1); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">

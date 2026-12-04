@@ -57,9 +57,9 @@
       <div class="sub">S₀: 7.24% → Meta &le; 5.00%</div>
     </div>
     <div class="kpi">
-      <div class="label">Margen Bruto Post-Cupón (s/ Subt.)</div>
+      <div class="label">Margen Bruto Post-Cupón (s/ Subt., referencia)</div>
       <div class="val">51.96%</div>
-      <div class="sub">S₀: 49.41% → Meta &ge; 50.50%</div>
+      <div class="sub">S₀: 49.41% → Referencia</div>
     </div>
     <div class="kpi">
       <div class="label">Margen Bruto Post-Cupón (s/ VN)</div>
@@ -69,17 +69,17 @@
     <div class="kpi">
       <div class="label">EBIT (Ganancia Final s/ VN)</div>
       <div class="val">26.76%</div>
-      <div class="sub">S₀: 24.64% (297.03M BDT) → Meta &ge; 25.00%</div>
+      <div class="sub">S₀: 24.64% → 297.03M BDT (reportado)</div>
     </div>
   </div>
 
   <div class="card">
     <h2>1. Coherencia con el Objetivo General y Justificante de Simplicidad</h2>
     <div class="goal-box">
-      <strong>Objetivo General del Proyecto:</strong> Diseñar una política de descuentos para los 20 productos de Juice Corner BD que reduzca los descuentos del <strong>7,24 % al 5 % o menos</strong> del subtotal neto y aumente el margen global, <strong>manteniendo constante el volumen de unidades vendidas, los precios de lista y la composición de la carta</strong>.
+      <strong>Objetivo General del Proyecto:</strong> Diseñar una política de descuentos para los 20 productos de Juice Corner BD que reduzca los descuentos del <strong>7,24 % al 5 % o menos</strong> del subtotal neto y eleve el margen bruto post-cupón al <strong>51,75 % o más de las ventas netas</strong>, manteniendo los precios de lista y la composición de la carta y con una caída de volumen inferior al umbral de equilibrio.
     </div>
     <ul>
-      <li><strong>Por qué es un LP puro y simple (solo 21 variables):</strong> Como el volumen por producto <code>Qᵢ⁰</code>, los precios de lista <code>Pᵢ</code> y el costo unitario <code>Cᵢ</code> se mantienen constantes, las únicas incógnitas son las <strong>20 tasas de descuento de línea (<code>d₁...d₂₀</code>)</strong> y el <strong>presupuesto de cupones (<code>K</code>)</strong>. No hay términos bilineales (<code>dᵢ &middot; qᵢ</code>) ni hace falta modelar 45 ecuaciones de ingredientes porque el consumo de insumos es idéntico al de S₀.</li>
+      <li><strong>Por qué es un LP puro y simple (solo 21 variables):</strong> Como el volumen por producto <code>Qᵢ⁰</code> se fija como caso base, y los precios de lista <code>Pᵢ</code> y el costo unitario <code>Cᵢ</code> se mantienen constantes, las únicas incógnitas son las <strong>20 tasas de descuento de línea (<code>d₁...d₂₀</code>)</strong> y el <strong>presupuesto de cupones (<code>K</code>)</strong>. No hay términos bilineales (<code>dᵢ &middot; qᵢ</code>) ni hace falta modelar 45 ecuaciones de ingredientes porque el consumo de insumos es idéntico al de S₀; la caída de volumen se valida después contra el umbral de equilibrio.</li>
       <li><strong>Reglas comerciales claras por tramo S₁ (<code>06_parametros_optimizacion_lp.csv</code>):</strong>
         <ul>
           <li><code>EXCLUIR_PROMO</code> (margen &lt; 45 %, 3 ítems): <strong>0 %</strong> fijo (cero subsidio a productos poco rentables).</li>
@@ -107,8 +107,9 @@
     <div class="math-box">
       1) Tope de descuento total &le; 5.00% s/ subtotal neto:<br>
          &nbsp;&nbsp; 1.05 &middot; &Sigma;ᵢ (Pᵢ&middot;Qᵢ⁰)&middot;dᵢ + K &le; 0.05 &middot; &Sigma;ᵢ (Pᵢ&middot;Qᵢ⁰)<br><br>
-      2) Piso de margen bruto post-cupón &ge; 50.50% s/ subtotal (&ge; 51.75% s/ VN) y EBIT &ge; 25%:<br>
-         &nbsp;&nbsp; Z &ge; 0.505 &middot; &Sigma;ᵢ Pᵢ&middot;Qᵢ⁰&middot;(1 - dᵢ) &nbsp;&nbsp; y &nbsp;&nbsp; Z &ge; 0.5175 &middot; [&Sigma;ᵢ Pᵢ&middot;Qᵢ⁰&middot;(1 - dᵢ) - K]<br><br>
+      2) Piso oficial de margen bruto post-cupón &ge; 51.75% s/ ventas netas:<br>
+         &nbsp;&nbsp; Z &ge; 0.5175 &middot; [&Sigma;ᵢ Pᵢ&middot;Qᵢ⁰&middot;(1 - dᵢ) - K]<br>
+         &nbsp;&nbsp; <span style="color:#94a3b8">Se conserva Z &ge; 0.505 &middot; &Sigma;ᵢ Pᵢ&middot;Qᵢ⁰&middot;(1 - dᵢ) como cota de referencia. El EBIT resultante se reporta.</span><br><br>
       3) Cotas por tramo S₁ (20 productos):<br>
          &nbsp;&nbsp; dᵢ<sup>min</sup> &le; dᵢ &le; dᵢ<sup>max</sup> &nbsp;&nbsp; &forall; i &isin; {1,...,20}<br><br>
       4) Banda de cupones focalizados:<br>
@@ -137,14 +138,14 @@
         <tr><td>Ventas Netas (Post-Cupón)</td><td class="num">1,062.54M</td><td class="num">1,110.11M</td><td class="num pos">+47.57M</td><td class="num">—</td></tr>
         <tr><td>(-) COGS Real Auditado</td><td class="num">524.46M</td><td class="num">524.46M</td><td class="num">0.00M (vol. constante)</td><td class="num">—</td></tr>
         <tr><td><strong>Margen Bruto Post-Cupón</strong></td><td class="num">538.09M</td><td class="num pos"><strong>585.66M</strong></td><td class="num pos">+47.57M</td><td class="num">—</td></tr>
-        <tr><td><strong>% Margen s/ Subtotal Neto</strong></td><td class="num neg">49.41%</td><td class="num pos"><strong>51.96%</strong></td><td class="num pos">+2.55 pp</td><td class="num">&ge; 50.50%</td></tr>
+        <tr><td><strong>% Margen s/ Subtotal Neto (referencia)</strong></td><td class="num neg">49.41%</td><td class="num pos"><strong>51.96%</strong></td><td class="num pos">+2.55 pp</td><td class="num">Referencia</td></tr>
         <tr><td><strong>% Margen s/ Ventas Netas</strong></td><td class="num neg">50.64%</td><td class="num pos"><strong>52.76%</strong></td><td class="num pos">+2.12 pp</td><td class="num">&ge; 51.75%</td></tr>
         <tr><td>(-) OPEX (26% Ventas Netas)</td><td class="num">276.26M</td><td class="num">288.63M</td><td class="num">+12.37M</td><td class="num">26.00%</td></tr>
-        <tr><td><strong>EBIT (Ganancia Final)</strong></td><td class="num">261.82M (24.64%)</td><td class="num pos"><strong>297.03M (26.76%)</strong></td><td class="num pos">+35.20M</td><td class="num">&ge; 25.00%</td></tr>
+        <tr><td><strong>EBIT (Ganancia Final)</strong></td><td class="num">261.82M (24.64%)</td><td class="num pos"><strong>297.03M (26.76%)</strong></td><td class="num pos">+35.20M</td><td class="num">Reportado</td></tr>
       </tbody>
     </table>
     <div class="warn-box">
-      <strong>Validación con elasticidad MCO (&beta;₁ = -0,0792):</strong> La reducción de descuentos de 7,24 % a 2,77 % implica una variación de precio efectivo de ~4,82 %, lo que bajo elasticidad -0,0792 representa una caída potencial de volumen de apenas <strong>~0,38 %</strong> (muy por debajo del umbral de equilibrio de 9,40 %).
+      <strong>Validación con elasticidad MCO (&beta;₁ = -0,0792):</strong> La reducción de descuentos de 7,24 % a 2,77 % implica una variación de precio efectivo de ~4,82 %, lo que bajo elasticidad -0,0792 representa una caída potencial de volumen de apenas <strong>~0,38 %</strong>, muy por debajo del umbral de equilibrio de E3 (≈8,12 %; 9,40 % en E2).
     </div>
   </div>
 
