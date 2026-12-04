@@ -228,9 +228,8 @@ def construir_resumen_json(lp_df: pd.DataFrame) -> None:
         },
         "metas_s1": {
             "descuento_total_max_pct_subtotal": 5.00,
-            "margen_bruto_post_cupon_min_pct_subtotal": 50.50,
             "margen_bruto_post_cupon_min_pct_ventas_netas": 51.75,
-            "ebit_min_pct_ventas_netas": 25.00,
+            "ganancia_final_reportada_no_meta": True,
             "productos_bajo_45pct_en_promo": 0,
         },
         "excel_financiero_oficial": {

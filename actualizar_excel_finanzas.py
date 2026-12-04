@@ -86,9 +86,9 @@ for r in range(2, 22):
     }
 
 headers = [
-    "id", "category_id", "name", "description", "costo (COGS BDT)", "price (lista BDT)",
+    "id", "category_id", "name", "description", "Costo de ingredientes (unitario)", "Precio de carta",
     "discounted_price (efectivo BDT)", "margen_lista_%", "margen_efectivo_%", "tramo",
-    "unidades_vendidas", "subtotal_neto_bdt", "costo_total_bdt", "margen_bruto_bdt",
+    "unidades_vendidas", "subtotal_neto_bdt", "Costo de ingredientes (total)", "margen_bruto_bdt",
     "participacion_unidades_%", "participacion_margen_%", "descuento_linea_bdt",
 ]
 for c, h in enumerate(headers, start=1):
@@ -161,18 +161,18 @@ for col, w in {
     ws.column_dimensions[col].width = w
 
 # -----------------------------------------------------------------------------
-# 2. OPEX (filas 22-27)
+# 2. Gastos fijos y operativos (filas 22-27)
 # -----------------------------------------------------------------------------
-section(ws, 22, 3, 5, "OPEX (Opcion A) sobre ventas netas")
+section(ws, 22, 3, 5, "Gastos fijos y operativos sobre ventas netas")
 
-opex_rows = [
+gastos_rows = [
     (23, 16, "sueldos y costo de produccion"),
     (24, 2, "publicidad"),
     (25, 2, "depreciaciones"),
     (26, 6, "alquiler / servicios / operacion (consolidado)"),
 ]
-for r, pct, label in opex_rows:
-    ws.cell(row=r, column=2, value="OPEX" if r == 23 else None)
+for r, pct, label in gastos_rows:
+    ws.cell(row=r, column=2, value="Gastos fijos y operativos" if r == 23 else None)
     ws.cell(row=r, column=3, value=pct)
     ws.cell(row=r, column=4, value=label)
     ws.cell(row=r, column=3).number_format = '0"%"'
@@ -184,7 +184,7 @@ for r, pct, label in opex_rows:
 
 ws.cell(row=27, column=2, value="Total")
 ws.cell(row=27, column=3, value="=SUM(C23:C26)")
-ws.cell(row=27, column=4, value='="OPEX total Opcion A ("&C27&"% de ventas netas)"')
+ws.cell(row=27, column=4, value='="Gastos fijos y operativos ("&C27&"% de ventas netas)"')
 ws.cell(row=27, column=5, value='=C23&"% + "&C24&"% + "&C25&"% + "&C26&"%"')
 for c in range(2, 6):
     cell = ws.cell(row=27, column=c)
@@ -197,7 +197,7 @@ ws.cell(row=27, column=3).number_format = '0"%"'
 # -----------------------------------------------------------------------------
 # 3. Indicadores (filas 28-36)
 # -----------------------------------------------------------------------------
-for c, h in enumerate(["Indicador", "Formula / lectura", "Valor S0", "Meta S1"], start=3):
+for c, h in enumerate(["Indicador", "Formula / lectura", "Valor (Situación actual)", "Meta"], start=3):
     cell = ws.cell(row=28, column=c, value=h)
     cell.font = HEADER_FONT
     cell.fill = HEADER_FILL
@@ -205,14 +205,14 @@ for c, h in enumerate(["Indicador", "Formula / lectura", "Valor S0", "Meta S1"],
     cell.border = BORDER
 
 indicadores = [
-    (29, "Costo variable unitario promedio", "COGS total / unidades vendidas", "=SUM(M2:M21)/SUM(K2:K21)", FMT_BDT, "<= 105,00 BDT"),
-    (30, "Margen bruto unitario (post-cupon)", "Margen bruto post-cupon / unidades vendidas", "=Estado_Resultados!B11/SUM(K2:K21)", FMT_BDT, ">= 110,00 BDT"),
-    (31, "Margen bruto post-cupon (% subtotal neto)", "Margen bruto post-cupon / subtotal neto", "=Estado_Resultados!C11", FMT_PCT, ">= 50,50%"),
-    (32, "Costo porcentual (COGS / ventas netas)", "COGS total / ventas netas", "=-Estado_Resultados!B10/Estado_Resultados!B9", FMT_PCT, "<= 48,50%"),
-    (33, "Margen bruto total (post-cupon)", "Ventas netas - COGS total", "=Estado_Resultados!B11", FMT_BDT0, ">= 550 M BDT"),
-    (34, "Punto de equilibrio (BDT)", "OPEX / margen de contribucion post-cupon", "=Estado_Resultados!B14", FMT_BDT0, "<= 50,5% ventas (<= 2,51M uds)"),
-    (35, "Utilidad operativa (EBIT)", "Margen bruto post-cupon - OPEX", "=Estado_Resultados!B13", FMT_BDT0, ">= 265 M BDT"),
-    (36, "EBIT % de ventas netas", "EBIT / ventas netas", "=Estado_Resultados!D13", FMT_PCT, ">= 25,00%"),
+    (29, "Costo variable unitario promedio", "Costo de ingredientes (total) / unidades vendidas", "=SUM(M2:M21)/SUM(K2:K21)", FMT_BDT, "<= 105,00 BDT"),
+    (30, "Margen unitario", "(Ventas netas - Costo de ingredientes) / unidades vendidas", "=(Estado_Resultados!B9+Estado_Resultados!B10)/SUM(K2:K21)", FMT_BDT, ">= 110,00 BDT"),
+    (31, "Margen (% ventas netas)", "(Ventas netas - Costo de ingredientes) / ventas netas", "=(Estado_Resultados!B9+Estado_Resultados!B10)/Estado_Resultados!B9", FMT_PCT, ">= 51,75%"),
+    (32, "Costo porcentual (Costo de ingredientes / ventas netas)", "Costo de ingredientes (total) / ventas netas", "=-Estado_Resultados!B10/Estado_Resultados!B9", FMT_PCT, "<= 48,50%"),
+    (33, "Margen total", "Ventas netas - Costo de ingredientes (total)", "=Estado_Resultados!B9+Estado_Resultados!B10", FMT_BDT0, ">= 550 M BDT"),
+    (34, "Punto de equilibrio (BDT)", "Gastos fijos y operativos / margen de contribucion", "=Estado_Resultados!B13", FMT_BDT0, "<= 50,5% ventas (<= 2,51M uds)"),
+    (35, "Ganancia final del negocio", "Margen total - Gastos fijos y operativos", "=Estado_Resultados!B12", FMT_BDT0, "Se reporta (no es meta)"),
+    (36, "Ganancia final del negocio (% de ventas netas)", "Ganancia final del negocio / ventas netas", "=Estado_Resultados!D12", FMT_PCT, "Se reporta (no es meta)"),
 ]
 for r, label, formula_txt, value_formula, fmt, target in indicadores:
     ws.cell(row=r, column=3, value=label)
@@ -291,7 +291,7 @@ if "Estado_Resultados" in wb.sheetnames:
     del wb["Estado_Resultados"]
 ws_er = wb.create_sheet("Estado_Resultados")
 
-ws_er["A1"] = "JUICE CORNER BD - ESTADO DE RESULTADOS S0 (BDT)"
+ws_er["A1"] = "JUICE CORNER BD - ESTADO DE RESULTADOS (Situación actual, BDT)"
 ws_er["A1"].font = TITLE_FONT
 ws_er.merge_cells("A1:D1")
 ws_er["A2"] = "Base: 4.995.377 unidades | Subtotal neto 1.089.008.540 BDT | Cupones 26.467.393,50 BDT"
@@ -307,16 +307,15 @@ for c, h in enumerate(["Concepto", "BDT", "% subtotal neto", "% ventas netas"], 
 
 er_rows = [
     (5, "Ventas brutas a precio de lista", "=B7-B6", "=B5/$B$7", None),
-    (6, "(-) Descuentos de linea", "=-SUM(products!Q2:Q21)", "=B6/$B$7", None),
+    (6, "(-) Rebajas en productos", "=-SUM(products!Q2:Q21)", "=B6/$B$7", None),
     (7, "Subtotal neto (base S0)", "=SUM(products!L2:L21)", "=B7/$B$7", None),
     (8, "(-) Cupones", -26467393.50, "=B8/$B$7", None),
     (9, "Ventas netas", "=B7+B8", "=B9/$B$7", "=B9/$B$9"),
-    (10, "(-) COGS real auditado", "=-SUM(products!M2:M21)", "=B10/$B$7", None),
-    (11, "Margen bruto post-cupon", "=B9+B10", "=B11/$B$7", "=B11/$B$9"),
-    (12, '="(-) OPEX Opcion A ("&products!C27&"%)"', "=-B9*(products!C27/100)", None, "=B12/$B$9"),
-    (13, "EBIT (ganancia operativa neta)", "=B11+B12", None, "=B13/$B$9"),
-    (14, "Punto de equilibrio (BDT)", "=-B12/(B11/B9)", None, None),
-    (15, "Punto de equilibrio (unidades)", "=B14/(B9/SUM(products!K2:K21))", None, None),
+    (10, "(-) Costo de ingredientes (total)", "=-SUM(products!M2:M21)", "=B10/$B$7", None),
+    (11, '="(-) Gastos fijos y operativos ("&products!C27&"%)"', "=-B9*(products!C27/100)", None, "=B11/$B$9"),
+    (12, "Ganancia final del negocio", "=B9+B10+B11", None, "=B12/$B$9"),
+    (13, "Punto de equilibrio (BDT)", "=-B11/((B9+B10)/B9)", None, None),
+    (14, "Punto de equilibrio (unidades)", "=B13/(B9/SUM(products!K2:K21))", None, None),
 ]
 for r, label, bdt, pct_sub, pct_ven in er_rows:
     ws_er.cell(row=r, column=1, value=label)
@@ -333,7 +332,7 @@ for r, label, bdt, pct_sub, pct_ven in er_rows:
         ws_er.cell(row=r, column=3).number_format = FMT_PCT
     if pct_ven:
         ws_er.cell(row=r, column=4).number_format = FMT_PCT
-    if r in (11, 13):
+    if r == 12:
         for c in range(1, 5):
             ws_er.cell(row=r, column=c).font = BOLD
             ws_er.cell(row=r, column=c).fill = TOTAL_FILL
@@ -341,43 +340,18 @@ for r, label, bdt, pct_sub, pct_ven in er_rows:
         for c in range(1, 5):
             ws_er.cell(row=r, column=c).fill = PatternFill("solid", fgColor=VERDE_CLARO)
 
-section(ws_er, 17, 1, 4, "Sensibilidad del OPEX")
-for c, h in enumerate(["Escenario", "OPEX BDT", "EBIT BDT", "EBIT % ventas"], start=1):
-    cell = ws_er.cell(row=18, column=c, value=h)
-    cell.font = HEADER_FONT
-    cell.fill = HEADER_FILL
-    cell.alignment = CENTER
-    cell.border = BORDER
-for r, label, pct in [(19, "20% (Excel original)", 0.20), (20, "26% (base recomendada)", 0.26), (21, "28% (sensibilidad alta)", 0.28)]:
-    ws_er.cell(row=r, column=1, value=label)
-    ws_er.cell(row=r, column=2, value=f"=$B$9*{pct}")
-    ws_er.cell(row=r, column=3, value=f"=$B$11-B{r}")
-    ws_er.cell(row=r, column=4, value=f"=C{r}/$B$9")
-    for c in range(1, 5):
-        cell = ws_er.cell(row=r, column=c)
-        cell.font = NORMAL
-        cell.border = BORDER
-        cell.alignment = LEFT if c == 1 else RIGHT
-    ws_er.cell(row=r, column=2).number_format = FMT_BDT0
-    ws_er.cell(row=r, column=3).number_format = FMT_BDT0
-    ws_er.cell(row=r, column=4).number_format = FMT_PCT
-    if pct == 0.26:
-        for c in range(1, 5):
-            ws_er.cell(row=r, column=c).fill = TOTAL_FILL
-            ws_er.cell(row=r, column=c).font = BOLD
-
-section(ws_er, 23, 1, 4, "Meta S1 (mismo volumen, precios de lista y carta)")
-for c, h in enumerate(["KPI", "S0 observado", "Meta S1", "Regla"], start=1):
-    cell = ws_er.cell(row=24, column=c, value=h)
+section(ws_er, 16, 1, 4, "Meta (precios de carta y catalogo constantes)")
+for c, h in enumerate(["KPI", "Situación actual", "Meta", "Regla"], start=1):
+    cell = ws_er.cell(row=17, column=c, value=h)
     cell.font = HEADER_FONT
     cell.fill = HEADER_FILL
     cell.alignment = CENTER
     cell.border = BORDER
 metas = [
-    (25, "Costo total de descuentos / subtotal neto", "=-(B6+B8)/B7", "<= 5,00%", "Tope duro de politica"),
-    (26, "Margen bruto post-cupon / subtotal neto", "=B11/B7", ">= 50,50%", "Piso de rentabilidad"),
-    (27, "EBIT / ventas netas", "=D13", ">= 25,00%", "Piso operativo"),
-    (28, "Productos con margen de lista <45%", '=COUNTIF(products!H2:H21,"<"&0.45)', "0 en promocion", "Eliminar o reformular"),
+    (18, "Costo total de descuentos / subtotal neto", "=-(B6+B8)/B7", "<= 5,00%", "Tope duro de politica"),
+    (19, "Margen sobre ventas netas", "=(B9+B10)/B9", ">= 51,75%", "Meta oficial"),
+    (20, "Ganancia final del negocio / ventas netas", "=D12", "Se reporta", "Resultado reportado (no meta)"),
+    (21, "Productos con margen de lista <45%", '=COUNTIF(products!H2:H21,"<"&0.45)', "0 en promocion", "Eliminar o reformular"),
 ]
 for r, kpi, s0, s1, regla in metas:
     ws_er.cell(row=r, column=1, value=kpi)
@@ -389,14 +363,14 @@ for r, kpi, s0, s1, regla in metas:
         cell.font = NORMAL
         cell.border = BORDER
         cell.alignment = LEFT if c in (1, 3, 4) else RIGHT
-    if r in (25, 26, 27):
+    if r in (18, 19, 20):
         ws_er.cell(row=r, column=2).number_format = FMT_PCT
     else:
         ws_er.cell(row=r, column=2).number_format = FMT_BDT0
 
-ws_er["A30"] = "Nota: meta S1 calculada con OPEX 26% y el COGS auditado; el ahorro de descuentos se reinvierte en margen, no en volumen."
-ws_er["A30"].font = SMALL
-ws_er.merge_cells("A30:D30")
+ws_er["A23"] = "Nota: Meta calculada con Gastos fijos y operativos 26% y Costo de ingredientes auditado; la Ganancia final del negocio se reporta como resultado."
+ws_er["A23"].font = SMALL
+ws_er.merge_cells("A23:D23")
 
 for col, w in {"A": 45, "B": 18, "C": 18, "D": 18}.items():
     ws_er.column_dimensions[col].width = w
@@ -420,20 +394,18 @@ for c, h in enumerate(["Supuesto", "Valor", "Fuente / nota"], start=1):
     cell.border = BORDER
 
 supuestos = [
-    ("Periodo S0", "162 dias (11/01/2026 - 21/06/2026)", "Dataset transaccional", None),
+    ("Periodo (Situación actual)", "162 dias (11/01/2026 - 21/06/2026)", "Dataset transaccional", None),
     ("Unidades vendidas", "=SUM(products!K2:K21)", "resumen_productos_e1.csv", FMT_BDT0),
     ("Subtotal neto", "=Estado_Resultados!B7", "Ventas post-descuento de linea, antes de cupones", FMT_BDT),
-    ("Descuentos de linea", "=-Estado_Resultados!B6", "4,81% del subtotal neto", FMT_BDT),
+    ("Rebajas en productos", "=-Estado_Resultados!B6", "4,81% del subtotal neto", FMT_BDT),
     ("Cupones", "=-Estado_Resultados!B8", "2,43% del subtotal neto; suma exacta de orders.csv", FMT_BDT),
     ("Costo total de descuentos", "=-(Estado_Resultados!B6+Estado_Resultados!B8)", "7,24% del subtotal neto", FMT_BDT),
-    ("COGS real auditado", "=-Estado_Resultados!B10", "catalogo_insumos_dhaka_etapa1.csv + recetas", FMT_BDT),
-    ("Margen bruto pre-cupon", "=Estado_Resultados!B7+Estado_Resultados!B10", "51,84% del subtotal neto", FMT_BDT),
-    ("Margen bruto post-cupon", "=Estado_Resultados!B11", "49,41% del subtotal neto / 50,64% de ventas netas", FMT_BDT),
-    ("OPEX base", "=products!C27/100", "16% sueldos + 2% publicidad + 2% depreciacion + 6% alquiler/servicios", FMT_PCT),
-    ("EBIT", "=Estado_Resultados!B13", "24,64% de ventas netas", FMT_BDT),
-    ("Punto de equilibrio (BDT)", "=Estado_Resultados!B14", "OPEX / margen de contribucion post-cupon", FMT_BDT0),
-    ("Punto de equilibrio (unidades)", "=Estado_Resultados!B15", "Equilibrio BDT / precio neto promedio", FMT_BDT0),
-    ("Meta S1", "Descuentos <=5,00%; margen post-cupon >=50,50%; EBIT >=25,00%", "Volumen, precios de lista y carta constantes", None),
+    ("Costo de ingredientes (total)", "=-Estado_Resultados!B10", "catalogo_insumos_dhaka_etapa1.csv + recetas", FMT_BDT),
+    ("Gastos fijos y operativos", "=products!C27/100", "16% sueldos + 2% publicidad + 2% depreciacion + 6% alquiler/servicios", FMT_PCT),
+    ("Ganancia final del negocio", "=Estado_Resultados!B12", "24,64% de ventas netas", FMT_BDT),
+    ("Punto de equilibrio (BDT)", "=Estado_Resultados!B13", "Gastos fijos y operativos / margen de contribucion", FMT_BDT0),
+    ("Punto de equilibrio (unidades)", "=Estado_Resultados!B14", "Equilibrio BDT / precio neto promedio", FMT_BDT0),
+    ("Meta", "Descuentos <= 5,00% (subtotal neto); margen >= 51,75% (ventas netas); Ganancia final del negocio reportada", "Precios de carta y catalogo constantes; caida de volumen bajo el umbral", None),
     ("Blueberries", "950 BDT/kg", "Pulpa/pure B2B, no arandano fresco retail", None),
     ("Fuente de precios", "45 insumos auditados", "OC del dataset + Chaldal/Shwapno/Karwan Bazar/Chawkbazar", None),
 ]

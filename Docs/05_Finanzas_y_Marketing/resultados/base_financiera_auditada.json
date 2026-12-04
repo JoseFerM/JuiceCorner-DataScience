@@ -37,9 +37,8 @@
   },
   "metas_s1": {
     "descuento_total_max_pct_subtotal": 5.0,
-    "margen_bruto_post_cupon_min_pct_subtotal": 50.5,
     "margen_bruto_post_cupon_min_pct_ventas_netas": 51.75,
-    "ebit_min_pct_ventas_netas": 25.0,
+    "ganancia_final_reportada_no_meta": true,
     "productos_bajo_45pct_en_promo": 0
   },
   "excel_financiero_oficial": {
