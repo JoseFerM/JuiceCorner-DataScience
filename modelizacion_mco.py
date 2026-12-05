@@ -83,7 +83,7 @@ def cargar_desde_csv():
     # Sin el DW, el cupón se asigna a cada producto en proporción a su subtotal neto
     prod["cupones_asignados_bdt"] = 26467393.50 * prod.subtotal_neto_bdt / prod.subtotal_neto_bdt.sum()
     prod["producto_key"] = np.nan
-    param = pd.Series({"opex_fijo_s0_bdt": 255009875.16, "opex_publicidad_pct": 2.0})
+    param = pd.Series({"opex_pct_vn": 26.0, "opex_fijo_s0_bdt": 255009875.16, "opex_publicidad_pct": 2.0})
     return panel, prod, param
 
 
@@ -153,7 +153,11 @@ def estimar(d):
     _, _, r2_solo_delivery = mco(d.ln_Q.values, np.column_stack([np.ones(len(d)), d.delivery.values]),
                                  ["const", "delivery"])
     jb = stats.jarque_bera(eA)
+    from statsmodels.stats.outliers_influence import variance_inflation_factor
+    Xr = np.column_stack([np.ones(len(d)), d[reg].values.astype(float)])
+    vif = {nombre: float(variance_inflation_factor(Xr, i + 1)) for i, nombre in enumerate(reg)}
     diag = {
+        "vif_regresores_A": vif,
         "n_obs": int(len(d)), "dias": int(d.fecha.nunique()), "clusters_producto": int(d.product_id.nunique()),
         "r2_modelo_A": r2A, "r2_modelo_B": r2B, "r2_solo_delivery": r2_solo_delivery,
         "asimetria_residuos_A": float(stats.skew(eA)), "curtosis_exceso_residuos_A": float(stats.kurtosis(eA)),
@@ -177,13 +181,15 @@ def escenarios(prod, param):
         sub = vl - dl
         vn = sub - cu
         margen = vn - cogs
-        opex = param["opex_fijo_s0_bdt"] + vn * param["opex_publicidad_pct"] / 100
+        opex = vn * param["opex_pct_vn"] / 100                       # convención A (principal)
+        opex_b = param["opex_fijo_s0_bdt"] + vn * param["opex_publicidad_pct"] / 100  # convención B (alternativa)
         r = stats.pearsonr(df[desc_col] / df.ventas_lista_bdt, df.margen_lista_pct)
         return {"escenario": nombre, "ventas_lista_bdt": vl, "descuento_linea_bdt": dl, "cupones_bdt": cu,
                 "subtotal_neto_bdt": sub, "ventas_netas_bdt": vn, "cogs_bdt": cogs,
                 "costo_descuentos_pct_subtotal": (dl + cu) / sub * 100,
                 "margen_post_cupon_bdt": margen, "margen_post_pct_vn": margen / vn * 100,
                 "ebit_bdt": margen - opex, "ebit_pct_vn": (margen - opex) / vn * 100,
+                "ebit_alt_B_bdt": margen - opex_b, "ebit_alt_B_pct_vn": (margen - opex_b) / vn * 100,
                 "r_descuento_margen": r.statistic, "p_r": r.pvalue,
                 "productos_menor_45_con_descuento": int(((df.margen_lista_pct < 45) & (df[desc_col] > 0)).sum())}
 
@@ -199,6 +205,8 @@ def escenarios(prod, param):
     # que iguala el margen de E2 al de E1. Con todo proporcional: 1 - M1 / M2.
     e2["umbral_caida_volumen_pct"] = (1 - e1["margen_post_cupon_bdt"] / e2["margen_post_cupon_bdt"]) * 100
     e1["umbral_caida_volumen_pct"] = 0.0
+    e2["umbral_caida_ventas_netas_pct"] = (1 - e1["ventas_netas_bdt"] / e2["ventas_netas_bdt"]) * 100
+    e1["umbral_caida_ventas_netas_pct"] = 0.0
     return pd.DataFrame([e1, e2]), p
 
 
@@ -266,13 +274,33 @@ def main():
     esc, p = escenarios(prod, param)
     print("\n3. ESCENARIOS (precios, carta y volumen constantes)")
     cols = ["descuento_linea_bdt", "cupones_bdt", "costo_descuentos_pct_subtotal", "margen_post_cupon_bdt",
-            "margen_post_pct_vn", "ebit_bdt", "ebit_pct_vn", "r_descuento_margen",
-            "productos_menor_45_con_descuento", "umbral_caida_volumen_pct"]
+            "margen_post_pct_vn", "ebit_bdt", "ebit_pct_vn", "ebit_alt_B_pct_vn", "r_descuento_margen",
+            "productos_menor_45_con_descuento", "umbral_caida_volumen_pct", "umbral_caida_ventas_netas_pct"]
     print(esc.set_index("escenario")[cols].T.to_string(float_format=lambda v: f"{v:,.4f}"))
     e2 = esc.set_index("escenario").loc["E2"]
-    print(f"\n   Metas S1: descuentos ≤ {META_DESC_PCT_SUBTOTAL} % → {'CUMPLE' if e2.costo_descuentos_pct_subtotal <= META_DESC_PCT_SUBTOTAL else 'NO CUMPLE'};"
-          f" margen ≥ {META_MARGEN_PCT_VN} % → {'CUMPLE' if e2.margen_post_pct_vn >= META_MARGEN_PCT_VN else 'NO CUMPLE'}")
+    print(f"\n   Metas (período meta): descuentos <= {META_DESC_PCT_SUBTOTAL} % -> {'CUMPLE' if e2.costo_descuentos_pct_subtotal <= META_DESC_PCT_SUBTOTAL else 'NO CUMPLE'};"
+          f" margen >= {META_MARGEN_PCT_VN} % -> {'CUMPLE' if e2.margen_post_pct_vn >= META_MARGEN_PCT_VN else 'NO CUMPLE'}")
     print(f"   E2 deja de superar a E1 si el volumen cae más de {e2.umbral_caida_volumen_pct:.2f} %.")
+
+    umbrales = []
+    filas_esc = esc.set_index("escenario")
+    for nombre in ("E1", "E2"):
+        vn, mg = filas_esc.loc[nombre, "ventas_netas_bdt"], filas_esc.loc[nombre, "margen_post_cupon_bdt"]
+        umbrales.append({"escenario": nombre, "ventas_netas_bdt": vn, "margen_post_cupon_bdt": mg})
+    e3_path = SALIDA / "estado_resultados_e3.csv"
+    if e3_path.exists():
+        e3 = pd.read_csv(e3_path).set_index("concepto")
+        umbrales.append({"escenario": "E3", "ventas_netas_bdt": float(e3.loc["Ventas netas (post-cupon)", "e3_bdt"]),
+                         "margen_post_cupon_bdt": float(e3.loc["Margen bruto post-cupon", "e3_bdt"])})
+    ref = umbrales[0]
+    tab = pd.DataFrame(umbrales)
+    tab["umbral_caida_ventas_netas_pct"] = (1 - ref["ventas_netas_bdt"] / tab.ventas_netas_bdt) * 100
+    tab["umbral_caida_margen_pct"] = (1 - ref["margen_post_cupon_bdt"] / tab.margen_post_cupon_bdt) * 100
+    tab["umbral_mas_estricto_pct"] = tab[["umbral_caida_ventas_netas_pct", "umbral_caida_margen_pct"]].min(axis=1)
+    tab.to_csv(SALIDA / "umbrales_volumen_e1_e2_e3.csv", index=False)
+    print("\n4. UMBRALES DE CAÍDA DE VOLUMEN (referencia: situación actual)")
+    print(tab.set_index("escenario")[["umbral_caida_ventas_netas_pct", "umbral_caida_margen_pct",
+                                       "umbral_mas_estricto_pct"]].round(2).to_string())
 
     tA.to_csv(SALIDA / "mco_coeficientes_modelo_A.csv")
     tB.to_csv(SALIDA / "mco_coeficientes_modelo_B.csv")

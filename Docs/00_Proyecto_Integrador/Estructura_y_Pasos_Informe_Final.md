@@ -183,8 +183,8 @@ Solo esta tabla muestra los términos antiguos, como equivalencia de reemplazo. 
 3.2 **Modelización MCO** (v3.0):
 - Panel `v_panel_diario`: 19.200 observaciones = 160 días × 20 productos × 3 sucursales × 2 canales.
 - Efectos fijos por producto. Con ellos **la elasticidad-precio no es identificable en la situación actual**, y eso debe decirse con claridad.
-- Errores robustos HC1 y diagnósticos (Jarque-Bera, Breusch-Pagan y VIF).
-- Cita a Wooldridge (2020).
+- Errores estándar agrupados por producto (CR1, 20 clústeres), con diagnósticos de Jarque-Bera y VIF. Breusch-Pagan y Durbin-Watson no se calculan en el script y se declaran como pendientes (opción A, decidida el 4 de diciembre de 2026).
+- Cita a Gujarati y Porter (2010) para el modelo lineal.
 
 3.3 **Análisis de escenarios:**
 - E1 y E2 con la regla oficial 45 % / 60 % (587,65 M BDT, 52,84 % de margen).
@@ -215,7 +215,8 @@ Ver la sección 4 de esta guía.
 3. Ejecutar `construir_base_oficial.py` para que `base_oficial/` y el JSON queden sincronizados con el Excel.
 4. Comprobar que las cifras de la sección 5 de esta guía coinciden con `base_oficial/05_estado_resultados_s0.csv`.
 
-### Paso 1. Fase 1 (Cap. I)
+### Paso 1. Fase 1 (Cap. I) — HECHO en `Capitulo_I_Marco_Introductorio_Limpio.md`, `README.md` y `Especificaciones_Informe.md`
+Pendiente de este paso: copiar los mismos cambios al Capítulo I dentro de `Informe_Consolidado_Fases_1_a_4.md`, regenerar los `.html` y `.docx`, y renumerar las tablas (el Cap. I ahora llega hasta la Tabla 8).
 1. Reemplazar el objetivo general por el de la sección 1.2.
 2. Reescribir la fila "General" de la matriz SMART, OE6 y H₀ (sección 1.2).
 3. Agregar la meta de ventas netas a la tabla de metas y a los KPI.
@@ -238,7 +239,7 @@ Ver la sección 4 de esta guía.
 3. Explicar que la elasticidad-precio no es identificable en la situación actual. Los escenarios deben apoyarse en el **umbral de caída de volumen**, no en una elasticidad estimada.
 4. Rehacer la tabla de escenarios con la regla 45 % / 60 % (E2: 587,65 M BDT, 52,84 %, umbral 8,43 %).
 5. **Calcular, para E1, E2 y E3, el umbral de caída de volumen de las ventas netas** (volumen a partir del cual las ventas netas del período meta bajan de 1.062.541.146,50 BDT).
-   - Para E3 el cálculo preliminar es ≈ 4,3 % (1 − 1.062,54 ÷ 1.110,11). Verificarlo con el script.
+   - `modelizacion_mco.py` ya lo calcula y lo guarda en `resultados_modelizacion/umbrales_volumen_e1_e2_e3.csv` (requiere haber corrido antes `optimizacion_lp_e3.py`, que genera `estado_resultados_e3.csv`). Resultado: **E2 4,46 %** (ventas netas) frente a 8,43 % (margen); **E3 4,29 %** (ventas netas) frente a 8,12 % (margen). Manda el de ventas netas.
    - La condición que manda es la más estricta de los dos umbrales (ventas netas o margen).
 6. Actualizar la cita de β₁ = −0,0792 en el Cap. IV (línea ~743).
 
@@ -353,7 +354,7 @@ Datos fijos: 1.000.000 de órdenes, 2.498.660 líneas, 4.995.377 unidades, 20 pr
 | "Tope de 50 BDT por cupón" | Contrastar con la tabla `coupons` antes de proponerlo |
 | Caída esperada de volumen de 0,38 % | Depende del MCO que se está reescribiendo. Revisar tras el Paso 4 |
 | Productos con margen de lista < 45 %: 3 frente a 1 | Son 3 en el tramo y 1 en promoción en la situación actual (Club Sandwich). Cada tabla debe decir cuál cuenta |
-| Umbral de ventas netas ≈ 4,3 % | Cálculo preliminar propio. Confirmar con el script |
+| Umbral de ventas netas (E2 4,46 %; E3 4,29 %) | Verificado con `umbrales_volumen_e1_e2_e3.csv`. Falta regenerarlo si cambian E2 o E3 |
 
 ---
 

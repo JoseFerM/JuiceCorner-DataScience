@@ -79,19 +79,21 @@ La rentabilidad operativa de Juice Corner BD se encuentra severamente erosionada
 ## 2. Objetivos de la Investigación y Sistema de Hipótesis
 
 ### Objetivo General
-Diseñar, mediante un modelo de análisis y simulación de escenarios, una política de descuentos para los 20 productos de Juice Corner BD que permita, en un período equivalente al base ($S_1$, 162 fechas), reducir la proporción de descuentos del **7,24 % al 5,00 % o menos** del subtotal neto y elevar el margen bruto post-cupón del **50,64 % al 51,75 % o más de las ventas netas**, manteniendo los precios de lista y la composición de la carta, con una caída de volumen inferior al umbral de equilibrio estimado.
+Diseñar una política de descuentos alineada con la rentabilidad de cada uno de los 20 productos de Juice Corner BD, que reduzca el costo de los descuentos y eleve el margen bruto sin disminuir las ventas netas, manteniendo los precios de lista y la composición de la carta, durante un período de operación de 162 días.
+
+*Metas que miden el objetivo (matriz SMART del Capítulo I):* costo total de descuentos del **7,24 % al 5,00 % o menos** del subtotal neto; margen total del **50,64 % al 51,75 % o más de las ventas netas**; ventas netas no inferiores a las de la situación actual (**1.062.541.146,50 BDT**).
 
 ### Objetivos Específicos (OE1 a OE6)
 1. **OE1. Diagnosticar** la estructura histórica de descuentos (de línea y por cupones) y el margen de contribución individual de los 20 productos a partir de 1.000.000 de órdenes.
 2. **OE2. Construir** un repositorio dimensional Data Warehouse (esquema estrella con 1 tabla de hechos `FACT_VENTAS` y 7 dimensiones) que garantice consolidación, gobernanza e integridad contable sin descuadres.
 3. **OE3. Contrastar** estadísticamente la homogeneidad de la demanda diaria y la correlación existente entre la tasa de descuento otorgada y el margen a precio de lista ($\alpha = 0,05$).
-4. **OE4. Estimar** la sensibilidad de la demanda y determinar el umbral de caída de volumen de equilibrio ante variaciones de descuento por canal, sucursal y categoría.
+4. **OE4. Estimar** la sensibilidad del margen total y de las ventas netas a la caída de volumen y determinar el umbral de caída de volumen de equilibrio, para el margen y para las ventas netas, en cada escenario de política.
 5. **OE5. Simular** escenarios de asignación promocional (línea base actual, reasignación moderada y optimización lineal orientada a margen) con precios y carta constantes, usando el volumen base y validando la caída contra el umbral de equilibrio.
-6. **OE6. Proponer** la política definitiva de descuentos diferenciados y la reglamentación estricta de cupones que satisfaga simultáneamente el costo de descuentos $\le 5,00 \%$, un margen bruto post-cupón $\ge 51,75 \%$ de las ventas netas y una caída de volumen inferior al umbral de equilibrio, e incluya un plan de piloto con grupo de control.
+6. **OE6. Proponer** la política definitiva de descuentos diferenciados y la reglamentación estricta de cupones que satisfaga simultáneamente el costo total de descuentos $\le 5,00 \%$, un margen total $\ge 51,75 \%$ de las ventas netas y ventas netas no inferiores a las de la situación actual, e incluya un plan de piloto con grupo de control.
 
 ### Sistema de Hipótesis
-- **Hipótesis de Investigación ($H_i$):** El diseño y aplicación de una política de descuentos comerciales alineada con el margen de contribución por producto permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen bruto post-cupón al 51,75 % o más de las ventas netas, manteniendo precios de lista y carta comercial, siempre que la caída de volumen sea menor que el umbral de equilibrio del escenario elegido.
-- **Hipótesis Nula ($H_0$):** Ninguna política de descuentos estructurada a partir del margen permite reducir el costo al 5,00 % o menos y elevar el margen bruto post-cupón al 51,75 % o más de las ventas netas sin que la caída de volumen necesaria para anular la mejora sea menor que la caída esperada.
+- **Hipótesis de Investigación ($H_i$):** Una política de descuentos alineada con el margen de lista de cada producto permite reducir el costo total de descuentos al 5,00 % o menos del subtotal neto y elevar el margen total al 51,75 % o más de las ventas netas, sin disminuir las ventas netas respecto de la situación actual (1.062.541.146,50 BDT), manteniendo precios de carta y carta durante un período meta de 162 días, siempre que la caída de volumen sea menor que el umbral de equilibrio del escenario elegido.
+- **Hipótesis Nula ($H_0$):** Ninguna política de descuentos estructurada a partir del margen alcanza simultáneamente las metas de costo total de descuentos y de margen total sin disminuir las ventas netas, porque la caída de volumen necesaria para anular la mejora es menor que la caída esperada.
 - **Hipótesis de Demanda ($H_{0,2}$):** $\mu_1 = \mu_2 = \dots = \mu_{20}$ (ANOVA $F = 0,703, p = 0,819$; Kruskal-Wallis $H = 11,45, p = 0,908$, no se rechaza $H_0$; la demanda es uniforme).
 
 ---

@@ -6,6 +6,13 @@
     "precio_identificable": false,
     "descuento_identificable": false
   },
+  "vif_regresores_A": {
+    "delivery": 1.000031518315707,
+    "suc_2": 1.3334241013846546,
+    "suc_3": 1.3333354723310458,
+    "cupon_pct": 1.00014123271217,
+    "fin_de_semana": 1.000002873480266
+  },
   "n_obs": 19200,
   "dias": 160,
   "clusters_producto": 20,

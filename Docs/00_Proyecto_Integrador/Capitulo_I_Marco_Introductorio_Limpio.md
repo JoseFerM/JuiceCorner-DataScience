@@ -25,7 +25,7 @@ El análisis de los registros pone de manifiesto cuatro distorsiones:
    Con el costo de ingredientes auditado, la correlación de Pearson entre la tasa de rebaja y el margen de lista es prácticamente nula ($r = +0,0045$; $p = 0,985$). Con el costo original del dataset era $r = -0,19$ ($p = 0,415$). En ambos casos no existe una relación positiva entre descuento y rentabilidad.
 
 2. **Cupones aplicados a toda la canasta.**
-   El 38,65 % de las órdenes (386.527) usa un cupón. El cupón se descuenta del total de la canasta sin considerar la rentabilidad de los productos que la componen. Cada orden con cupón cede en promedio **68,48 BDT** de margen (26.467.393,50 ÷ 386.527), sin evidencia de que el cupón cambie la mezcla de productos.
+   El 38,65 % de las órdenes (386.527) usa un cupón. El cupón se descuenta del total de la canasta sin considerar la rentabilidad de los productos que la componen. Cada orden con cupón cede en promedio **68,47 BDT** de margen (26.467.393,50 ÷ 386.527), sin evidencia de que el cupón cambie la mezcla de productos.
 
 3. **Reglas de cupones que no se aplican.**
    El cupón `EID50` se redimió fuera de su período de vigencia en el 94,4 % de sus usos; el cupón `VIP100` se concedió por debajo del monto mínimo en el 18,7 % de las transacciones; y los cinco cupones con límite de usos lo superaron ampliamente.
@@ -44,7 +44,7 @@ El análisis de los registros pone de manifiesto cuatro distorsiones:
 | **Rebaja en producto de alto margen** | 11,1 % (*Blue Lagoon Mocktail*, margen de lista 68,72 %) | Ejemplo de asignación sin criterio de margen |
 | **Rebaja en producto de bajo margen** | 6,7 % (*Club Sandwich Deluxe*, 40,63 %) | Rebaja en un producto con margen de lista < 45 % |
 | **Órdenes con cupón** | **38,65 %** (386.527 órdenes) | Cupón sobre toda la canasta |
-| **Margen cedido por orden con cupón** | **68,48 BDT** | Valor medio del cupón |
+| **Margen cedido por orden con cupón** | **68,47 BDT** | Valor medio del cupón |
 | **Correlación descuento–margen (*r*)** | $+0,0045$ ($p = 0,985$) | Sin relación positiva |
 | **Homogeneidad de la demanda** | ANOVA $p = 0,819$; Kruskal-Wallis $p = 0,908$ | Ningún producto justifica trato preferente por rotación |
 
@@ -63,7 +63,7 @@ De mantenerse la política actual:
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │ • Margen total de 50,64 % de ventas netas, por debajo de la meta (≥ 51,75 %)           │
 │ • Costo total de descuentos ~24,39 M BDT por período por encima de la meta del 5 %     │
-│ • 68,48 BDT de margen cedidos en cada orden con cupón                                  │
+│ • 68,47 BDT de margen cedidos en cada orden con cupón                                  │
 └────────────────────────────────────────────┬───────────────────────────────────────────┘
                                              │
                                      PROBLEMA CENTRAL
