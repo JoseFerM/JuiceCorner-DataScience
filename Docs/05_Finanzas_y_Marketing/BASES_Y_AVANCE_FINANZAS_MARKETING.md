@@ -216,10 +216,10 @@ La presentación estratégica ejecutiva (24 diapositivas) y la hoja `products` d
 | Margen bruto post-cupón / ventas netas | 50,64 % | **≥ 51,75 %** | Meta oficial |
 | Margen bruto post-cupón / subtotal neto (referencia) | 49,41 % | **51,96 % en E3** | Referencia de formulación |
 | EBIT / ventas netas | 24,64 % | **26,76 % en E3** | Indicador reportado, no meta |
-| Caída de volumen / umbral E3 | 0,00 % | **< 8,12 %** | Validación de sensibilidad |
+| Caída de volumen / umbral E3 | 0,00 % | **< 4,29 % VN · < 8,12 % margen** | Validación de sensibilidad (el más estricto rige) |
 | Productos con margen de lista <45 % | 3 | **0 en promoción** | Eliminar o reformular |
 
-**Lectura:** E3 reduce el costo de descuentos de 7,24 % a 2,77 %, eleva el margen post-cupón a **52,76 % de ventas netas** (51,96 % del subtotal, como referencia) y reporta un EBIT de **26,76 %** con OPEX 26 %. La caída esperada de volumen (0,38 %) es muy inferior al umbral de equilibrio de E3 (≈8,12 %), por lo que la mejora no depende de que el volumen se mantenga exacto.
+**Lectura:** E3 reduce el costo de descuentos de 7,24 % a 2,77 %, eleva el margen post-cupón a **52,76 % de ventas netas** (51,96 % del subtotal, como referencia) y reporta un EBIT de **26,76 %** con OPEX 26 %. Al no ser identificable la elasticidad-precio con los datos históricos (`modelizacion_mco.py`), la mejora tolera caídas de volumen de hasta **4,29 %** en ventas netas (**8,12 %** en margen total), y admite probar descuentos en `PROMOVER` dentro del rango seguro **4,00 %–11,18 %** (`sensibilidad_promover_e3.csv`).
 
 ---
 
@@ -233,4 +233,4 @@ La presentación estratégica ejecutiva (24 diapositivas) y la hoja `products` d
 - [x] **README actualizado:** línea base 51,84 % pre-cupón / 49,41 % post-cupón s/ subtotal (50,64 % s/ ventas netas); meta 51,75 % de ventas netas, caída de volumen bajo el umbral y EBIT reportado; KPI, hipótesis y nota de escenarios.
 - [x] **Capítulos y presentaciones:** [`Juice_Corner_Marketing_y_Descuentos.pptx`](./Juice_Corner_Marketing_y_Descuentos.pptx) (24 láminas + gráficos XML embebidos) y el *Informe Consolidado* actualizados al COGS auditado Etapa 1 (51,84 % pre-cupón / 49,41 % s/ subtotal neto y 50,64 % s/ ventas netas post-cupón; meta S1 ≤ 5,00 % descuentos y ≥ 51,75 % post-cupón s/ ventas netas, con EBIT reportado).
 
-> **Nota metodológica:** el COGS incluye ingredientes, merma y empaque; no incluye OPEX. El punto de equilibrio se calcula con el OPEX como bloque fijo de $S_0$ y el margen de contribución post-cupón. La meta $S_1$ mantiene precios de lista y composición de la carta; el volumen se proyecta a la baja y se valida contra el umbral de equilibrio (≈8,12 % en E3), no se supone constante.
+> **Nota metodológica:** el COGS incluye ingredientes, merma y empaque; no incluye OPEX. El punto de equilibrio se calcula con el OPEX como bloque fijo de $S_0$ y el margen de contribución post-cupón. La meta $S_1$ mantiene precios de lista y composición de la carta, usando el volumen base y acotando el riesgo de caída contra los umbrales de equilibrio (**4,29 % VN / 8,12 % margen** en E3; **4,46 % VN / 8,43 % margen** en E2).

@@ -4,6 +4,8 @@
 **Institución:** Universidad del Valle (UNIVALLE) — LCD 4to Semestre  
 **Docente de Cátedra:** MSc. Karen G. Meneses M.  
 
+> **Nota de vigencia (DW v3.0):** Este documento desarrolla la formulación matricial clásica de referencia ($n = 19.440$ observaciones sin efectos fijos por producto). La estimación vigente desde `JuiceCorner_DW` (`modelizacion_mco.py`) utiliza efectos fijos por producto y errores agrupados CR1 sobre los 160 días completos ($n = 19.200$ obs), comprobando que $\beta_1$ no es identificable con los datos históricos y acotando el riesgo mediante umbrales de equilibrio (`4,46 %` VN / `8,43 %` margen en E2; `4,29 %` VN / `8,12 %` margen en E3). Véase [`BASES_Y_AVANCE_MODELIZACION.md`](BASES_Y_AVANCE_MODELIZACION.md).
+
 ---
 
 ## 1. ESPECIFICACIÓN DEL MODELO DE DEMANDA Y DIMENSIÓN MUESTRAL

@@ -6,6 +6,8 @@
 
 ---
 
+> **Nota de vigencia (DW v3.0):** Este documento conserva el desarrollo pedagógico del enfoque matricial clásico ($n = 19.440$ observaciones). La implementación vigente en [`modelizacion_mco.py`](../../modelizacion_mco.py) lee `v_panel_diario` desde `JuiceCorner_DW` ($n = 19.200$ obs, 160 días completos) con efectos fijos de producto y errores agrupados CR1, verificando la no identificabilidad de $\beta_1$ y calculando los umbrales de equilibrio E2/E3 ([`BASES_Y_AVANCE_MODELIZACION.md`](BASES_Y_AVANCE_MODELIZACION.md)).
+
 ## 1. ESPECIFICACIÓN DEL MODELO ECONOMÉTRICO
 El modelo sugerido por la docente estima la demanda de productos de Juice Corner mediante una ecuación log-lineal con efectos fijos de canal y sucursal:
 

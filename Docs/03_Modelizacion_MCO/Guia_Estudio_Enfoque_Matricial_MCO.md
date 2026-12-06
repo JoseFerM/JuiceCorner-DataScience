@@ -4,6 +4,8 @@
 **Aplicacion:** Proyecto Integrador — Juice Corner BD (LCD 4to Semestre)  
 **Docente de referencia:** MSc. Karen G. Meneses M.  
 
+> **Nota de vigencia (DW v3.0):** Guía metodológica del álgebra matricial MCO de referencia ($n = 19.440$ observaciones sin efectos fijos de producto). Para los coeficientes vigentes con efectos fijos + CR1 desde `JuiceCorner_DW` ($n = 19.200$ obs, no identificabilidad de $\beta_1$ y umbrales E2/E3), véase [`BASES_Y_AVANCE_MODELIZACION.md`](BASES_Y_AVANCE_MODELIZACION.md).
+
 ---
 
 ## INTRODUCCION

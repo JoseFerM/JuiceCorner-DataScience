@@ -75,8 +75,8 @@ Al cruzar el R Markdown de Estadística con los archivos de [`Docs/05_Finanzas_y
    - El Objetivo General vigente fija **margen bruto post-cupón $\ge 51,75\,\%$ de ventas netas**, con precios y carta constantes y una caída de volumen inferior al umbral de equilibrio; el **EBIT se reporta** (26,76 % en E3), no se fija como meta independiente. La referencia de **$\ge 50,50\,\%$ s/ subtotal** queda como cota de formulación, y las referencias anteriores de **$\ge 62,0\,\%$** (margen de contribución pre-cupón) y **$\ge 64\,\%$** como antecedentes metodológicos. El `.Rmd`, los documentos de Finanzas/Modelización y la presentación PPTX se alinean con esta meta.
 3. **Formato de exportaciones (resuelto):**
    - La exportación antigua `costos_margenes_productos_base.csv` fue retirada; las tablas oficiales de Etapa 1 (`productos_oficiales_s0.csv`, `costos_productos_bangladesh_real.csv`) están limpias y sin filas de resumen al pie.
-4. **Completar referencias bibliográficas APA 7 en [`Especificaciones_Informe.md`](../meth/Especificaciones_Informe.md#L46-L53):**
-   - Siguen pendientes las citas verificadas para: **Correlación de Pearson**, **Correlación de Spearman**, **ANOVA**, **Kruskal-Wallis**, **Chi-cuadrado y $V$ de Cramér** y **Tamaño del efecto ($d$ de Cohen)**.
+4. **Referencias bibliográficas APA 7 (completado en Informe Final):**
+   - Las citas verificadas (incluidos DOIs de Pearson, Spearman, ANOVA, Kruskal-Wallis, Chi-cuadrado / $V$ de Cramér, Cohen, Welch y Ljung-Box) quedaron incorporadas en [`Informe_Final_Juice_Corner_BD.md`](../00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD.md).
 
 ---
 
@@ -87,5 +87,5 @@ Al cruzar el R Markdown de Estadística con los archivos de [`Docs/05_Finanzas_y
 | **1** | Validar la batería de Fase 3 (Tabla 15 + enfoque $N = 1.000.000$ con tamaños de efecto + manejo de $n = 20$ productos). | Revisión final de cátedra | Pendiente |
 | **2** | Unificar Kruskal-Wallis en `Capitulo_I_Marco_Introductorio_Limpio.md` L177 ($H = 11,45$). | Ninguna (edición interna) | **Completado** ($F = 0,703; H = 11,45$) |
 | **3** | Conectar el `.Rmd` a la tabla oficial congelada de Etapa 1 (`productos_oficiales_s0.csv`). | Tabla oficial Etapa 1 | **Completado en `.Rmd`** (recompilar `.html` en RStudio con `rmarkdown`) |
-| **4** | Completar las **6 citas APA 7** de métodos estadísticos en `Especificaciones_Informe.md` y en el *Informe Consolidado*. | Bibliografía estadística verificada | Pendiente |
+| **4** | Completar las **6 citas APA 7** de métodos estadísticos en `Especificaciones_Informe.md` y en el *Informe Final*. | Bibliografía estadística verificada | **Completado** (integradas en `Informe_Final_Juice_Corner_BD.md`, con DOIs) |
 | **5** | **Validación estadística de Fase 5 (post-optimización E3):** contrastar el escenario optimizado E3 (`optimizacion_lp_e3.py`) contra E1 ($r > 0$). | Resolución LP (Escenario E3) | **Completado** (`politica_descuentos_e3.csv`: $r = +0,8958$, $p < 0,0001$) |
