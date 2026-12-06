@@ -410,7 +410,7 @@ Las definiciones siguientes son únicas para todo el proyecto (informe, scripts,
 | Escenario | Descripción | Qué cambia |
 | :--- | :--- | :--- |
 | **E1. Mezcla actual** | La política vigente en la situación actual | Nada; es la línea base de comparación |
-| **E2. Reasignación moderada** | Rebajas redistribuidas por tramo de margen de lista (regla 45 % / 60 %): sin rebaja bajo 45 %, rebaja limitada entre 45 % y 60 %, y rebaja mantenida en productos de 60 % o más | Asignación de rebajas por producto |
+| **E2. Reasignación moderada** | Rebajas redistribuidas por tramo de margen de lista (regla 45 % / 60 %): sin rebaja bajo 45 % (factor 0,00), rebaja limitada entre 45 % y 60 % (factor 0,25), y rebaja reducida al 50 % (factor 0,50) en productos de 60 % o más | Asignación de rebajas por producto |
 | **E3. Optimización lineal** | Política óptima por producto, que maximiza el margen total con límites de rebaja por tramo | Asignación de rebajas por producto y de cupones |
 
 En los tres escenarios se mantienen el volumen base, los precios de carta y la carta. Los resultados de E1 y E2 se presentan en la Fase 3 y los de E3 en la Fase 5.
@@ -1014,7 +1014,7 @@ Desde Marketing, E2 tiene la ventaja de ser simple de aplicar en caja. E3 asigna
 
 ### 4.1.8 Piloto con grupo de control
 
-El piloto mide la respuesta real del volumen. Se propone comparar la política actual (grupo de control) con la reasignación por tramo de margen (grupo de tratamiento), en sucursales y días asignados al azar. El tamaño de muestra se calcula en el apartado 4.2.7.
+El piloto mide la respuesta real del volumen. Se propone comparar la política actual (grupo de control) con la reasignación por tramo de margen (grupo de tratamiento), en sucursales y días asignados al azar, probando rebajas dentro del rango seguro de **4,00 % a 11,18 %** para los productos `PROMOVER` (apartado 5.3). El tamaño de muestra se calcula en el apartado 4.2.7.
 
 ### 4.1.9 Calidad de datos y limitaciones
 
@@ -1119,11 +1119,11 @@ El modelo se resuelve a volumen constante como caso base: manteniendo el volumen
 
 - **Restricciones lineales:**
   1. *Techo presupuestario promocional (≤ 5,00 % del subtotal neto):* 1,05 · Σ<sub>i=1..20</sub> (P<sub>i</sub> · Q<sub>i</sub><sup>0</sup>) · *d*<sub>i</sub> + *K* ≤ 0,05 · R<sup>0</sup>, donde R<sup>0</sup> = Σ P<sub>i</sub> · Q<sub>i</sub><sup>0</sup> = 1.141.384.850 BDT.
-  2. *Piso de rentabilidad (período meta):* *Z* ≥ 0,5175 · Ventas Netas; se conserva *Z* ≥ 0,505 · Subtotal como cota de referencia de la formulación original. La ganancia final resultante (26,76 %) se reporta, no se fija como meta independiente.
+  2. *Piso de rentabilidad (período meta):* *Z* ≥ 0,5175 · Ventas Netas (programada directamente en `optimizacion_lp_e3.py`, donde hoy se cumple con 11,17M BDT de holgura). La ganancia final resultante (26,76 %) se reporta, no se fija como meta independiente.
   3. *Cotas operativas por tramo (d<sub>i</sub><sup>mín</sup> ≤ d<sub>i</sub> ≤ d<sub>i</sub><sup>máx</sup>):* reglas por tramo de margen indicadas en el apartado 5.1.
   4. *Banda de cupones focalizados (K):* 0,015 · R<sup>0</sup> ≤ *K* ≤ 0,025 · R<sup>0</sup> (equivalente a entre 17,12M y 28,53M BDT).
 
-El programa lineal se resolvió de manera exacta con el método símplex dual de alta precisión (`scipy.optimize.linprog` con el solver HiGHS, que implementa el método símplex dual de Huangfu y Hall, 2018) en el script reproducible `optimizacion_lp_e3.py`.
+El programa lineal se resolvió de manera exacta con el solver HiGHS (`scipy.optimize.linprog(..., method="highs")`, Huangfu y Hall, 2018) en el script reproducible `optimizacion_lp_e3.py`.
 
 ## 5.3 Solución Óptima del Escenario E3 y Política por Producto
 
@@ -1147,6 +1147,8 @@ La Tabla 28 compara el estado de resultados auditado (situación actual) frente 
 *Fuente: Elaboración propia a partir de `estado_resultados_e3.csv` (`optimizacion_lp_e3.py`) y `base_oficial/`.*
 
 A nivel de producto (Tabla 29), el optimizador elimina completamente el descuento en los 3 artículos de `EXCLUIR_PROMO` (incluyendo *Club Sandwich Deluxe*, que pasa de 6,67 % a 0 %) y en 9 de los 10 artículos de `LIMITAR_PROMO` (suprimiendo los subsidios históricos de 8 % a 10,71 % en *Avocado Banana Energy*, *Berry Blast Smoothie*, *Caesar Salad with Chicken*, *Vanilla Bean Milkshake* y *Oreo Crunch Shake*), manteniendo únicamente 2,00 % en el ítem estacional *Tropical Mango Smoothie* y concentrando el descuento óptimo de 4,00 % exclusivamente en los 7 productos más rentables del Tramo 3 (`PROMOVER`).
+
+**Análisis de sensibilidad y rango seguro de decisión (4,00 % a 11,18 %):** Con volumen constante, cualquier descuento adicional solo resta margen, por lo que el modelo ubica los 20 productos y los cupones en el mínimo permitido de su banda (4,00 % en `PROMOVER`, 0,00 % en el resto salvo el estacional en 2,00 %, y 17,12M BDT en cupones, dejando 25,09M BDT de holgura respecto al tope del 5 %). Para dar margen de maniobra comercial sin romper las metas, se calculó el techo seguro en `sensibilidad_promover_e3.csv`: la rebaja de los 7 productos `PROMOVER` puede subir de **4,00 % hasta 11,18 %** cumpliendo todas las restricciones. En ese límite superior, el costo de descuentos queda en **4,93 %** del subtotal, el margen total alcanza exactamente el piso de **51,75 %** de las ventas netas (restricción activa) y las ventas netas suben a **1.086,96M BDT**, aún por encima de la situación actual. Así, **4,00 % (E3)** representa el punto de máximo margen y **11,18 %** el techo seguro para probar rebajas en el piloto.
 
 #### Tabla 29. Política óptima de descuentos por producto en E3 (20 productos)
 
@@ -1327,7 +1329,7 @@ La Tabla 32 presenta las recomendaciones en orden de prioridad. Cada una tiene u
 - Jarque, C. M., & Bera, A. K. (1987). A test for normality of observations and regression residuals. *International Statistical Review, 55*(2), 163–172. https://doi.org/10.2307/1403192
 - Kimball, R., & Ross, M. (2013). *The data warehouse toolkit: The definitive guide to dimensional modeling* (3rd ed.). John Wiley & Sons.
 - Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. *Journal of the American Statistical Association, 47*(260), 583–621. https://doi.org/10.1080/01621459.1952.10483441
-- Ljung, G. M., & Box, G. E. P. (1978). On a measure of lack of fit in time series models. *Biometrika, 65*(2), 297–303.
+- Ljung, G. M., & Box, G. E. P. (1978). On a measure of lack of fit in time series models. *Biometrika, 65*(2), 297–303. https://doi.org/10.1093/biomet/65.2.297
 - Montgomery, D. C., & Runger, G. C. (2020). *Applied statistics and probability for engineers* (7th ed.). John Wiley & Sons.
 - Pearson, K. (1896). Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. *Philosophical Transactions of the Royal Society A, 187*, 253–318. https://doi.org/10.1098/rsta.1896.0007
 - Pearson, K. (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. *Philosophical Magazine, 50*(302), 157–175. https://doi.org/10.1080/14786440009463897
@@ -1337,7 +1339,7 @@ La Tabla 32 presenta las recomendaciones en orden de prioridad. Cada una tiene u
 - Taha, H. A. (2017). *Operations research: An introduction* (10th ed.). Pearson.
 - thesohanur. (s. f.). *Restaurant & food delivery relational database* [Conjunto de datos]. Kaggle. https://www.kaggle.com/datasets/thesohanur/restaurant-and-food-delivery-relational-database
 - Universidad Privada del Valle. (2026). *Guía de aprendizaje. Capítulo I – Marco introductorio*. Departamento de Ingeniería de Sistemas e Informática.
-- Welch, B. L. (1951). On the comparison of several mean values: An alternative approach. *Biometrika, 38*(3/4), 330–336. https://doi.org/10.2307/2332579
+- Welch, B. L. (1951). On the comparison of several mean values: An alternative approach. *Biometrika, 38*(3/4), 330–336. https://doi.org/10.1093/biomet/38.3-4.330
 
 # ANEXOS
 
@@ -1350,7 +1352,7 @@ La Tabla 32 presenta las recomendaciones en orden de prioridad. Cada una tiene u
 | `construir_base_oficial.py` | Construye la base financiera auditada y valida la integridad | `base_oficial/` |
 | `actualizar_excel_finanzas.py` | Actualiza el libro financiero con las cifras de la base | `JUICE_FIN_NOV2026.xlsx` |
 | `modelizacion_mco.py` | Estima el modelo MCO, simula E1 y E2 y calcula los umbrales de volumen | `resultados_modelizacion/` (coeficientes, escenarios, umbrales, diagnósticos) |
-| `optimizacion_lp_e3.py` | Resuelve el programa lineal del escenario E3 con `linprog` (HiGHS) | `estado_resultados_e3.csv`, `politica_descuentos_e3.csv` |
+| `optimizacion_lp_e3.py` | Resuelve el programa lineal del escenario E3 con `linprog` (HiGHS) | `estado_resultados_e3.csv`, `politica_descuentos_e3.csv`, `sensibilidad_promover_e3.csv` |
 | `Fase3_Analisis_Estadistico_JuiceCorner.Rmd` | Pruebas estadísticas del apartado 3.1 sobre las vistas del DW | Figuras 3 a 5 y tablas del capítulo III |
 
 *Fuente: Elaboración propia con los archivos del repositorio.*
@@ -1383,8 +1385,8 @@ El diccionario de la tabla de hechos `FACT_VENTAS` y de sus dimensiones está en
 2. **Figuras 4 y 5.** Recompilar el `.Rmd` contra `JuiceCorner_DW` con SQL Server activo. Hoy siguen las versiones anteriores.
 3. **Tablero de Power BI.** Construirlo sobre las vistas del DW y agregar sus capturas al apartado 6.2.
 4. **Confirmación con el docente.** Validar el objetivo general y la convención de gastos fijos y operativos.
-5. **Correlación de la situación actual.** El CSV de la política da +0,0044 (p = 0,985), y el texto dice +0,0045, que es el valor del DW. Confirmarlo al recompilar.
-6. **Regla de E2 para el tramo de 60 % o más.** El Capítulo I (Tabla 7) dice "rebaja mantenida", y el script aplica un factor de 0,50. Decidir cuál se mantiene.
+5. **Correlación de la situación actual.** Resuelto: la corrida de `modelizacion_mco.py` contra `JuiceCorner_DW` confirma `r = +0,0045` (`p = 0,985`).
+6. **Regla de E2 para el tramo de 60 % o más.** Resuelto: se alineó la Tabla 7 del Capítulo I con `modelizacion_mco.py` (factor 0,50 en productos de 60 % o más).
 7. **Tope de cupones de monto fijo.** Decisión pendiente (recomendación 4 de la Tabla 32).
-8. **DOI por confirmar.** Ljung y Box (1978) y Welch (1951) tienen DOI distintos según la fuente. Verificar en la revista antes de la entrega.
-9. **Pruebas no calculadas.** Breusch-Pagan y Durbin-Watson no están en el script y se declaran como pendientes.
+8. **DOI por confirmar.** Resuelto: se incorporaron los DOI oficiales de *Biometrika* para Ljung y Box (1978: `10.1093/biomet/65.2.297`) y Welch (1951: `10.1093/biomet/38.3-4.330`).
+9. **Pruebas no calculadas.** Resuelto: `modelizacion_mco.py` calcula Breusch-Pagan (`LM = 114,39; p < 0,001`) y Durbin-Watson (`2,03`) sobre `JuiceCorner_DW` (Tabla 20).

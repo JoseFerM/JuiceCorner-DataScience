@@ -57,8 +57,16 @@ def resolver_politica_lp() -> tuple[pd.DataFrame, pd.DataFrame]:
 
     # Restricción 1: Descuento total <= 5.00% del subtotal neto
     # sum(R0_i*d_i) + K <= 0.05 * (R0_total - sum(R0_i*d_i))
-    a_ub = [np.concatenate([1.05 * r0, [1.0]])]
-    b_ub = [0.05 * r0_total]
+    # Restricción 2: Piso de rentabilidad: margen post-cupón >= 51.75% de las ventas netas
+    # 0.4825 * (R0_total - sum(R0_i*d_i) - K) >= COGS_total
+    a_ub = [
+        np.concatenate([1.05 * r0, [1.0]]),
+        np.concatenate([0.4825 * r0, [0.4825]]),
+    ]
+    b_ub = [
+        0.05 * r0_total,
+        0.4825 * r0_total - cogs_total,
+    ]
 
     # Banda de cupones focalizados: 1.5% - 2.5% de las ventas a lista
     bounds = [(float(d_min[i]), float(d_max[i])) for i in range(n)] + [
@@ -119,16 +127,58 @@ def resolver_politica_lp() -> tuple[pd.DataFrame, pd.DataFrame]:
     )
     er_df["variacion_bdt"] = er_df["e3_bdt"] - er_df["s0_bdt"]
 
+    # Análisis de sensibilidad: rango seguro de rebaja para productos PROMOVER (4% a techo seguro)
+    mask_prom = regla == "PROMOVER"
+    r0_prom = float(r0[mask_prom].sum())
+    d_base = d_opt.copy()
+    d_base[mask_prom] = 0.0
+    desc_base_no_prom = float((r0 * d_base).sum())
+
+    # Techo por Restricción 1 (desc <= 5% subtotal):
+    # 1.05 * (desc_base_no_prom + r0_prom * d_p) + k_opt <= 0.05 * r0_total
+    techo_r1 = (0.05 * r0_total - k_opt - 1.05 * desc_base_no_prom) / (1.05 * r0_prom)
+    # Techo por Restricción 2 (margen >= 51.75% ventas netas):
+    # 0.4825 * (r0_total - desc_base_no_prom - r0_prom * d_p - k_opt) >= cogs_total
+    techo_r2 = (r0_total - desc_base_no_prom - k_opt - cogs_total / 0.4825) / r0_prom
+    techo_seguro = float(min(techo_r1, techo_r2, 0.12))
+
+    niveles_prom = sorted({0.04, 0.06, 0.08, 0.10, round(techo_seguro, 6), 0.12})
+    sens_rows = []
+    for d_p in niveles_prom:
+        d_vec = d_base.copy()
+        d_vec[mask_prom] = d_p
+        dl = float((r0 * d_vec).sum())
+        dt = dl + k_opt
+        st = r0_total - dl
+        vn = st - k_opt
+        mp = vn - cogs_total
+        pct_desc = dt / st * 100
+        pct_margen = mp / vn * 100
+        cumple = (pct_desc <= 5.00 + 1e-9) and (pct_margen >= 51.75 - 1e-9)
+        sens_rows.append(
+            {
+                "d_promover_pct": round(d_p * 100, 2),
+                "descuento_total_pct_subtotal": round(pct_desc, 2),
+                "margen_post_cupon_pct_ventas_netas": round(pct_margen, 2),
+                "ventas_netas_bdt": round(vn, 2),
+                "margen_post_cupon_bdt": round(mp, 2),
+                "cumple_metas": cumple,
+            }
+        )
+    sens_df = pd.DataFrame(sens_rows)
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     politica_df.to_csv(OUT_DIR / "politica_descuentos_e3.csv", index=False)
     er_df.to_csv(OUT_DIR / "estado_resultados_e3.csv", index=False)
+    sens_df.to_csv(OUT_DIR / "sensibilidad_promover_e3.csv", index=False)
 
     print("=== OPTIMIZACIÓN LP ESCENARIO E3 (21 VARIABLES) ===")
     print(f"Descuento total s/ subtotal : {desc_total/subt*100:.2f}% (S0: {s0['descuento_total_pct_subtotal']:.2f}%)")
     print(f"Margen post-cupón s/ subt.  : {margen_post/subt*100:.2f}% (S0: {s0['margen_bruto_post_cupon_pct_subtotal']:.2f}%)")
     print(f"Margen post-cupón s/ VN     : {margen_post/ventas_netas*100:.2f}% (S0: {s0['margen_bruto_post_cupon_pct_ventas_netas']:.2f}%)")
     print(f"EBIT s/ ventas netas        : {ebit/ventas_netas*100:.2f}% (S0: {s0['ebit_pct_ventas_netas']:.2f}%)")
-    print(f"Archivos exportados en      : {OUT_DIR}/politica_descuentos_e3.csv y estado_resultados_e3.csv")
+    print(f"Rango seguro PROMOVER       : 4.00% a {techo_seguro*100:.2f}% (tope por margen >= 51.75%)")
+    print(f"Archivos exportados en      : {OUT_DIR}/politica_descuentos_e3.csv, estado_resultados_e3.csv y sensibilidad_promover_e3.csv")
 
     return politica_df, er_df
 
