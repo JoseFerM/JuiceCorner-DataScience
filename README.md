@@ -22,10 +22,10 @@ Toda la arquitectura, ingeniería de datos, modelado analítico y código ejecut
   └───────────────────────────────────┬────────────────────────────────────┘
                                       │
   ┌───────────────────────────────────┴────────────────────────────────────┐
-  │          NIVEL 2: INFORME CONSOLIDADO VIGENTE (FASES 1 A 4)            │
-  │   Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.docx     │
-  │   - Documento consolidado (Caps. I–III): Fases 1, 2, 3 y 4 (MCO)       │
-  │   - Evidencias numéricas, validación de hipótesis, R y modelo MCO      │
+  │          NIVEL 2: INFORME FINAL CONSOLIDADO VIGENTE (FASES 1 A 6)      │
+  │   Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD.docx       │
+  │   - Documento consolidado (Caps. I–VI): Fases 1 a 6 (DW, R, MCO, LP)   │
+  │   - Evidencias numéricas, validación de hipótesis, MCO, LP E3 y BI     │
   └───────────────────────────────────┬────────────────────────────────────┘
                                       │
   ┌───────────────────────────────────┴────────────────────────────────────┐
@@ -52,7 +52,7 @@ Toda la arquitectura, ingeniería de datos, modelado analítico y código ejecut
 > [!IMPORTANT]
 > **Documentos Oficiales Clave:**
 > 1. **Cima y Marco Metodológico:** [`Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md`](Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md) (y [`Capitulo_I_Marco_Introductorio_Limpio.html`](Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.html)) define la formulación académica, el árbol del problema, las hipótesis y los objetivos específicos OE1 a OE6.
-> 2. **Informe Consolidado Vigente (Fases 1 a 5):** [`Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.docx`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.docx) (y [`.md`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) / [`.html`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.html)) es el documento consolidado vigente (Capítulos I a IV) que agrupa las evidencias y resultados de las Fases 1, 2, 3, 4 (MCO) y 5 (LP E3).
+> 2. **Informe Final Consolidado Vigente (Fases 1 a 6):** [`Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD.md`](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD.md) (y [`.docx`](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD.docx) / [`.html`](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD.html)) es el documento consolidado vigente (Capítulos I a VI) que agrupa las evidencias y resultados de las Fases 1 a 6; [`Informe_Consolidado_Fases_1_a_4.md`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) se conserva como antecedente de Fases 1–4.
 > 3. **Avance y Bases por Materia:** [`Docs/AVANCE_POR_MATERIAS.md`](Docs/AVANCE_POR_MATERIAS.md) centraliza el estado de avance y fundamentos teóricos por asignatura (Ingeniería de Datos, Estadística, Modelización MCO, Optimización y Finanzas/Marketing).
 > 4. **Base Financiera Etapa 1 (Base Oficial Única):** [`base_oficial/`](base_oficial/README.md) centraliza los datos auditados y modificados (45 insumos, 20 recetas con merma/empaque, COGS oficial, $S_0$, parámetros LP y respaldos de auditoría), sincronizados mediante [`construir_base_oficial.py`](construir_base_oficial.py). Se complementa con [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md) y [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx).
 > 5. **Horizonte de Análisis:** el período base $S_0$ va del **11/01/2026 08:00 al 21/06/2026 07:59** (161 períodos de 24 h que abarcan **162 fechas**; los análisis descriptivos diarios usan **160 días completos** y el panel MCO conserva las 162 fechas), y las metas se proyectan a un período **$S_1$ de la misma duración (162 días)**. Desde diciembre de 2026 (v3.0), el Data Warehouse incorpora los costos auditados, cupones, parámetros y escenarios como **fuente única** para R, Python y Power BI mediante sus vistas.
@@ -106,7 +106,7 @@ Diseñar una política de descuentos alineada con la rentabilidad de cada uno de
 | **Margen Bruto Post-Cupón** | $\frac{\text{Ventas netas} - \text{COGS}}{\text{Ventas netas}} \times 100$ | **50,64 %** (s/ ventas netas; 49,41 % s/ subtotal neto equivalente)<br>**51,84 %** (pre-cupón s/ subtotal neto) | **$\ge$ 51,75 %** *(s/ ventas netas)* | Fases 4 y 5 (OE5 / OE6) |
 | **Alineación Descuento-Margen** | Correlación de Pearson ($r$) entre descuento y margen a lista | **$r = -0,19$** (base original; $p = 0,415$)<br>**$r = +0,0045$** (base auditada; $p = 0,9851$) | **Positiva y significativa ($r > 0$, $p < 0,05$)** | Fases 3 y 5 (OE3 / OE6) |
 | **Productos con margen < 45 % en promoción** | Productos con margen a lista < 45 % y descuento > 0 | **1** (Club Sandwich Deluxe) | **0** | Etapa 1 / Fase 5 (OE6) |
-| **Umbral de caída de volumen** | Caída de unidades a partir de la cual el escenario deja de superar a $S_0$ | — | **Mayor que la caída esperada** (E2: 9,40 %; E3: ≈8,12 %) | Fase 4 / Fase 5 (OE4 / OE5) |
+| **Umbral de caída de volumen** | Caída de unidades a partir de la cual el escenario incumple ventas netas ($\ge S_0$) o margen ($\ge S_0$) | — | **Mayor que la caída real (piloto)**<br>E2: **4,46 %** VN / **8,43 %** margen<br>E3: **4,29 %** VN / **8,12 %** margen | Fase 4 / Fase 5 (OE4 / OE5) |
 | **Ahorro Semestral Estimado** | Reducción del costo de descuentos de 7,24 % a 5,00 % | 0 BDT | **$\ge$ 24,39 Millones BDT** | Simulación de escenarios |
 
 **Definiciones.** Subtotal neto = ventas a lista − descuentos de línea. Ventas netas = subtotal neto − cupones (sin envío ni impuesto). COGS = ingredientes + 12 % de merma en frescos + empaque.
@@ -124,9 +124,9 @@ Numeración según el documento oficial del Proyecto Integrador.
 | **Fase 1 — Identificación del problema** | Proyecto Integrador I | **Completada** (KPIs unificados, dic-2026) |
 | **Fase 2 — Data Warehouse y ETL** | Data Warehousing | **Completada (DW v3.0)** (costos auditados, `DIM_CUPON`, `PARAM_FINANCIEROS`, `FACT_ESCENARIO`, 7 vistas, paquete SSIS `DW_JUICE_CORNER.dtsx` y controles con 0 descuadres) |
 | **Fase 3 — Estadística e inferencia** | Métodos Estadísticos IV | **Migrada al DW** (`.Rmd` actualizado para leer de `JuiceCorner_DW`; re-render HTML pendiente) |
-| **Fase 4 — Modelización MCO** | Modelización Empresarial I | **Actualizada al DW (v3.0)** (`modelizacion_mco.py` lee `v_panel_diario`/`v_producto_s0`, estima efectos fijos de producto y escribe E2 en `FACT_ESCENARIO`) |
+| **Fase 4 — Modelización MCO** | Modelización Empresarial I | **Actualizada al DW (v3.0)** (`modelizacion_mco.py` lee `v_panel_diario`/`v_producto_s0`, 19.200 obs con efectos fijos de producto, declara no identificable $\beta_1$, calcula umbrales E2/E3 y escribe E2 en `FACT_ESCENARIO`) |
 | **Etapa 1 — Base financiera** | Dirección Financiera | **Completada** (COGS, estado de resultados y metas $S_1$) |
-| **Fase 5 — Optimización y marketing** | Optimización Empresarial I · Dirección de Marketing | **Optimización completada** (LP E3 resuelto con HiGHS); Marketing pendiente de recalcular |
+| **Fase 5 — Optimización y marketing** | Optimización Empresarial I · Dirección de Marketing | **Optimización completada** (LP E3 con restricción directa $\ge 51{,}75\%$ VN, HiGHS, rango seguro `4,00 %–11,18 %`); Marketing pendiente de cierre operativo |
 | **Fase 6 — Integración BI** | Todas | Pendiente (Power BI sobre las vistas del DW) |
 
 ### Fase 1: Identificación del Problema, Gobernanza y Modelo Relacional (OE1 - Completada)
@@ -151,8 +151,8 @@ Numeración según el documento oficial del Proyecto Integrador.
 - **Entregables en R:** [`Fase3_Analisis_Estadistico_JuiceCorner.Rmd`](Docs/02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.Rmd) (ya conectado a `JuiceCorner_DW` vía ODBC) y reporte compilado [`Fase3_Analisis_Estadistico_JuiceCorner.html`](Docs/02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.html).
 
 ### Fase 4: Modelización Econométrica MCO (Actualizada a DW v3.0)
-- **Versión DW v3.0 ([`modelizacion_mco.py`](modelizacion_mco.py)):** Lee `v_panel_diario`, `v_producto_s0`, `DIM_PRODUCTO` y `PARAM_FINANCIEROS` desde `JuiceCorner_DW` (con respaldo `--csv`), verifica identificación de precio/descuento dentro de cada producto, estima modelos descriptivos con efectos fijos de producto y errores agrupados (19.200 observaciones, 160 días completos), recalcula E1 y E2 con la regla oficial por tramo (`EXCLUIR_PROMO`: 0 %, `LIMITAR_PROMO`: 25 %, `PROMOVER`: 50 %; cupones al 20 % → descuento `2,60 %`, margen `52,84 %`, umbral `8,43 %`) y escribe E2 en `dbo.FACT_ESCENARIO`.
-- **Referencia histórica (panel 19.440 obs sin efectos fijos):** Documentada en [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html), [`ejecucion_matricial_y_statsmodels.py`](ejecucion_matricial_y_statsmodels.py) e [`index.html`](index.html) ($\beta_1 = -0,0792$, $\delta_1 = +0,2009$, E2 `+55,80M BDT`, umbral `9,40 %`).
+- **Versión DW v3.0 ([`modelizacion_mco.py`](modelizacion_mco.py)):** Lee `v_panel_diario`, `v_producto_s0`, `DIM_PRODUCTO` y `PARAM_FINANCIEROS` desde `JuiceCorner_DW` (con respaldo `--csv`), verifica identificación de precio/descuento dentro de cada producto (variación nula: la elasticidad-precio no es identificable con estos datos), estima modelos descriptivos con efectos fijos de producto y errores agrupados CR1 en 20 clústeres (`19.200` observaciones, `160` días completos; Modelo A $R^2 = 0,519$, Modelo B $R^2 = 0,008$), simula E1 y E2 con la regla oficial por tramo (`EXCLUIR_PROMO`: 0 %, `LIMITAR_PROMO`: 25 %, `PROMOVER`: 50 %; cupones al 20 % → descuento `2,60 %`, margen `52,84 %` s/ VN, umbrales `4,46 %` VN / `8,43 %` margen) y escribe E2 en `dbo.FACT_ESCENARIO`.
+- **Referencia histórica (panel `19.440` obs sin efectos fijos):** Documentada en [`ejecucion_matricial_y_statsmodels.py`](ejecucion_matricial_y_statsmodels.py), [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) e [`index.html`](index.html) ($\beta_1 = -0,0792$, $\delta_1 = +0,2009$, E2 `2,02 %` / `+55,80M BDT` / `9,40 %`).
 
 ### Etapa 1: Base Financiera al Detalle (OE1 / OE6 - Completada)
 - **Auditoría de insumos:** 20/20 insumos originales coinciden con las OC; 18 validados y 2 berries corregidos (Strawberries 350 BDT/kg; Blueberries 950 BDT/kg como pulpa B2B). Catálogo de 45 insumos con fuente y nivel de evidencia A/B/C.
@@ -172,9 +172,10 @@ Numeración según el documento oficial del Proyecto Integrador.
 - **Transición a Descuentos Estacionales:** Supresión de descuentos de línea estáticos en productos de bajo margen.
 
 ### B. Dimensión Financiera y Programación Lineal (Fase 5 — OE5 / OE6 — Resuelta)
-- **Modelo de Optimización Lineal LP (21 variables — HiGHS):** Formulado a volumen constante como caso base y resuelto sobre `base_oficial/` en [`optimizacion_lp_e3.py`](optimizacion_lp_e3.py) manteniendo precios de lista y carta comercial; la caída de volumen se valida contra el umbral de equilibrio (**Escenario E3**).
+- **Modelo de Optimización Lineal LP (21 variables — HiGHS):** Formulado a volumen constante como caso base y resuelto sobre `base_oficial/` en [`optimizacion_lp_e3.py`](optimizacion_lp_e3.py) (`scipy.optimize.linprog(..., method="highs")`) con restricción directa del piso oficial ($Z \ge 0{,}5175 \cdot \text{Ventas Netas}$, cumplida con 11,17M BDT de holgura) manteniendo precios de lista y carta comercial; el riesgo de caída de volumen se acota contra los umbrales de equilibrio de E3 (**4,29 %** en ventas netas y **8,12 %** en margen total, medibles en piloto con grupo de control).
 - **Resultados E3 verificados:** reduce el costo total de descuentos de **7,24 % a 2,77 %** (`31,27M BDT`), eleva el margen bruto post-cupón a **52,76 %** s/ ventas netas (**51,96 %** s/ subtotal como referencia; `585,66M BDT`, **`+47,57M`** vs $S_0$), reporta un EBIT de **26,76 %** (`297,03M BDT`, **`+35,20M`**) y lleva la alineación descuento–margen a **$r = +0,8958$** ($p < 0,0001$).
-- **Documentación y Reporte:** [`BASES_Y_AVANCE_OPTIMIZACION.md`](Docs/04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md), [`propuesta_optimizacion_lp_e3.html`](propuesta_optimizacion_lp_e3.html), [`politica_descuentos_e3.csv`](resultados_modelizacion/politica_descuentos_e3.csv) y [`estado_resultados_e3.csv`](resultados_modelizacion/estado_resultados_e3.csv).
+- **Análisis de sensibilidad (`PROMOVER`, rango seguro 4,00 %–11,18 %):** en [`sensibilidad_promover_e3.csv`](resultados_modelizacion/sensibilidad_promover_e3.csv), la rebaja de los 7 productos `PROMOVER` puede subir de **4,00 %** (máximo margen) hasta **11,18 %** cumpliendo todas las metas (en `11,18 %`, el descuento total queda en `4,93 %`, el margen alcanza exactamente `51,75 %` s/ VN y las ventas netas suben a `1.086,96M BDT`).
+- **Documentación y Reporte:** [`BASES_Y_AVANCE_OPTIMIZACION.md`](Docs/04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md), [`propuesta_optimizacion_lp_e3.html`](propuesta_optimizacion_lp_e3.html), [`politica_descuentos_e3.csv`](resultados_modelizacion/politica_descuentos_e3.csv), [`estado_resultados_e3.csv`](resultados_modelizacion/estado_resultados_e3.csv) y [`sensibilidad_promover_e3.csv`](resultados_modelizacion/sensibilidad_promover_e3.csv).
 
 ---
 
@@ -200,7 +201,7 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
 ```
 
 ### Funcionalidades de la Plataforma:
-- **Modelización Econométrica MCO & Optimización LP (Fase 4 & 5):** Módulo interactivo con estimación de demanda log-lineal, elasticidad-precio (β₁ = -0.0792), simulación de 3 escenarios (E1 `538.09M BDT`, E2 `593.88M BDT` con `+55.80M BDT` y E3 LP resuelto `585.66M BDT` / EBIT `297.03M` con `2.77%` desc.), análisis de sensibilidad (umbrales E2 **9.40%** y E3 **≈8.12%**) y reportes autónomos en [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html), [`propuesta_optimizacion_lp_e3.html`](propuesta_optimizacion_lp_e3.html) e [`index.html`](index.html).
+- **Modelización Econométrica MCO & Optimización LP (Fase 4 & 5):** Reportes interactivos y tableros para análisis de demanda y simulación de escenarios: E1 (`538,09M BDT`), E2 vigente desde el DW (`587,65M BDT`, `+49,56M BDT`, `2,60 %` desc., `52,84 %` VN, umbrales `4,46 %` VN / `8,43 %` margen) y E3 LP resuelto con HiGHS (`585,66M BDT`, `+47,57M`, EBIT `297,03M`, `2,77 %` desc., umbrales `4,29 %` VN / `8,12 %` margen, rango seguro `4,00 %–11,18 %` en `PROMOVER`). Disponibles en [`propuesta_optimizacion_lp_e3.html`](propuesta_optimizacion_lp_e3.html), [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) e [`index.html`](index.html) *(nota: los dos últimos conservan la referencia histórica sin efectos fijos hasta su próxima sincronización)*.
 - **Diccionario de Tablas Completo (28 Tablas):** Especificación campo a campo de las 19 tablas del OLTP y las 9 tablas del Data Warehouse.
 - **Laboratorio y Gráficos SQL:** Consultas analíticas predefinidas para validar ventas por mes, ranking de productos y cuadres contables.
 - **Cadenas de Conexión:** Snippets listos para conectar Excel, Power BI, Python (pyodbc, SQLAlchemy) y Node.js.
@@ -283,46 +284,43 @@ flowchart TD
 
 ---
 
-## 8. Fase Econométrica: Modelización MCO, Elasticidades y Simulación de Escenarios
+## 8. Fase Econométrica: Modelización MCO, Identificación y Simulación de Escenarios
 
-Como parte de **Modelización Empresarial I (4to Semestre LCD)**, se construyó un modelo econométrico log-lineal estimado por **Mínimos Cuadrados Ordinarios (MCO)** con corrección de heterocedasticidad mediante errores estándar robustos **White (HC1)**. El modelo cuantifica la elasticidad-precio de la demanda y evalúa el impacto marginal de los descuentos y canales comerciales.
+Como parte de **Modelización Empresarial I (4to Semestre LCD)**, se construyó en [`modelizacion_mco.py`](modelizacion_mco.py) un modelo econométrico log-lineal estimado por **Mínimos Cuadrados Ordinarios (MCO)** directamente desde las vistas de `JuiceCorner_DW` (`v_panel_diario`, `v_producto_s0`), con **efectos fijos por producto** y errores estándar agrupados por producto (**CR1**, 20 clústeres).
 
-### Ecuación Econométrica Log-Lineal
-$$\ln(Q_{it}) = \beta_0 + \beta_1 \ln(P_{it}) + \beta_2 D_{it} + \beta_3 Desc_{it} + \delta_1 Delivery_{it} + \sum_{k=2}^3 \gamma_k Sucursal_{kt} + u_{it}$$
+### Ecuación Econométrica Log-Lineal (DW v3.0 — Efectos Fijos de Producto)
+$$\ln(Q_{it}) = \alpha_i + \delta \text{Delivery}_{it} + \gamma_2 \text{Gulshan}_{it} + \gamma_3 \text{Banani}_{it} + \beta_3 \text{Cupón}_{it} + \theta \text{FinDeSemana}_t + u_{it}$$
 
 Donde:
-- $\ln(Q_{it})$: Logaritmo natural de las unidades físicas demandadas del producto $i$ en el día $t$.
-- $\ln(P_{it})$: Logaritmo natural del precio unitario de lista. $\beta_1$ representa la **elasticidad-precio de la demanda**.
-- $D_{it}$: Tasa de descuento de línea otorgada a nivel de ítem (0% a 15%).
-- $Desc_{it}$: Intensidad porcentual de cupones promocionales de orden prorrateados.
-- $Delivery_{it}$: Variable dummy (1 = Delivery a domicilio, 0 = Salón presencial `dine_in`).
-- $Sucursal_{kt}$: Dummies territoriales para Banani y Gulshan (referencia: Dhanmondi).
+- $\ln(Q_{it})$: Logaritmo natural de las unidades físicas demandadas del producto $i$ en la celda de día $t$, sucursal y canal (Modelo A; el Modelo B usa $\ln(\text{unidades por pedido})$).
+- $\alpha_i$: Efecto fijo del producto $i$ (20 productos; uno de referencia).
+- $\text{Delivery}_{it}$: Variable dummy (1 = Delivery a domicilio, 0 = Salón presencial `dine_in`).
+- $\text{Gulshan}_{it}, \text{Banani}_{it}$: Dummies territoriales (referencia: Dhanmondi).
+- $\text{Cupón}_{it}$: Intensidad porcentual media de cupones en la celda.
+- $\text{FinDeSemana}_t$: Dummy de viernes o sábado.
 
-### Resultados de la Estimación MCO (statsmodels OLS)
-- **Observaciones del Panel Balanceado:** 19.440 (20 productos × 162 fechas de operación × 3 sucursales × 2 canales).
-- **Bondad de Ajuste:** $R^2 = 0.369$ ($R^2_{adj} = 0.369$), Estadístico $F = 1,896$ ($p < 0.001$).
-- **Elasticidad-Precio ($\beta_1 = -0.0792$, $p < 0.001$):** Demanda **altamente inelástica** ($|\beta_1| = 0.0792 \ll 1$). Un aumento del 1 % en el precio reduce el volumen en apenas 0.08 %. La empresa puede recortar descuentos con una caída esperada de volumen (0,38 % en E3) muy inferior al umbral de equilibrio (≈8,12 %).
-- **Ineficacia del Descuento de Línea ($\beta_2 = +0.0006$, $p = 0.006$ HC1):** Subir 1 punto porcentual de descuento solo genera un insignificante +0.06% en volumen. Los descuentos de línea subsidian compras sin respuesta volumétrica.
-- **Efecto Negativo de Cupones ($\beta_3 = -0.0113$, $p < 0.001$):** Cada punto de cupón tiene un impacto neto negativo (-1.13%), canibalizando 68 BDT de margen por pedido sin expandir el mercado.
-- **Motor Comercial Delivery ($\delta_1 = +0.2009$, $p < 0.001$):** El canal delivery genera un **+22.3% más volumen** que el salón presencial ($e^{0.2009} - 1$). Si se mantienen incentivos, deben focalizarse aquí.
-- **Homogeneidad Territorial ($\gamma_1 = -0.0028, p = 0.227; \gamma_2 = -0.0023, p = 0.323$):** Las 3 sucursales se comportan de manera idéntica; no se justifica discriminación de precios por local.
+> **Prueba de identificación ($\beta_1$ y descuento de línea):** Dentro de cada producto en $S_0$, la desviación máxima del precio es **0,00 BDT** (`precio_identificable: false`) y la de la tasa de descuento de línea es **0,00** (`descuento_identificable: false`, absorbidas por $\alpha_i$). En consecuencia, **la elasticidad-precio no es identificable con estos datos** y el modelo cumple un rol descriptivo; la respuesta real de volumen se acota mediante umbrales de equilibrio y debe medirse en el piloto con grupo de control.
 
-### Diagnósticos de Supuestos Clásicos
-1. **Normalidad (Jarque-Bera, $p = 0.000$):** Por el Teorema del Límite Central (TLC) con $N = 19.440$, los estimadores son asintóticamente normales e insesgados.
-2. **Homocedasticidad (Breusch-Pagan, $p = 0.014$):** Se detectó heterocedasticidad leve, corregida exhaustivamente con matriz de covarianzas robusta **White HC1**.
-3. **Multicolinealidad (VIF Máximo = 2.73):** Todos los factores VIF están muy por debajo de 5, confirmando ortogonalidad entre regresores.
+### Resultados de la Estimación MCO desde el DW (`modelizacion_mco.py`)
+- **Observaciones del Panel Balanceado:** **19.200** (20 productos × **160 días completos** × 3 sucursales × 2 canales; excluye los días parciales inicial y final).
+- **Bondad de Ajuste (`mco_diagnosticos.json`):** Modelo A $R^2 = 0,519$ ($R^2$ solo delivery $= 0,518$); Modelo B $R^2 = 0,008$.
+- **Motor Comercial Delivery ($\delta = +0,2003$, $p < 0,001$):** El canal `delivery` genera un **+22,2 % más volumen** que el salón presencial ($e^{0,2003} - 1$).
+- **Efecto Negativo de Cupones ($\beta_3 = -0,0094$, $p = 0,0014$ en Modelo A; $-0,0078$, $p = 0,0003$ en Modelo B):** Mayor intensidad de cupón se asocia a menor volumen por celda y por pedido, consistente con canibalización sin expansión de demanda.
+- **Homogeneidad Territorial ($\gamma_{\text{suc2}} = -0,0026, p = 0,082$; $\gamma_{\text{suc3}} = -0,0028, p = 0,041$):** Efectos económicamente despreciables ($< 0,3\%$), sin justificación para discriminar precios por sucursal.
+- **Fin de semana ($\theta = +0,0031$, $p = 0,025$):** Efecto marginal muy pequeño ($+0,3\%$).
+- **Diagnósticos (`mco_diagnosticos.json`):** Jarque-Bera $= 103,32$ ($p < 0,001$; asimetría leve $-0,172$, curtosis en exceso $0,105$, inferencia asintótica válida con $n = 19.200$); dependencia intraclúster tratada con errores agrupados **CR1**. *(La formulación pooled histórica de `19.440` observaciones sin efectos fijos —$\beta_1 = -0,0792$, $R^2 = 0,369$, Breusch-Pagan $p = 0,014$, VIF $= 2,73$— se conserva solo como referencia en [`ejecucion_matricial_y_statsmodels.py`](ejecucion_matricial_y_statsmodels.py)).*
 
-### Simulación de Escenarios y Análisis de Sensibilidad (Recalibrada con COGS Auditado Etapa 1)
-> **Nota de integración:** [`modelizacion_mco.py`](modelizacion_mco.py) y [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) consumen directamente el COGS unitario oficial de Etapa 1 ([`productos_oficiales_s0.csv`](resultados_modelizacion/productos_oficiales_s0.csv): ingredientes + 12 % de merma en frescos + empaque). Las elasticidades OLS permanecen invariantes porque dependen únicamente de precios y cantidades.
+### Simulación de Escenarios y Umbrales de Tolerancia (COGS Auditado Etapa 1)
+> **Nota de integración:** [`modelizacion_mco.py`](modelizacion_mco.py) y [`optimizacion_lp_e3.py`](optimizacion_lp_e3.py) consumen el COGS unitario oficial de Etapa 1 ([`productos_oficiales_s0.csv`](resultados_modelizacion/productos_oficiales_s0.csv): ingredientes + 12 % de merma en frescos + empaque).
 
-| Escenario | Costo Descuentos | Margen Contribución Post-Cupón (%) | Total Descuentos (BDT) | Margen Semestral (BDT) | Ahorro vs E1 (BDT) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **E1 — Línea Base Actual (S₀)** | **7.24%** *(s/ subtotal neto)* | **49.41%** *(50.64% s/ ventas netas; 51.84% pre-cupón)* | 78.843.704 | 538.085.603 | 0 BDT (Ref.) |
-| **E2 — Reasignación Moderada** | **2.02%** *(s/ lista; 2.04% s/ subtotal E2)* | **53.10%** *(s/ ventas netas; 52.46% s/ subtotal; 53.67% pre-cupón)* | 23.046.530 | 593.882.777 | **+55.797.174 BDT** |
-| **E3 — Óptimo LP Resuelto (Fase 5)** | **2.77%** *(31.27M: 14.15M línea + 17.12M cupón)* | **52.76%** *(s/ VN; 51.96% s/ subtotal; EBIT 26.76% = 297.03M)* | 31.271.290 | 585.658.011 | **+47.572.408 BDT** *(+35.20M EBIT)* |
+| Escenario | Costo Descuentos (s/ subtotal) | Margen Post-Cupón (% s/ VN) | Total Descuentos (BDT) | Margen Semestral (BDT) | Ahorro vs E1 (BDT) | Umbral VN / Margen |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **E1 — Línea Base Actual (S₀)** | **7,24 %** | **50,64 %** *(49,41 % s/ subt.; 51,84 % pre-cupón)* | 78.843.704 | 538.085.603 | 0 BDT (Ref.) | — |
+| **E2 — Reasignación Moderada** | **2,60 %** | **52,84 %** *(52,20 % s/ subt.; 53,41 % pre-cupón)* | 29.282.195 | 587.647.112 | **+49.561.508 BDT** | **4,46 %** VN / **8,43 %** margen |
+| **E3 — Óptimo LP Resuelto (Fase 5)** | **2,77 %** *(14,15M línea + 17,12M cupón)* | **52,76 %** *(51,96 % s/ subt.; EBIT 26,76 % = 297,03M)* | 31.271.291 | 585.658.016 | **+47.572.413 BDT** *(+35,20M EBIT)* | **4,29 %** VN / **8,12 %** margen |
 
 > [!TIP]
-> **Umbral de Quiebre de Equilibrio (9.40%):** En el análisis de sensibilidad recalibrado con el COGS auditado de Etapa 1, la demanda total tendría que contraerse más de un **9.40%** (pérdida de 469.332 unidades) para que el Escenario E2 deje de ser superior a la línea base E1; el umbral propio de E3 es **≈8.12%**. Dado que la elasticidad-precio estimada es $\beta_1 = -0.0792$, la caída real esperada es menor a **0.5%**, asegurando la viabilidad comercial y financiera de la reasignación.
+> **Umbrales de Equilibrio y Rango Seguro de Piloto (4,00 %–11,18 %):** Al no ser identificable la elasticidad-precio con los datos históricos, la viabilidad de cada escenario frente a caídas de volumen se evalúa mediante sus umbrales exactos ([`umbrales_volumen_e1_e2_e3.csv`](resultados_modelizacion/umbrales_volumen_e1_e2_e3.csv)): en **E2**, el criterio más estricto es **4,46 %** para ventas netas (**8,43 %** para margen); en **E3**, **4,29 %** para ventas netas (**8,12 %** para margen). Además, [`sensibilidad_promover_e3.csv`](resultados_modelizacion/sensibilidad_promover_e3.csv) demuestra que el descuento de los 7 productos `PROMOVER` puede variar dentro del rango seguro **4,00 % a 11,18 %** cumpliendo todas las metas $S_1$.
 
 ### Artefactos de la Fase de Modelización
 - Script ejecutable en Python: [`modelizacion_mco.py`](modelizacion_mco.py)
@@ -346,7 +344,7 @@ JuiceCorner-DataScience/
 │   └── auditoria/                                    # Trazabilidad y chequeos de órdenes de compra (OC)
 ├── Docs/                                             # Documentación organizada por materias principales
 │   ├── AVANCE_POR_MATERIAS.md                        # Índice maestro: bases teóricas y avance por asignatura
-│   ├── 00_Proyecto_Integrador/                       # Capítulo I, Informe Consolidado (Fases 1–5) y presentaciones
+│   ├── 00_Proyecto_Integrador/                       # Capítulo I, Informe Final (Fases 1–6) y presentaciones
 │   ├── 01_Ingenieria_Datos_DW/                       # Justificación OLTP 3FN, Decálogo DW v3.0 e Informe de cambios
 │   ├── 02_Estadistica/                               # Inferencia en R (Rmd conectado al DW), ANOVA, Kruskal-Wallis, Pearson r
 │   ├── 03_Modelizacion_MCO/                          # Guía matricial MCO, Documentos A/B, bases y avance
@@ -377,7 +375,7 @@ JuiceCorner-DataScience/
 ├── reporte_modelizacion_mco.html                     # Reporte ejecutivo y analítico de la modelización MCO
 ├── optimizacion_lp_e3.py                             # Solver LP simplificado (21 variables — HiGHS) para Escenario E3
 ├── propuesta_optimizacion_lp_e3.html                 # Reporte interactivo de política óptima E3 y comparativa P&L
-├── resultados_modelizacion/                          # Salidas MCO, Etapa 1 y política E3 LP
+├── resultados_modelizacion/                          # Salidas MCO (DW v3.0), Etapa 1, umbrales E1–E3 y política/sensibilidad E3 LP
 ├── JuiceCorner_DW.sql                                # DDL del Data Warehouse dimensional (Modelo Estrella)
 ├── JuiceCorner_OLTP.sql                              # DDL de la base de datos transaccional (19 tablas 3FN)
 └── README.md                                         # Portal de documentación centralizada del proyecto

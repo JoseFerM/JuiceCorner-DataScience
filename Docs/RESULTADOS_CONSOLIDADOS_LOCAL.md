@@ -14,8 +14,8 @@ Archivo maestro único que consolida los resultados verificados almacenados loca
 |---|---|---|---|
 | **Finanzas y Marketing** | [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md), [`EXPLICACION_RESULTADOS_FINANCIEROS.md`](05_Finanzas_y_Marketing/EXPLICACION_RESULTADOS_FINANCIEROS.md), [`ETAPA1_PASO1_AUDITORIA_INSUMOS.md`](05_Finanzas_y_Marketing/ETAPA1_PASO1_AUDITORIA_INSUMOS.md) | [`explicacion_resultados_financieros.html`](05_Finanzas_y_Marketing/explicacion_resultados_financieros.html) | [`05_Finanzas_y_Marketing/resultados/`](05_Finanzas_y_Marketing/resultados/) (9 archivos) |
 | **Estadística e Inferencia** | [`BASES_Y_AVANCE_ESTADISTICA.md`](02_Estadistica/BASES_Y_AVANCE_ESTADISTICA.md), [`CENTRALIZACION_ESTADISTICA_PROYECTO.md`](02_Estadistica/CENTRALIZACION_ESTADISTICA_PROYECTO.md) | [`CENTRALIZACION_ESTADISTICA_PROYECTO.html`](02_Estadistica/CENTRALIZACION_ESTADISTICA_PROYECTO.html), [`Fase3_Analisis_Estadistico_JuiceCorner.html`](02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.html) | [`02_Estadistica/resultados/`](02_Estadistica/resultados/) (3 archivos) |
-| **Modelización MCO** | [`BASES_Y_AVANCE_MODELIZACION.md`](03_Modelizacion_MCO/BASES_Y_AVANCE_MODELIZACION.md), [`Documento_B_Aplicacion_Proyecto_Integrador_MCO.md`](03_Modelizacion_MCO/Documento_B_Aplicacion_Proyecto_Integrador_MCO.md) | [`reporte_modelizacion_mco.html`](03_Modelizacion_MCO/resultados/reporte_modelizacion_mco.html), [`guia_estudio_matricial_mco.html`](03_Modelizacion_MCO/resultados/guia_estudio_matricial_mco.html) | [`03_Modelizacion_MCO/resultados/`](03_Modelizacion_MCO/resultados/) (4 archivos + 2 HTML) |
-| **Optimización LP (E3)** | [`BASES_Y_AVANCE_OPTIMIZACION.md`](04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md) | [`propuesta_optimizacion_lp_e3.html`](04_Optimizacion/resultados/propuesta_optimizacion_lp_e3.html) | [`04_Optimizacion/resultados/`](04_Optimizacion/resultados/) (3 archivos + 1 HTML) |
+| **Modelización MCO** | [`BASES_Y_AVANCE_MODELIZACION.md`](03_Modelizacion_MCO/BASES_Y_AVANCE_MODELIZACION.md), [`Documento_B_Aplicacion_Proyecto_Integrador_MCO.md`](03_Modelizacion_MCO/Documento_B_Aplicacion_Proyecto_Integrador_MCO.md), [`Identificacion_DW_y_Estimacion_Matricial_MCO.md`](03_Modelizacion_MCO/Identificacion_DW_y_Estimacion_Matricial_MCO.md) | [`reporte_modelizacion_mco.html`](03_Modelizacion_MCO/resultados/reporte_modelizacion_mco.html), [`guia_estudio_matricial_mco.html`](03_Modelizacion_MCO/resultados/guia_estudio_matricial_mco.html) | [`03_Modelizacion_MCO/resultados/`](03_Modelizacion_MCO/resultados/) (10 archivos + 2 HTML) |
+| **Optimización LP (E3)** | [`BASES_Y_AVANCE_OPTIMIZACION.md`](04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md) | [`propuesta_optimizacion_lp_e3.html`](04_Optimizacion/resultados/propuesta_optimizacion_lp_e3.html) | [`04_Optimizacion/resultados/`](04_Optimizacion/resultados/) (4 CSV + 1 HTML) |
 
 ---
 ## 1. Finanzas y Marketing (`Docs/05_Finanzas_y_Marketing/resultados/` & `base_oficial/`)
@@ -51,29 +51,32 @@ Archivo maestro único que consolida los resultados verificados almacenados loca
 
 ## 3. Modelización Empresarial I — MCO (`Docs/03_Modelizacion_MCO/resultados/` & `resultados_modelizacion/`)
 
-- **Especificación:** Panel log-lineal de `19.440` observaciones (20 productos $\times$ 162 días $\times$ 3 sucursales $\times$ 2 canales), $R^2 = 0{,}369$ ($R^2_{\text{adj}} = 0{,}369$), $F = 1.896$ ($p < 0{,}001$), errores robustos White HC1 y $\text{VIF}_{\max} = 2{,}73 < 5$.
+- **Especificación vigente (DW v3.0 — `modelizacion_mco.py`):** Panel log-lineal de `19.200` observaciones (20 productos $\times$ 160 días completos $\times$ 3 sucursales $\times$ 2 canales desde `dbo.v_panel_diario`), con **efectos fijos por producto** y errores estándar agrupados por producto (**CR1**, 20 clústeres).
+- **Prueba de identificación (`mco_diagnosticos.json`):** Desviación máxima dentro de cada producto = `0,00 BDT` en precio (`precio_identificable: false`) y `0,00` en descuento (`descuento_identificable: false`); por ello **la elasticidad-precio no es identificable con estos datos** y no se estima caída esperada por elasticidad.
+- **Bondad de ajuste y diagnósticos (`mco_diagnosticos.json`):** Modelo A ($\ln Q$) $R^2 = 0{,}5192$ ($R^2$ solo `delivery` $= 0{,}5180$); Modelo B ($\ln(\text{unidades/pedido})$) $R^2 = 0{,}0080$; Jarque-Bera $= 103{,}32$ ($p = 3{,}67 \times 10^{-23}$, asimetría $-0{,}172$, curtosis en exceso $0{,}105$, inferencia asintótica válida con $n = 19.200$).
 
-| Variable | Coeficiente | Error Est. | t-valor | p-valor | IC 95 % |
-|---|---:|---:|---:|---:|---|
-| `const` | 5.952257 | 0.046399 | 128.29 | 0 | [5.861312, 6.043202] |
-| `ln_P` | -0.079188 | 0.007634 | -10.37 | 3.816e-25 | [-0.094151, -0.064225] |
-| `D_it_avg` | 0.000610 | 0.000209 | 2.91 | 0.003577 | [0.000200, 0.001021] |
-| `Desc_it_avg` | -0.011331 | 0.000846 | -13.39 | 1.053e-40 | [-0.012989, -0.009672] |
-| `Delivery_it` | 0.200883 | 0.001901 | 105.66 | 0 | [0.197156, 0.204609] |
-| `Sucursal_2` | -0.002300 | 0.002329 | -0.99 | 0.3234 | [-0.006864, 0.002265] |
-| `Sucursal_3` | -0.002814 | 0.002328 | -1.21 | 0.2268 | [-0.007378, 0.001750] |
+### 3.1 Coeficientes Principales — Modelo A (`mco_coeficientes_modelo_A.csv`, sin los 19 efectos fijos de producto)
 
-- **Hallazgos clave MCO:**
-  - Elasticidad precio $\beta_{\ln P} = -0{,}0792$: demanda altamente inelástica.
-  - Canal `delivery`: $+0{,}2009$ en $\ln Q$ ($+22{,}3\%$ más volumen que `dine_in`).
-  - **Escenario E2 (Heurístico Moderado):** `2,02 %` costo de descuentos (`23,05M BDT`), margen post-cupón `52,46 %` s/ subtotal (`53,10 %` s/ ventas netas; `593,88M BDT`), **umbral de equilibrio de caída de volumen = `9,40 %`**.
-  - **Actualización DW v3.0 (`modelizacion_mco.py`):** Verificación de efectos fijos por producto (`mco_coeficientes_modelo_A.csv`, `mco_coeficientes_modelo_B.csv`, `mco_diagnosticos.json`, 19.200 obs / 160 días completos) y simulación `E1`/`E2` por tramo 45 % / 60 % (`escenarios_e1_e2.csv`, `politica_descuentos_e2.csv`: `2,60 %` desc., `52,84 %` margen s/ VN, umbral `8,43 %`).
+| Variable | Coeficiente | Error Est. (CR1) | t-valor | p-valor |
+|---|---:|---:|---:|---:|
+| `const` (prod. ref.) | 5.469618 | 0.006512 | 839.92 | < 0.0001 |
+| `delivery` | 0.200340 | 0.001263 | 158.56 | < 0.0001 |
+| `suc_2` | -0.002589 | 0.001409 | -1.84 | 0.0819 |
+| `suc_3` | -0.002774 | 0.001267 | -2.19 | 0.0412 |
+| `cupon_pct` | -0.009411 | 0.002519 | -3.74 | 0.0014 |
+| `fin_de_semana` | 0.003052 | 0.001258 | 2.43 | 0.0254 |
+
+- **Hallazgos clave MCO (DW v3.0):**
+  - Canal `delivery`: $+0{,}2003$ en $\ln Q$ ($+22{,}2\%$ más volumen que `dine_in`; $\ln(\text{ratio pedidos}) = 0{,}1990$). En Modelo B (`mco_coeficientes_modelo_B.csv`), `cupon_pct = -0,00785` ($p = 0{,}0003$).
+  - **Escenario E2 (`escenarios_e1_e2.csv`, regla 45 % / 60 % y 20 % cupones):** `2,60 %` costo de descuentos (`29,28M BDT`: `15,59M` línea + `13,69M` cupones), margen post-cupón `52,84 %` s/ ventas netas (`52,20 %` s/ subtotal; `587,65M BDT`, `+49,56M` vs E1), EBIT `27,91 %` (`310,40M BDT`), **umbrales de equilibrio (`umbrales_volumen_e1_e2_e3.csv`): `4,46 %` en ventas netas (más estricto) y `8,43 %` en margen total**.
+  - *Referencia histórica pooled (`19.440` obs sin efectos fijos, `ejecucion_matricial_y_statsmodels.py` / `coeficientes_mco.csv`):* $\beta_{\ln P} = -0{,}0792$, $R^2 = 0{,}369$, E2 `2,02 %` desc. / `53,10 %` VN / umbral `9,40 %`.
 
 ---
 
 ## 4. Optimización LP — Escenario E3 (`Docs/04_Optimizacion/resultados/` & `optimizacion_lp_e3.py`)
 
-- **Modelo:** Programación Lineal de **21 variables** ($d_1\dots d_{20}$ y cupones $K$), con volumen de $4.995.377$ uds como caso base, precios de lista y carta constantes; la caída de volumen se valida contra el umbral de equilibrio (≈8.12 % en E3).
+- **Modelo:** Programación Lineal de **21 variables** ($d_1\dots d_{20}$ y cupones $K$) resuelta con `scipy.optimize.linprog(..., method="highs")` y restricción directa del piso oficial ($Z \ge 0{,}5175 \cdot \text{Ventas Netas}$, cumplida con `11,17M BDT` de holgura), con volumen base de $4.995.377$ uds, precios de lista y carta constantes.
+- **Umbrales de equilibrio de E3 (`umbrales_volumen_e1_e2_e3.csv`):** **4,29 %** en ventas netas (criterio más estricto) y **8,12 %** en margen total, a validar mediante piloto con grupo de control.
 - **KPIs alcanzados en E3 vs. Metas $S_1$:**
   - Descuento total s/ subtotal: **2.77 %** (Meta: $\le 5.00\%$)
   - Margen bruto post-cupón s/ subtotal: **51.96 %** (referencia; la meta oficial es s/ ventas netas)
@@ -119,3 +122,16 @@ Archivo maestro único que consolida los resultados verificados almacenados loca
 | 18 | Club Sandwich Deluxe | EXCLUIR_PROMO | No | 300 | 178.11 | 249,542 | 6.67% | **0.00%** | 25,425,834 | **30,416,674** |
 | 19 | Exotic Fruit Bowl | PROMOVER | Sí | 200 | 70.72 | 250,016 | 0.00% | **4.00%** | 32,322,068 | **30,321,940** |
 | 20 | Caesar Salad with Chicken | LIMITAR_PROMO | No | 320 | 162.35 | 249,265 | 9.38% | **0.00%** | 31,818,677 | **39,296,627** |
+
+### 4.3 Análisis de Sensibilidad en `PROMOVER` (`sensibilidad_promover_e3.csv`)
+
+Con volumen constante, la rebaja de los 7 productos `PROMOVER` puede subir desde **4,00 %** (óptimo de máximo margen) hasta **11,18 %** (techo seguro donde el margen toca exactamente el piso de `51,75 %` s/ VN), cumpliendo simultáneamente las tres metas $S_1$:
+
+| Descuento `PROMOVER` | Descuento Total (% s/ subt.) | Margen Post-Cupón (% s/ VN) | Ventas Netas (BDT) | Margen Post-Cupón (BDT) | Cumple Metas $S_1$ |
+|---:|---:|---:|---:|---:|:---:|
+| **4.00 %** *(E3 óptimo)* | 2.77 % | 52.76 % | 1,110,113,559.45 | 585,658,016.35 | Sí |
+| 6.00 % | 3.37 % | 52.48 % | 1,103,664,853.05 | 579,209,309.95 | Sí |
+| 8.00 % | 3.96 % | 52.20 % | 1,097,216,146.65 | 572,760,603.55 | Sí |
+| 10.00 % | 4.57 % | 51.92 % | 1,090,767,440.25 | 566,311,897.15 | Sí |
+| **11.18 %** *(techo seguro)* | 4.93 % | **51.75 %** | 1,086,954,642.59 | 562,499,099.49 | Sí |
+| 12.00 % | 5.18 % | 51.63 % | 1,084,318,733.85 | 559,863,190.75 | **No** |

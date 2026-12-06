@@ -822,16 +822,16 @@ La Tabla 19 presenta dos modelos. El modelo A explica el logaritmo de las unidad
 
 | Variable | A: coeficiente | A: error estándar | A: p | B: coeficiente | B: error estándar | B: p |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Constante (producto de referencia) | 5,5377 | 0,0098 | < 0,001 | 0,7755 | 0,0067 | < 0,001 |
-| Delivery (δ) | 0,2002 | 0,0012 | < 0,001 | 0,0005 | 0,0005 | 0,295 |
-| Gulshan (γ<sub>2</sub>) | −0,0023 | 0,0014 | 0,116 | −0,0005 | 0,0004 | 0,223 |
-| Banani (γ<sub>3</sub>) | −0,0028 | 0,0012 | 0,037 | 0,0003 | 0,0007 | 0,676 |
-| Intensidad del cupón (β<sub>3</sub>) | −0,0094 | 0,0010 | < 0,001 | −0,0085 | 0,0007 | < 0,001 |
-| Fin de semana (θ) | 0,0031 | 0,0012 | 0,021 | 0,0005 | 0,0006 | 0,408 |
+| Constante (producto de referencia) | 5,4696 | 0,0065 | < 0,001 | 0,7114 | 0,0046 | < 0,001 |
+| Delivery (δ) | 0,2003 | 0,0013 | < 0,001 | 0,0006 | 0,0005 | 0,212 |
+| Gulshan (γ<sub>2</sub>) | −0,0026 | 0,0014 | 0,082 | −0,0008 | 0,0005 | 0,100 |
+| Banani (γ<sub>3</sub>) | −0,0028 | 0,0013 | 0,041 | 0,0003 | 0,0007 | 0,666 |
+| Intensidad del cupón (β<sub>3</sub>) | −0,0094 | 0,0025 | 0,001 | −0,0078 | 0,0018 | < 0,001 |
+| Fin de semana (θ) | 0,0031 | 0,0013 | 0,025 | 0,0005 | 0,0006 | 0,451 |
 
-*Fuente: Elaboración propia con `modelizacion_mco.py` (modo `--csv`) sobre los datos del repositorio. Modelo A: n = 19.200; R² = 0,524; 20 clústeres. Modelo B: n = 19.200; R² = 0,068. Los 19 efectos fijos de producto no se muestran. Pruebas t con 19 grados de libertad.*
+*Fuente: Elaboración propia con `modelizacion_mco.py` sobre las vistas de `JuiceCorner_DW` (`mco_coeficientes_modelo_A.csv`, `mco_coeficientes_modelo_B.csv`). Modelo A: n = 19.200; R² = 0,519; 20 clústeres. Modelo B: n = 19.200; R² = 0,008. Los 19 efectos fijos de producto no se muestran. Pruebas t con 19 grados de libertad.*
 
-El modelo A explica el 52,4 % de la variación del logaritmo de las unidades. Casi todo ese ajuste proviene del canal: el domicilio por sí solo explica 51,8 %, y los efectos fijos de producto aportan poco, porque la demanda es plana entre productos (Tabla 15). El modelo B tiene un ajuste bajo (6,8 %), como corresponde a una variable de tamaño de pedido con poca variación.
+El modelo A explica el 51,9 % de la variación del logaritmo de las unidades. Casi todo ese ajuste proviene del canal: el domicilio por sí solo explica 51,8 %, y los efectos fijos de producto aportan poco, porque la demanda es plana entre productos (Tabla 15). El modelo B tiene un ajuste bajo (0,8 %), como corresponde a una variable de tamaño de pedido con poca variación.
 
 ### 3.6.3 Validación de supuestos e identificación
 
@@ -841,9 +841,9 @@ El modelo A explica el 52,4 % de la variación del logaritmo de las unidades. Ca
 | :--- | :--- | :--- | :--- |
 | Identificación de la elasticidad-precio | Desviación máxima del precio dentro de cada producto | 0,00 BDT | No identificable; no se estima elasticidad |
 | Identificación de la rebaja | Desviación máxima de la tasa de rebaja dentro de cada producto | Prácticamente cero (8,7 × 10⁻¹⁶ pp) | Igual que la fila anterior; la rebaja no entra en el modelo |
-| Normalidad de los residuos | Jarque-Bera (Jarque y Bera, 1987); asimetría; curtosis en exceso | JB = 101,74 (p < 0,001); asimetría −0,17; curtosis 0,10 | Se rechaza, pero la asimetría es leve; con 19.200 observaciones la inferencia se apoya en la normalidad asintótica |
+| Normalidad de los residuos | Jarque-Bera (Jarque y Bera, 1987); asimetría; curtosis en exceso | JB = 103,32 (p < 0,001); asimetría −0,17; curtosis 0,10 | Se rechaza, pero la asimetría es leve; con 19.200 observaciones la inferencia se apoya en la normalidad asintótica |
 | Multicolinealidad | Factor de inflación de varianza (VIF) | Máximo 1,33 (Gulshan y Banani); resto ≈ 1,00 | Sin problema |
-| Aporte de los efectos de producto | R² del modelo A frente a R² con delivery solo | 0,524 frente a 0,518 | Los efectos de producto aportan poco; la demanda es plana |
+| Aporte de los efectos de producto | R² del modelo A frente a R² con delivery solo | 0,519 frente a 0,518 | Los efectos de producto aportan poco; la demanda es plana |
 | Heterocedasticidad y autocorrelación | No calculadas | — | Se cubren con errores agrupados por producto; no se someten a prueba |
 
 *Fuente: Elaboración propia con `modelizacion_mco.py` (`mco_diagnosticos.json`); el VIF se calcula con statsmodels (Seabold y Perktold, 2010).*
@@ -854,13 +854,13 @@ La normalidad se rechaza, como es previsible con 19.200 observaciones. La asimet
 
 **Precio y rebaja.** El modelo no permite medir cuánto cambia la cantidad cuando cambia el precio o la rebaja, porque ambos son constantes dentro de cada producto. Por eso no se reporta una elasticidad. La única evidencia disponible es que la demanda es plana entre productos (Tabla 15). La Tabla 5 registra que no hay datos de respuesta de la demanda ante cambios de descuento; esa respuesta solo puede medirse con un piloto con grupo de control.
 
-**Cupones.** El coeficiente β<sub>3</sub> = −0,0094 (p < 0,001) indica que un punto porcentual más de intensidad del cupón en la celda reduce la cantidad en 0,93 %. En el modelo B, la misma variación reduce las unidades por pedido en 0,85 %. El signo es coherente con que el cupón se aplique a órdenes que se habrían hecho igual, pero el modelo no separa ese efecto de otros factores y no permite afirmar causalidad.
+**Cupones.** El coeficiente β<sub>3</sub> = −0,0094 (p = 0,001) indica que un punto porcentual más de intensidad del cupón en la celda reduce la cantidad en 0,94 %. En el modelo B, la misma variación reduce las unidades por pedido en 0,78 % (p < 0,001). El signo es coherente con que el cupón se aplique a órdenes que se habrían hecho igual, pero el modelo no separa ese efecto de otros factores y no permite afirmar causalidad.
 
-**Canal.** El coeficiente δ = +0,2002 (p < 0,001) indica que el domicilio vende 22,2 % más unidades que el salón (e<sup>0,2002</sup> − 1). Es una asociación observada, no un efecto causal probado.
+**Canal.** El coeficiente δ = +0,2003 (p < 0,001) indica que el domicilio vende 22,2 % más unidades que el salón (e<sup>0,2003</sup> − 1). Es una asociación observada, no un efecto causal probado.
 
-**Sucursales.** Gulshan no es significativo (p = 0,116). Banani es significativo al 5 % (p = 0,037), pero su efecto es de −0,28 %, es decir, económicamente despreciable. Las tres sucursales se comportan de forma prácticamente igual, lo que confirma el resultado descriptivo y no justifica promociones diferenciadas por local.
+**Sucursales.** Gulshan no es significativo (p = 0,082). Banani es significativo al 5 % (p = 0,041), pero su efecto es de −0,28 %, es decir, económicamente despreciable. Las tres sucursales se comportan de forma prácticamente igual, lo que confirma el resultado descriptivo y no justifica promociones diferenciadas por local.
 
-**Fin de semana.** El efecto es de +0,3 % (p = 0,021), muy pequeño.
+**Fin de semana.** El efecto es de +0,31 % (p = 0,025), muy pequeño.
 
 ### 3.6.5 Escenarios de política
 
@@ -928,7 +928,7 @@ Las cinco orientaciones de Modelización Empresarial I se contrastaron con los r
 | Orientación | Resultado del modelo | Estado |
 | :--- | :--- | :--- |
 | Si la elasticidad es baja en productos de alto margen, se pueden recortar descuentos sin perder volumen | La elasticidad-precio no es identificable: el precio y la rebaja no varían dentro de cada producto. | No verificable con estos datos |
-| Si delivery es significativo, diseñar promociones solo para ese canal | δ = +0,2002 (p < 0,001): el domicilio vende 22,2 % más unidades que el salón. | Confirmado (asociación observada) |
+| Si delivery es significativo, diseñar promociones solo para ese canal | δ = +0,2003 (p < 0,001): el domicilio vende 22,2 % más unidades que el salón. | Confirmado (asociación observada) |
 | Si alguna sucursal es significativa, diferenciar promociones por local | Gulshan no es significativo (p = 0,116). Banani es significativo al 5 % (p = 0,037), pero con efecto de −0,28 %, despreciable. | No aplica en la práctica |
 | Usar los parámetros estimados para simular escenarios con precios y carta constantes y evaluar la caída de volumen contra el umbral | E1, E2 y E3 resueltos sobre la base auditada. Los umbrales de caída de volumen son 4,46 % (E2) y 4,29 % (E3) para ventas netas. | Completado |
 | Reasignar la mezcla para elevar el margen total de 50,64 % a 51,75 % o más | E2 alcanza 52,84 % s/ ventas netas y E3 alcanza 52,76 % s/ ventas netas, solo en simulación con volumen constante. | Completado (en simulación) |

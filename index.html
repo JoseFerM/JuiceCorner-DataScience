@@ -177,7 +177,7 @@
             <span class="text-base shrink-0">📈</span>
             <div class="min-w-0">
               <div class="font-bold leading-tight truncate">Modelización MCO & Escenarios</div>
-              <div class="text-[10px] text-slate-500 dark:text-slate-400 font-normal truncate">Elasticidad β₁=-0.079, Sensibilidad</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 font-normal truncate">Efectos Fijos CR1, Umbrales E2/E3</div>
             </div>
           </div>
           <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold shrink-0">Fase 4 & 5</span>
@@ -1041,30 +1041,30 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
               <span>📈 Fase 4: Modelización Empresarial I · 4to Semestre LCD</span>
             </span>
             <span class="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/20 backdrop-blur text-xs font-semibold text-purple-200 border border-purple-400/30">
-              📊 Mínimos Cuadrados Ordinarios (MCO) con Errores Robustos White (HC1)
+              📊 Mínimos Cuadrados Ordinarios (MCO) · Efectos Fijos + Errores Agrupados CR1
             </span>
             <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/20 backdrop-blur text-xs font-semibold text-emerald-200 border border-emerald-400/30">
-              ✓ Panel Balanceado 19.440 Observaciones
+              ✓ Panel Balanceado 19.200 Observaciones (JuiceCorner_DW)
             </span>
           </div>
           <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">
             Modelo Econométrico de Demanda, Elasticidad-Precio y Simulación de Escenarios
           </h2>
           <p class="text-xs sm:text-sm text-indigo-100 max-w-4xl leading-relaxed">
-            Estimación cuantitativa sobre panel diario para evaluar la sensibilidad de la demanda ante variaciones de precios y descuentos. Demuestra con significancia extrema (p &lt; 0.001) que la demanda de Juice Corner BD es <strong>altamente inelástica (&beta;₁ = -0.0792)</strong>, justificando el recorte inmediato de <strong>55,80 millones de BDT</strong> en subsidios ciegos.
+            Estimación cuantitativa sobre panel diario completo (160 días) con efectos fijos de producto y errores agrupados CR1 (20 clústeres). Demuestra la <strong>no identificabilidad de &beta;₁</strong> (precio y rebaja constantes dentro de cada producto) y justifica el recorte de subsidios ciegos con <strong>+49,56M BDT</strong> (E2) y <strong>+47,57M BDT</strong> (E3 LP).
           </p>
 
           <!-- Equation Box -->
           <div class="mt-4 p-4 rounded-2xl bg-slate-950/80 border border-indigo-500/40 text-emerald-300 font-mono text-xs sm:text-sm shadow-inner overflow-x-auto">
             <div class="text-[11px] text-slate-400 mb-1 font-sans font-semibold uppercase tracking-wider">Ecuación Econométrica Log-Lineal Estimada:</div>
             <div class="font-bold text-sm sm:text-base text-emerald-400">
-              ln(Q<sub>it</sub>) = 5.9523 - 0.0792 · ln(P<sub>it</sub>) + 0.0006 · D<sub>it</sub> - 0.0113 · Desc<sub>it</sub> + 0.2009 · Delivery<sub>it</sub> - 0.0023 · Gulshan - 0.0028 · Banani + u<sub>it</sub>
+              ln(Q<sub>it</sub>) = &alpha;<sub>i</sub> + 0.2003 · Delivery<sub>it</sub> - 0.0026 · Gulshan - 0.0028 · Banani - 0.0094 · Cupón<sub>it</sub> + 0.0031 · FinSem<sub>t</sub> + u<sub>it</sub>
             </div>
             <div class="text-[11px] text-slate-300 mt-2 font-sans flex flex-wrap gap-4">
-              <span>R² Ajustado: <strong class="text-white">0.369</strong></span>
-              <span>Estadístico F: <strong class="text-white">1,896 (p = 0.000)</strong></span>
-              <span>Observaciones: <strong class="text-white">19,440</strong></span>
-              <span>Corrección: <strong class="text-emerald-300">White HC1 Robusto</strong></span>
+              <span>R² Modelo A: <strong class="text-white">0.519</strong></span>
+              <span>Clústeres: <strong class="text-white">20 productos (CR1)</strong></span>
+              <span>Observaciones: <strong class="text-white">19,200</strong></span>
+              <span>Corrección: <strong class="text-emerald-300">Efectos Fijos + CR1</strong></span>
             </div>
           </div>
 
@@ -1102,17 +1102,17 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         <div class="glass-card rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
           <span class="text-[11px] font-bold uppercase text-slate-500">Observaciones Panel</span>
-          <div class="text-xl sm:text-2xl font-black font-mono text-indigo-600 dark:text-indigo-400 mt-1">19.440</div>
-          <p class="text-xs text-slate-500 mt-0.5">20 prod × 162d × 3suc × 2can</p>
+          <div class="text-xl sm:text-2xl font-black font-mono text-indigo-600 dark:text-indigo-400 mt-1">19.200</div>
+          <p class="text-xs text-slate-500 mt-0.5">20 prod × 160d × 3suc × 2can</p>
           <div class="mt-2 text-[10px] text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-1.5 font-mono">
             Panel Diario Balanceado
           </div>
         </div>
 
         <div class="glass-card rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
-          <span class="text-[11px] font-bold uppercase text-slate-500">R² Ajustado</span>
-          <div class="text-xl sm:text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-1">0.369</div>
-          <p class="text-xs text-slate-500 mt-0.5">F = 1.896 (p &lt; 0.001)</p>
+          <span class="text-[11px] font-bold uppercase text-slate-500">R² Modelo A (FE)</span>
+          <div class="text-xl sm:text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-1">0.519</div>
+          <p class="text-xs text-slate-500 mt-0.5">20 clústeres (CR1)</p>
           <div class="mt-2 text-[10px] text-emerald-600 dark:text-emerald-400 border-t border-slate-100 dark:border-slate-800 pt-1.5 font-mono">
             Alta Capacidad Explicativa
           </div>
@@ -1120,17 +1120,17 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
 
         <div class="glass-card rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
           <span class="text-[11px] font-bold uppercase text-slate-500">&beta;₁ Elasticidad Precio</span>
-          <div class="text-xl sm:text-2xl font-black font-mono text-amber-600 dark:text-amber-400 mt-1">-0.0792</div>
-          <p class="text-xs text-slate-500 mt-0.5">t = -10.37 (p &lt; 0.001)</p>
+          <div class="text-xl sm:text-2xl font-black font-mono text-amber-600 dark:text-amber-400 mt-1">No identif.</div>
+          <p class="text-xs text-slate-500 mt-0.5">Desv. intra-producto = 0.00</p>
           <div class="mt-2 text-[10px] text-amber-600 dark:text-amber-400 border-t border-slate-100 dark:border-slate-800 pt-1.5 font-mono">
-            Demanda Muy Inelástica
+            Requiere Piloto Controlado
           </div>
         </div>
 
         <div class="glass-card rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
           <span class="text-[11px] font-bold uppercase text-slate-500">Ahorro Semestral E2</span>
-          <div class="text-xl sm:text-2xl font-black font-mono text-purple-600 dark:text-purple-400 mt-1">+55.80M</div>
-          <p class="text-xs text-slate-500 mt-0.5">BDT (+10.37% margen total)</p>
+          <div class="text-xl sm:text-2xl font-black font-mono text-purple-600 dark:text-purple-400 mt-1">+49.56M</div>
+          <p class="text-xs text-slate-500 mt-0.5">BDT (52.84% margen s/ VN)</p>
           <div class="mt-2 text-[10px] text-purple-600 dark:text-purple-400 border-t border-slate-100 dark:border-slate-800 pt-1.5 font-mono">
             Reasignación Moderada
           </div>
@@ -1138,10 +1138,10 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
 
         <div class="glass-card rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
           <span class="text-[11px] font-bold uppercase text-slate-500">Umbral de Equilibrio</span>
-          <div class="text-xl sm:text-2xl font-black font-mono text-rose-600 dark:text-rose-400 mt-1">9.40%</div>
-          <p class="text-xs text-slate-500 mt-0.5">Caída máx. tolerable volumen</p>
+          <div class="text-xl sm:text-2xl font-black font-mono text-rose-600 dark:text-rose-400 mt-1">4.46% / 4.29%</div>
+          <p class="text-xs text-slate-500 mt-0.5">Caída máx. VN (E2 / E3)</p>
           <div class="mt-2 text-[10px] text-rose-600 dark:text-rose-400 border-t border-slate-100 dark:border-slate-800 pt-1.5 font-mono">
-            Punto de Quiebre E2 vs E1
+            Margen: 8.43% (E2) · 8.12% (E3)
           </div>
         </div>
       </div>
@@ -1162,25 +1162,25 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
           </div>
           <div class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap justify-between gap-2">
             <span>E1: 7.24% / 50.64% VN</span>
-            <span class="font-semibold text-amber-600 dark:text-amber-400">E2: 2.02% / 53.10% VN</span>
+            <span class="font-semibold text-amber-600 dark:text-amber-400">E2: 2.60% / 52.84% VN</span>
             <span class="font-bold text-emerald-600 dark:text-emerald-400">E3 LP: 2.77% / 52.76% VN (EBIT 26.76%)</span>
           </div>
         </div>
 
-        <!-- Gráfico 2: Análisis de Sensibilidad y Umbral 9.40% -->
+        <!-- Gráfico 2: Análisis de Sensibilidad y Umbrales E2 -->
         <div class="glass-card rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">Análisis de Sensibilidad: Umbral de Quiebre</h3>
               <p class="text-xs text-slate-500">Evolución del Margen E2 ante caídas de demanda (0% a 10%)</p>
             </div>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">Umbral 9.40%</span>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">Umbral 8.43%</span>
           </div>
           <div class="relative h-64">
             <canvas id="chartSensibilidad"></canvas>
           </div>
           <div class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <strong>Conclusión:</strong> Con &beta;₁ = -0.0792, la caída esperada es &lt; 0.5%, enormemente inferior al 9.40% crítico.
+            <strong>Conclusión:</strong> Umbrales de equilibrio: <strong>4,46 % VN / 8,43 % margen</strong> (E2) y <strong>4,29 % VN / 8,12 % margen</strong> (E3). Rango seguro LP: <code>4,00 %–11,18 %</code>.
           </div>
         </div>
 
@@ -1197,8 +1197,8 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
             <canvas id="chartDesalineacion"></canvas>
           </div>
           <div class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between">
-            <span class="text-rose-600 dark:text-rose-400 font-semibold">🔴 Blue Lagoon: Margen 93.4% + Desc 11.1%</span>
-            <span class="text-amber-600 dark:text-amber-400 font-semibold">⚠️ Berry Blast: Margen 17.2% + Desc 10.0%</span>
+            <span class="text-rose-600 dark:text-rose-400 font-semibold">🔴 Blue Lagoon: Margen 68.7% + Desc 11.1%</span>
+            <span class="text-amber-600 dark:text-amber-400 font-semibold">⚠️ Club Sandwich: Margen 40.6% + Desc 6.7%</span>
           </div>
         </div>
 
@@ -1207,29 +1207,29 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">Estimadores Econométricos MCO</h3>
-              <p class="text-xs text-slate-500">Magnitud e impacto marginal de cada variable explicativa</p>
+              <p class="text-xs text-slate-500">Magnitud e impacto marginal de cada variable explicativa (Modelo A)</p>
             </div>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">statsmodels OLS</span>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">MCO · FE + CR1</span>
           </div>
           <div class="relative h-64">
             <canvas id="chartCoeficientes"></canvas>
           </div>
           <div class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <strong>Delivery (&delta;₁ = +0.201):</strong> Incrementa la demanda en un +22.3% sobre dine-in con significancia extrema (p &lt; 0.001).
+            <strong>Delivery (&delta; = +0.2003):</strong> Incrementa la demanda en un +22.2% sobre dine-in con significancia extrema (p &lt; 0.001).
           </div>
         </div>
       </div>
 
       <!-- Sección de Coeficientes & Interpretación Microeconómica -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Tabla de Regresión OLS -->
+        <!-- Tabla de Regresión MCO -->
         <div class="glass-card rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tabla de Regresión OLS (statsmodels)</h3>
-              <p class="text-xs text-slate-500">Estimación formal de parámetros y contrastes de significancia</p>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tabla de Regresión MCO (DW · Efectos Fijos + CR1)</h3>
+              <p class="text-xs text-slate-500">Estimación sobre 160 días completos · 20 clústeres de producto (19 g.l.)</p>
             </div>
-            <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">N=19,440</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">N=19,200</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse">
@@ -1237,7 +1237,7 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
                 <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400 font-semibold">
                   <th class="py-2 px-2">Variable</th>
                   <th class="py-2 px-2 text-right">Coef.</th>
-                  <th class="py-2 px-2 text-right">Std Err</th>
+                  <th class="py-2 px-2 text-right">SE (CR1)</th>
                   <th class="py-2 px-2 text-right">t-stat</th>
                   <th class="py-2 px-2 text-right">p-valor</th>
                   <th class="py-2 px-2 text-center">Sig.</th>
@@ -1245,66 +1245,74 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
               </thead>
               <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono">
                 <tr>
-                  <td class="py-2 px-2 font-sans font-medium text-slate-800 dark:text-slate-200">&beta;₀ (Constante)</td>
-                  <td class="py-2 px-2 text-right font-bold text-slate-900 dark:text-white">5.9523</td>
-                  <td class="py-2 px-2 text-right text-slate-400">0.046</td>
-                  <td class="py-2 px-2 text-right">128.29</td>
-                  <td class="py-2 px-2 text-right text-emerald-600 font-bold">0.000</td>
+                  <td class="py-2 px-2 font-sans font-medium text-slate-800 dark:text-slate-200">&alpha;₀ (Constante / ref.)</td>
+                  <td class="py-2 px-2 text-right font-bold text-slate-900 dark:text-white">5.4696</td>
+                  <td class="py-2 px-2 text-right text-slate-400">0.0065</td>
+                  <td class="py-2 px-2 text-right">839.92</td>
+                  <td class="py-2 px-2 text-right text-emerald-600 font-bold">&lt;0.001</td>
                   <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">***</span></td>
                 </tr>
                 <tr class="bg-amber-50/30 dark:bg-amber-950/20">
                   <td class="py-2 px-2 font-sans font-medium text-amber-700 dark:text-amber-400">&beta;₁ ln(P<sub>it</sub>) — Precio</td>
-                  <td class="py-2 px-2 text-right font-bold text-amber-600 dark:text-amber-400">-0.0792</td>
-                  <td class="py-2 px-2 text-right text-slate-400">0.008</td>
-                  <td class="py-2 px-2 text-right">-10.37</td>
-                  <td class="py-2 px-2 text-right text-emerald-600 font-bold">0.000</td>
-                  <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">***</span></td>
+                  <td class="py-2 px-2 text-right font-bold text-amber-600 dark:text-amber-400">No identif.</td>
+                  <td class="py-2 px-2 text-right text-slate-400">—</td>
+                  <td class="py-2 px-2 text-right">—</td>
+                  <td class="py-2 px-2 text-right text-slate-400">—</td>
+                  <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-bold">FE</span></td>
                 </tr>
                 <tr>
                   <td class="py-2 px-2 font-sans font-medium text-slate-800 dark:text-slate-200">&beta;₂ D<sub>it</sub> — Desc. línea</td>
-                  <td class="py-2 px-2 text-right font-bold text-slate-600 dark:text-slate-300">+0.0006</td>
-                  <td class="py-2 px-2 text-right text-slate-400">0.0002</td>
-                  <td class="py-2 px-2 text-right">2.91</td>
-                  <td class="py-2 px-2 text-right text-emerald-600 font-bold">0.004</td>
-                  <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">**</span></td>
+                  <td class="py-2 px-2 text-right font-bold text-slate-500">No identif.</td>
+                  <td class="py-2 px-2 text-right text-slate-400">—</td>
+                  <td class="py-2 px-2 text-right">—</td>
+                  <td class="py-2 px-2 text-right text-slate-400">—</td>
+                  <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-bold">FE</span></td>
                 </tr>
                 <tr class="bg-rose-50/30 dark:bg-rose-950/20">
-                  <td class="py-2 px-2 font-sans font-medium text-rose-700 dark:text-rose-400">&beta;₃ Desc<sub>it</sub> — Cupón</td>
-                  <td class="py-2 px-2 text-right font-bold text-rose-600 dark:text-rose-400">-0.0113</td>
-                  <td class="py-2 px-2 text-right text-slate-400">0.0008</td>
-                  <td class="py-2 px-2 text-right">-13.39</td>
-                  <td class="py-2 px-2 text-right text-emerald-600 font-bold">0.000</td>
-                  <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">***</span></td>
+                  <td class="py-2 px-2 font-sans font-medium text-rose-700 dark:text-rose-400">&beta;₃ Cupón<sub>it</sub></td>
+                  <td class="py-2 px-2 text-right font-bold text-rose-600 dark:text-rose-400">-0.0094</td>
+                  <td class="py-2 px-2 text-right text-slate-400">0.0025</td>
+                  <td class="py-2 px-2 text-right">-3.74</td>
+                  <td class="py-2 px-2 text-right text-emerald-600 font-bold">0.001</td>
+                  <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">**</span></td>
                 </tr>
                 <tr class="bg-emerald-50/30 dark:bg-emerald-950/20">
-                  <td class="py-2 px-2 font-sans font-medium text-emerald-700 dark:text-emerald-400">&delta;₁ Delivery<sub>it</sub></td>
-                  <td class="py-2 px-2 text-right font-bold text-emerald-600 dark:text-emerald-400">+0.2009</td>
-                  <td class="py-2 px-2 text-right text-slate-400">0.0019</td>
-                  <td class="py-2 px-2 text-right">105.66</td>
-                  <td class="py-2 px-2 text-right text-emerald-600 font-bold">0.000</td>
+                  <td class="py-2 px-2 font-sans font-medium text-emerald-700 dark:text-emerald-400">&delta; Delivery<sub>it</sub></td>
+                  <td class="py-2 px-2 text-right font-bold text-emerald-600 dark:text-emerald-400">+0.2003</td>
+                  <td class="py-2 px-2 text-right text-slate-400">0.0013</td>
+                  <td class="py-2 px-2 text-right">158.56</td>
+                  <td class="py-2 px-2 text-right text-emerald-600 font-bold">&lt;0.001</td>
                   <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">***</span></td>
-                </tr>
-                <tr>
-                  <td class="py-2 px-2 font-sans font-medium text-slate-500">&gamma;₁ Sucursal Banani</td>
-                  <td class="py-2 px-2 text-right text-slate-500">-0.0028</td>
-                  <td class="py-2 px-2 text-right text-slate-400">0.0023</td>
-                  <td class="py-2 px-2 text-right text-slate-500">-1.21</td>
-                  <td class="py-2 px-2 text-right text-slate-500">0.227</td>
-                  <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px]">n.s.</span></td>
                 </tr>
                 <tr>
                   <td class="py-2 px-2 font-sans font-medium text-slate-500">&gamma;₂ Sucursal Gulshan</td>
-                  <td class="py-2 px-2 text-right text-slate-500">-0.0023</td>
-                  <td class="py-2 px-2 text-right text-slate-400">0.0023</td>
-                  <td class="py-2 px-2 text-right text-slate-500">-0.99</td>
-                  <td class="py-2 px-2 text-right text-slate-500">0.323</td>
+                  <td class="py-2 px-2 text-right text-slate-500">-0.0026</td>
+                  <td class="py-2 px-2 text-right text-slate-400">0.0014</td>
+                  <td class="py-2 px-2 text-right text-slate-500">-1.84</td>
+                  <td class="py-2 px-2 text-right text-slate-500">0.082</td>
                   <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px]">n.s.</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2 font-sans font-medium text-slate-500">&gamma;₃ Sucursal Banani</td>
+                  <td class="py-2 px-2 text-right text-slate-500">-0.0028</td>
+                  <td class="py-2 px-2 text-right text-slate-400">0.0013</td>
+                  <td class="py-2 px-2 text-right text-slate-500">-2.19</td>
+                  <td class="py-2 px-2 text-right text-slate-500">0.041</td>
+                  <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px]">*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2 font-sans font-medium text-indigo-600 dark:text-indigo-400">&theta; Fin de semana</td>
+                  <td class="py-2 px-2 text-right text-indigo-600 dark:text-indigo-400">+0.0031</td>
+                  <td class="py-2 px-2 text-right text-slate-400">0.0013</td>
+                  <td class="py-2 px-2 text-right text-indigo-600 dark:text-indigo-400">2.43</td>
+                  <td class="py-2 px-2 text-right text-emerald-600">0.025</td>
+                  <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px]">*</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p class="text-[11px] text-slate-400 pt-1">
-            *** p &lt; 0.001 &nbsp; ** p &lt; 0.01 &nbsp; * p &lt; 0.05 &nbsp; n.s. no significativo (p &gt; 0.05)
+            *** p &lt; 0.001 &nbsp; ** p &lt; 0.01 &nbsp; * p &lt; 0.05 &nbsp; FE absorbido por efecto fijo de producto (19 dummies omitidas)
           </p>
         </div>
 
@@ -1314,37 +1322,37 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
           
           <div class="space-y-2 text-xs">
             <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40">
-              <span class="font-bold text-amber-800 dark:text-amber-300">1. Demanda Altamente Inelástica (&beta;₁ = -0.0792):</span>
+              <span class="font-bold text-amber-800 dark:text-amber-300">1. Precio y Rebaja No Identificables (&beta;₁, &beta;₂):</span>
               <p class="text-slate-600 dark:text-slate-300 mt-0.5">
-                Un incremento del 1% en el precio reduce la cantidad demandada en apenas un <strong>0.08%</strong> (|&beta;₁| ≪ 1). Los clientes valoran la conveniencia, sabor y mix de la carta por encima del precio; la empresa puede <strong>recortar descuentos sin riesgo de fuga de clientes</strong>.
+                Dentro de cada producto, el precio (desv. <strong>0.00 BDT</strong>) y la tasa de descuento de línea (desv. 0.00) son constantes durante S₀ y quedan absorbidos por &alpha;ᵢ. El riesgo de caída de volumen se acota mediante umbrales (<strong>4.46% VN</strong> en E2; <strong>4.29% VN</strong> en E3) y se mide en piloto.
               </p>
             </div>
 
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <span class="font-bold text-slate-800 dark:text-slate-200">2. Descuentos de Línea Ineficaces (&beta;₂ = +0.0006):</span>
+              <span class="font-bold text-slate-800 dark:text-slate-200">2. Desalineación y Demanda Plana (r = +0.0045):</span>
               <p class="text-slate-600 dark:text-slate-300 mt-0.5">
-                Cada 1% adicional en descuento de producto genera únicamente un <strong>+0.06%</strong> de volumen extra. Subvencionar productos con 10% u 11% de descuento quema margen con retorno volumétrico casi nulo.
+                Los 20 productos venden ~5% cada uno (ANOVA p = 0.819); 6 ítems &lt;60% de margen concentran <strong>71.4% del descuento de línea</strong> (37.41M BDT) sin justificación comercial.
               </p>
             </div>
 
             <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40">
-              <span class="font-bold text-rose-800 dark:text-rose-300">3. Cupones de Orden Contraproducentes (&beta;₃ = -0.0113):</span>
+              <span class="font-bold text-rose-800 dark:text-rose-300">3. Cupones Asociados a Menor Volumen (&beta;₃ = -0.0094):</span>
               <p class="text-slate-600 dark:text-slate-300 mt-0.5">
-                Un punto adicional de descuento por cupón genera un efecto neto negativo (-1.13%) en unidades. Los cupones capturan compras preexistentes y restan 68 BDT de margen por orden sin generar nuevos comensales.
+                Un punto adicional de intensidad de cupón se asocia a -0.94% en unidades/celda (-0.78% unidades/pedido en Modelo B, p &lt; 0.001). Los cupones capturan compras preexistentes con pérdida neta de -42.12 BDT por orden.
               </p>
             </div>
 
             <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40">
-              <span class="font-bold text-emerald-800 dark:text-emerald-300">4. Delivery como Motor de Crecimiento (&delta;₁ = +0.2009):</span>
+              <span class="font-bold text-emerald-800 dark:text-emerald-300">4. Delivery como Motor de Crecimiento (&delta; = +0.2003):</span>
               <p class="text-slate-600 dark:text-slate-300 mt-0.5">
-                El canal delivery genera un <strong>+22.3%</strong> más unidades que el salón presencial (e<sup>0.2009</sup> - 1). Las promociones estratégicas deben concentrarse exclusivamente en delivery.
+                El canal delivery genera un <strong>+22.2%</strong> más unidades que el salón presencial (e<sup>0.2003</sup> - 1; ln ratio pedidos = 0.199). Las promociones estratégicas deben focalizarse en delivery.
               </p>
             </div>
 
             <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/40">
-              <span class="font-bold text-indigo-800 dark:text-indigo-300">5. Homogeneidad Territorial (&gamma;₁, &gamma;₂ n.s.):</span>
+              <span class="font-bold text-indigo-800 dark:text-indigo-300">5. Homogeneidad Territorial y Calendario (&gamma;₂, &gamma;₃, &theta;):</span>
               <p class="text-slate-600 dark:text-slate-300 mt-0.5">
-                Las sucursales Banani y Gulshan no presentan diferencias significativas respecto a Dhanmondi (p &gt; 0.20). Se ratifica una <strong>política de precios y promociones unificada</strong> a nivel cadena.
+                Gulshan (p = 0.082), Banani (-0.28%, p = 0.041) y fin de semana (+0.31%, p = 0.025) muestran efectos &lt; 0.31%. Se ratifica una <strong>política uniforme</strong> a nivel cadena.
               </p>
             </div>
           </div>
@@ -1355,46 +1363,46 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
       <div class="glass-card rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Diagnóstico de Supuestos Clásicos del MCO</h3>
-            <p class="text-xs text-slate-500">Verificación econométrica rigurosa de validez estadística</p>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Diagnóstico de Identificación y Supuestos (DW v3.0)</h3>
+            <p class="text-xs text-slate-500">Verificación econométrica sobre 19.200 observaciones (160 días completos)</p>
           </div>
-          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">Econometría Rigurosa</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">Efectos Fijos + CR1</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
             <span class="text-[11px] font-bold text-slate-400 uppercase">1. Normalidad (Jarque-Bera)</span>
-            <div class="text-lg font-black font-mono text-amber-600 dark:text-amber-400">p = 0.000</div>
-            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Rechaza Normalidad</span>
+            <div class="text-lg font-black font-mono text-amber-600 dark:text-amber-400">JB = 103.32</div>
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">p &lt; 0.001</span>
             <p class="text-[11px] text-slate-500 pt-1 leading-snug">
-              Con N=19.440 observaciones, el Teorema del Límite Central (TLC) garantiza normalidad asintótica de los estimadores.
+              Asimetría leve (-0.172) y curtosis (0.105); con N=19.200 el TLC respalda normalidad asintótica.
             </p>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
-            <span class="text-[11px] font-bold text-slate-400 uppercase">2. Homocedasticidad (B-P)</span>
-            <div class="text-lg font-black font-mono text-amber-600 dark:text-amber-400">p = 0.014</div>
-            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Corregido con HC1</span>
+            <span class="text-[11px] font-bold text-slate-400 uppercase">2. Identificación Intra-Prod.</span>
+            <div class="text-lg font-black font-mono text-amber-600 dark:text-amber-400">0.00 BDT</div>
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">No identificable</span>
             <p class="text-[11px] text-slate-500 pt-1 leading-snug">
-              Presencia de heterocedasticidad leve resuelta mediante matriz de covarianzas robusta White (HC1).
+              Precio y rebaja constantes dentro de cada producto; absorbidos por efectos fijos &alpha;ᵢ.
             </p>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
-            <span class="text-[11px] font-bold text-slate-400 uppercase">3. Autocorrelación (D-W)</span>
-            <div class="text-lg font-black font-mono text-slate-700 dark:text-slate-300">DW = 1.174</div>
-            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tratamiento Panel</span>
+            <span class="text-[11px] font-bold text-slate-400 uppercase">3. Errores Agrupados</span>
+            <div class="text-lg font-black font-mono text-slate-700 dark:text-slate-300">CR1 (20)</div>
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">19 grados de lib.</span>
             <p class="text-[11px] text-slate-500 pt-1 leading-snug">
-              Comportamiento esperado en series diarias agregadas; los estimadores permanecen insesgados y consistentes.
+              Cubre correlación dentro de cada producto; B-P y D-W no calculados en <code>modelizacion_mco.py</code>.
             </p>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
             <span class="text-[11px] font-bold text-slate-400 uppercase">4. Multicolinealidad (VIF)</span>
-            <div class="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">Máx = 2.73</div>
+            <div class="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">Máx = 1.33</div>
             <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">✓ VIF &lt; 5 (Óptimo)</span>
             <p class="text-[11px] text-slate-500 pt-1 leading-snug">
-              Todos los factores de inflación de varianza están muy por debajo del umbral crítico de 5. No hay colinealidad.
+              Todos los factores de inflación de varianza están muy por debajo de 5 (resto ≈ 1.00).
             </p>
           </div>
         </div>
@@ -1466,19 +1474,19 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
 
         <!-- E2: Reasignación Moderada -->
         <div class="glass-card rounded-2xl p-5 shadow-sm border-2 border-indigo-500/60 dark:border-indigo-500/60 space-y-3 relative overflow-hidden">
-          <div class="absolute top-0 right-0 px-3 py-1 bg-indigo-600 text-white text-[10px] font-bold rounded-bl-xl uppercase">Recomendado</div>
+          <div class="absolute top-0 right-0 px-3 py-1 bg-indigo-600 text-white text-[10px] font-bold rounded-bl-xl uppercase">Regla 45% / 60%</div>
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Escenario 2 (E2)</span>
           </div>
-          <h4 class="text-base font-bold text-indigo-900 dark:text-indigo-200">Reasignación Inmediata</h4>
+          <h4 class="text-base font-bold text-indigo-900 dark:text-indigo-200">Reasignación Moderada (DW)</h4>
           <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-            <div class="flex justify-between"><span class="text-slate-500">Costo Descuentos:</span><span class="font-bold font-mono text-emerald-600">2.02% (23.05M BDT)</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Margen Contribución:</span><span class="font-bold font-mono text-emerald-600">52.46%</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Margen Semestral Total:</span><span class="font-bold font-mono text-emerald-600">593.88M BDT</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Ahorro Neto vs E1:</span><span class="font-black font-mono text-indigo-600 dark:text-indigo-400 text-sm">+55.80M BDT</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Costo Descuentos:</span><span class="font-bold font-mono text-emerald-600">2.60% (29.28M BDT)</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Margen Post-Cupón:</span><span class="font-bold font-mono text-emerald-600">52.20% s/ Subt. · 52.84% s/ VN</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Margen Semestral Total:</span><span class="font-bold font-mono text-emerald-600">587.65M BDT (EBIT 27.91%)</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Ahorro Neto vs E1:</span><span class="font-black font-mono text-indigo-600 dark:text-indigo-400 text-sm">+49.56M BDT</span></div>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-            Recorta subsidios en productos de bajo margen (0%), reduce al 50% el descuento en Blue Lagoon y limita cupones al 20% de órdenes.
+            Regla oficial 45% / 60% (0%, 25%, 50%) y cupones al 20% de órdenes; umbrales: 4.46% VN / 8.43% margen.
           </p>
         </div>
 
@@ -1493,19 +1501,19 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
             <div class="flex justify-between"><span class="text-slate-500">Costo Descuentos:</span><span class="font-bold font-mono text-emerald-600">2.77% (31.27M BDT)</span></div>
             <div class="flex justify-between"><span class="text-slate-500">Margen Post-Cupón:</span><span class="font-bold font-mono text-emerald-600">51.96% s/ Subt. · 52.76% s/ VN</span></div>
             <div class="flex justify-between"><span class="text-slate-500">Margen / EBIT Final:</span><span class="font-bold font-mono text-emerald-600">585.66M (+47.57M) · EBIT 26.76%</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Solver y Variables:</span><span class="font-bold font-mono text-indigo-600">21 vars (scipy.optimize)</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Solver y Variables:</span><span class="font-bold font-mono text-indigo-600">21 vars (HiGHS · 11.17M holgura)</span></div>
           </div>
           <p class="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-            Política óptima por tramo (0%, 0–5%, 4–12%) con precios y carta constantes y caída de volumen validada (0,38 % < 8,12 %); alineación sube a r = +0.8958.
+            Umbrales: 4.29% VN / 8.12% margen; rango seguro PROMOVER 4.00%–11.18%; alineación r = +0.8958.
             <a href="propuesta_optimizacion_lp_e3.html" target="_blank" class="text-cyan-500 hover:underline font-bold ml-1">Ver reporte LP E3 →</a>
           </p>
         </div>
       </div>
 
-      <!-- Tabla de Sensibilidad: Umbral de Equilibrio 9.40% -->
+      <!-- Tabla de Sensibilidad: Umbrales de Equilibrio E2 (4.46% VN / 8.43% Margen) -->
       <div class="glass-card rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 space-y-3">
-        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tabla de Sensibilidad: ¿Cuánto puede caer la demanda antes de que E2 pierda frente a E1?</h3>
-        <p class="text-xs text-slate-500">Contraste numérico del punto de quiebre (indiferencia) ante posibles contracciones volumétricas</p>
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tabla de Sensibilidad: ¿Cuánto puede caer la demanda antes de que E2 pierda frente a E1 o S₀?</h3>
+        <p class="text-xs text-slate-500">Contraste numérico de los umbrales de ventas netas (4.46% en E2; 4.29% en E3) y margen total (8.43% en E2; 8.12% en E3)</p>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse">
             <thead>
@@ -1513,66 +1521,66 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
                 <th class="py-2 px-3">Caída de Volumen</th>
                 <th class="py-2 px-3 text-right">Unidades Vendidas</th>
                 <th class="py-2 px-3 text-right">Margen Total E2 (BDT)</th>
-                <th class="py-2 px-3 text-right">Margen Base E1 (BDT)</th>
-                <th class="py-2 px-3 text-right">Diferencia Neta (BDT)</th>
+                <th class="py-2 px-3 text-right">Dif. Margen vs E1</th>
+                <th class="py-2 px-3 text-right">Ventas Netas E2 (BDT)</th>
                 <th class="py-2 px-3 text-center">Veredicto</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono">
               <tr>
-                <td class="py-2 px-3 font-sans font-bold">0.00% (Esperado)</td>
+                <td class="py-2 px-3 font-sans font-bold">0.00% (Base)</td>
                 <td class="py-2 px-3 text-right">4.995.377</td>
-                <td class="py-2 px-3 text-right font-bold text-emerald-600">593.882.777</td>
-                <td class="py-2 px-3 text-right text-slate-500">538.085.603</td>
-                <td class="py-2 px-3 text-right font-bold text-emerald-600">+55.797.174</td>
-                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-sans font-bold text-[10px]">E2 es muy superior</span></td>
+                <td class="py-2 px-3 text-right font-bold text-emerald-600">587.647.112</td>
+                <td class="py-2 px-3 text-right font-bold text-emerald-600">+49.561.508</td>
+                <td class="py-2 px-3 text-right text-emerald-600">1.112.102.655</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-sans font-bold text-[10px]">Cumple VN y Margen</span></td>
               </tr>
               <tr>
                 <td class="py-2 px-3 font-sans">1.00%</td>
                 <td class="py-2 px-3 text-right">4.945.423</td>
-                <td class="py-2 px-3 text-right text-emerald-600">587.943.950</td>
-                <td class="py-2 px-3 text-right text-slate-500">538.085.603</td>
-                <td class="py-2 px-3 text-right font-bold text-emerald-600">+49.858.346</td>
-                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-sans font-bold text-[10px]">E2 &gt; E1</span></td>
+                <td class="py-2 px-3 text-right text-emerald-600">581.770.640</td>
+                <td class="py-2 px-3 text-right font-bold text-emerald-600">+43.685.037</td>
+                <td class="py-2 px-3 text-right text-emerald-600">1.100.981.628</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-sans font-bold text-[10px]">Cumple VN y Margen</span></td>
               </tr>
               <tr>
-                <td class="py-2 px-3 font-sans">3.00%</td>
-                <td class="py-2 px-3 text-right">4.845.516</td>
-                <td class="py-2 px-3 text-right text-emerald-600">576.066.294</td>
-                <td class="py-2 px-3 text-right text-slate-500">538.085.603</td>
-                <td class="py-2 px-3 text-right font-bold text-emerald-600">+37.980.691</td>
-                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-sans font-bold text-[10px]">E2 &gt; E1</span></td>
+                <td class="py-2 px-3 font-sans">2.00%</td>
+                <td class="py-2 px-3 text-right">4.895.469</td>
+                <td class="py-2 px-3 text-right text-emerald-600">575.894.169</td>
+                <td class="py-2 px-3 text-right font-bold text-emerald-600">+37.808.566</td>
+                <td class="py-2 px-3 text-right text-emerald-600">1.089.860.602</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-sans font-bold text-[10px]">Cumple VN y Margen</span></td>
+              </tr>
+              <tr class="bg-sky-100/40 dark:bg-sky-950/40 border-y border-sky-400">
+                <td class="py-2 px-3 font-sans font-bold text-sky-700 dark:text-sky-300">4.46% (UMBRAL VN)</td>
+                <td class="py-2 px-3 text-right font-bold text-sky-700 dark:text-sky-300">4.772.583</td>
+                <td class="py-2 px-3 text-right font-bold text-sky-700 dark:text-sky-300">561.438.050</td>
+                <td class="py-2 px-3 text-right font-bold text-emerald-600">+23.352.447</td>
+                <td class="py-2 px-3 text-right font-bold text-sky-700 dark:text-sky-300">1.062.502.876</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-sky-600 text-white font-sans font-black text-[10px]">LÍMITE VENTAS NETAS</span></td>
               </tr>
               <tr>
                 <td class="py-2 px-3 font-sans">5.00%</td>
                 <td class="py-2 px-3 text-right">4.745.608</td>
-                <td class="py-2 px-3 text-right text-emerald-600">564.188.638</td>
-                <td class="py-2 px-3 text-right text-slate-500">538.085.603</td>
-                <td class="py-2 px-3 text-right font-bold text-emerald-600">+26.103.035</td>
-                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-sans font-bold text-[10px]">E2 &gt; E1</span></td>
-              </tr>
-              <tr>
-                <td class="py-2 px-3 font-sans">7.00%</td>
-                <td class="py-2 px-3 text-right">4.645.701</td>
-                <td class="py-2 px-3 text-right text-emerald-600">552.310.983</td>
-                <td class="py-2 px-3 text-right text-slate-500">538.085.603</td>
-                <td class="py-2 px-3 text-right font-bold text-emerald-600">+14.225.380</td>
-                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-sans font-bold text-[10px]">E2 &gt; E1</span></td>
+                <td class="py-2 px-3 text-right text-emerald-600">558.264.756</td>
+                <td class="py-2 px-3 text-right font-bold text-emerald-600">+20.179.153</td>
+                <td class="py-2 px-3 text-right text-rose-500">1.056.497.522</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-sans font-bold text-[10px]">Margen &gt; E1 · VN &lt; S₀</span></td>
               </tr>
               <tr class="bg-amber-100/50 dark:bg-amber-950/40 border-y-2 border-amber-400">
-                <td class="py-2 px-3 font-sans font-bold text-amber-700 dark:text-amber-400">9.40% (UMBRAL CRÍTICO)</td>
-                <td class="py-2 px-3 text-right font-bold text-amber-700 dark:text-amber-400">4.526.045</td>
-                <td class="py-2 px-3 text-right font-bold text-amber-700 dark:text-amber-400">538.085.603</td>
-                <td class="py-2 px-3 text-right text-slate-500 font-bold">538.085.603</td>
-                <td class="py-2 px-3 text-right font-black text-amber-700 dark:text-amber-400">0.00</td>
-                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-500 text-white font-sans font-black text-[10px]">PUNTO DE INDIFERENCIA</span></td>
+                <td class="py-2 px-3 font-sans font-bold text-amber-700 dark:text-amber-400">8.43% (UMBRAL MARGEN)</td>
+                <td class="py-2 px-3 text-right font-bold text-amber-700 dark:text-amber-400">4.574.267</td>
+                <td class="py-2 px-3 text-right font-bold text-amber-700 dark:text-amber-400">538.108.460</td>
+                <td class="py-2 px-3 text-right font-black text-amber-700 dark:text-amber-400">+22.857 ≈ 0</td>
+                <td class="py-2 px-3 text-right text-rose-500">1.018.352.401</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-500 text-white font-sans font-black text-[10px]">QUIEBRE MARGEN</span></td>
               </tr>
               <tr>
                 <td class="py-2 px-3 font-sans text-rose-600">10.00%</td>
                 <td class="py-2 px-3 text-right text-rose-600">4.495.839</td>
-                <td class="py-2 px-3 text-right text-rose-600 font-bold">534.494.500</td>
-                <td class="py-2 px-3 text-right text-slate-500">538.085.603</td>
-                <td class="py-2 px-3 text-right font-bold text-rose-600">-3.591.104</td>
+                <td class="py-2 px-3 text-right text-rose-600 font-bold">528.882.400</td>
+                <td class="py-2 px-3 text-right font-bold text-rose-600">-9.203.203</td>
+                <td class="py-2 px-3 text-right text-rose-600">1.000.892.389</td>
                 <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-sans font-bold text-[10px]">E1 &gt; E2</span></td>
               </tr>
             </tbody>
@@ -1606,7 +1614,7 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
                   <strong>"Si &beta;₁ resulta de magnitud baja (demanda inelástica) en productos de alto margen como Blue Lagoon, recortar descuentos innecesarios sin sacrificar volumen"</strong>
                 </td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300">
-                  &beta;₁ = <strong>-0.0792</strong> (p &lt; 0.001). Confirmado: demanda altamente inelástica. Blue Lagoon tiene 93.4% margen y recibe el descuento más alto (11.1%). El recorte no afectará ventas.
+                  &beta;₁ no es identificable por varianza intra-producto nula (0.00 BDT). Se valida mediante umbrales de equilibrio (4,46 % VN en E2; 4,29 % VN en E3) y piloto controlado.
                 </td>
                 <td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">✅ CONFIRMADO</span></td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">Recorte al 5.56% en E2 y eliminación total en Fase 5</td>
@@ -1616,7 +1624,7 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
                   <strong>"Si Delivery presenta significancia estadística positiva, diseñar promociones dirigidas exclusivamente a ese canal"</strong>
                 </td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300">
-                  &delta;₁ = <strong>+0.2009</strong> (p &lt; 0.001). Delivery comercializa <strong>+22.3% más unidades</strong> que el consumo en salón.
+                  &delta; = <strong>+0.2003</strong> (p &lt; 0.001). Delivery comercializa <strong>+22.2% más unidades</strong> que el consumo en salón.
                 </td>
                 <td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">✅ CONFIRMADO</span></td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">Focalizar cupones y alianzas exclusivamente en entregas a domicilio</td>
@@ -1626,7 +1634,7 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
                   <strong>"Si alguna dummy de sucursal presenta significancia, diseñar promociones diferenciadas por local"</strong>
                 </td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300">
-                  &gamma;₁ = -0.0028 (p=0.227), &gamma;₂ = -0.0023 (p=0.323). <strong>Ninguna sucursal es estadísticamente diferente</strong>.
+                  &gamma;₂ = -0.0026 (p=0.082), &gamma;₃ = -0.0028 (p=0.041). Efectos &lt;0.3%, <strong>económicamente despreciables</strong>.
                 </td>
                 <td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold text-[11px]">⚪ NO APLICA</span></td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">Mantener política promocional y tarifaria uniforme en toda la cadena</td>
@@ -1636,7 +1644,7 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
                   <strong>"Los parámetros estimados alimentan la simulación de escenarios (actual, moderado y optimizado) con volumen base y validación de caída contra el umbral"</strong>
                 </td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300">
-                  3 escenarios simulados: E1 (7.24% desc, 49.41% margen s/ subt.), E2 (2.02% desc, 52.46% margen, +55.80M BDT) y E3 LP resuelto (2.77% desc, 51.96% s/ subt. / 52.76% s/ VN, +47.57M margen, EBIT 26.76%).
+                  3 escenarios simulados: E1 (7.24% desc, 50.64% VN), E2 (2.60% desc, 52.84% VN, +49.56M BDT) y E3 LP resuelto (2.77% desc, 52.76% VN, +47.57M margen, EBIT 26.76%).
                 </td>
                 <td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">✅ COMPLETADO</span></td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">E2 y <a href="propuesta_optimizacion_lp_e3.html" target="_blank" class="text-indigo-600 dark:text-indigo-400 hover:underline font-bold">E3 LP resuelto</a> en Fase 5</td>
@@ -1646,7 +1654,7 @@ Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Initial Catalog=JuiceCorn
                   <strong>"Validar cómo reasignar la mezcla hacia ítems rentables para elevar el margen bruto post-cupón al 51,75% o más"</strong>
                 </td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300">
-                  Tanto E2 (53.10% s/ VN) como E3 LP óptimo (52.76% s/ VN, 51.96% s/ subt. y EBIT 26.76% = 297.03M BDT) cumplen las metas S₁ manteniendo volumen, precios de lista y carta constantes.
+                  Tanto E2 (52.84% s/ VN) como E3 LP óptimo (52.76% s/ VN, 51.96% s/ subt. y EBIT 26.76% = 297.03M BDT) cumplen las metas S₁ con rango seguro PROMOVER 4.00%–11.18%.
                 </td>
                 <td class="py-3 px-3 text-center"><span class="px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">✅ COMPLETADO</span></td>
                 <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium"><code>optimizacion_lp_e3.py</code> (21 variables HiGHS)</td>
@@ -2741,15 +2749,15 @@ ORDER BY auditoria_id DESC;`,
     // MODELIZACIÓN ECONOMÉTRICA MCO & SIMULACIÓN (FASE 4 & 5)
     // =========================================================================
     const MODEL_PRODUCTS = [
-      { id: 1, name: "Pure Mango Splash", units: 249353, gross: 39896480.0, discLine: 4987060.0, price: 180.0, cost: 51.92, marginUnit: 128.08, marginPct: 67.55, discPct: 11.11, discE2Pct: 5.56, discE2Val: 2493530.0, marginE1: 26950072.2, marginE2: 29443602.2, savingsE2: 2493530.0, status: "critico", action: "Recortar del 11.1% al 5.6%" },
-      { id: 14, name: "Blue Lagoon Mocktail", units: 249804, gross: 39968640.0, discLine: 4996080.0, price: 180.0, cost: 56.31, marginUnit: 123.69, marginPct: 64.81, discPct: 11.11, discE2Pct: 2.78, discE2Val: 1249020.0, marginE1: 25902176.8, marginE2: 29649236.8, savingsE2: 3747060.0, status: "critico", action: "Recortar al 25% restante (2.8%)" },
-      { id: 3, name: "Orange Citrus Detox", units: 249013, gross: 44822340.0, discLine: 4980260.0, price: 200.0, cost: 79.56, marginUnit: 120.44, marginPct: 55.8, discPct: 10.0, discE2Pct: 2.5, discE2Val: 1245065.0, marginE1: 25010865.7, marginE2: 28746060.7, savingsE2: 3735195.0, status: "critico", action: "Recortar del 10.0% al 2.5%" },
-      { id: 10, name: "Vanilla Bean Milkshake", units: 248416, gross: 44714880.0, discLine: 4968320.0, price: 200.0, cost: 99.5, marginUnit: 100.5, marginPct: 44.72, discPct: 10.0, discE2Pct: 2.5, discE2Val: 1242080.0, marginE1: 19997488.0, marginE2: 23723728.0, savingsE2: 3726240.0, status: "critico", action: "Recortar del 10.0% al 2.5%" },
-      { id: 6, name: "Berry Blast Smoothie", units: 249858, gross: 67461660.0, discLine: 7495740.0, price: 300.0, cost: 149.32, marginUnit: 150.68, marginPct: 44.7, discPct: 10.0, discE2Pct: 2.5, discE2Val: 1873935.0, marginE1: 30152863.4, marginE2: 35774668.4, savingsE2: 5621805.0, status: "critico", action: "Recortar del 10.0% al 2.5%" },
-      { id: 5, name: "Avocado Banana Energy", units: 249740, gross: 62435000.0, discLine: 7492200.0, price: 280.0, cost: 141.8, marginUnit: 138.2, marginPct: 43.28, discPct: 10.71, discE2Pct: 0.0, discE2Val: 0.0, marginE1: 27021868.0, marginE2: 34514068.0, savingsE2: 7492200.0, status: "critico", action: "Eliminar desc. (<50% margen)" },
-      { id: 12, name: "Oreo Crunch Shake", units: 249393, gross: 57360390.0, discLine: 4987860.0, price: 250.0, cost: 124.0, marginUnit: 126.0, marginPct: 46.09, discPct: 8.0, discE2Pct: 2.0, discE2Val: 1246965.0, marginE1: 26435658.0, marginE2: 30176553.0, savingsE2: 3740895.0, status: "medio", action: "Reducir al 2.00% de descuento" },
-      { id: 20, name: "Caesar Salad with Chicken", units: 249265, gross: 72286850.0, discLine: 7477950.0, price: 320.0, cost: 162.35, marginUnit: 157.65, marginPct: 44.02, discPct: 9.38, discE2Pct: 0.0, discE2Val: 0.0, marginE1: 31818677.2, marginE2: 39296627.3, savingsE2: 7477950.0, status: "medio", action: "Eliminar desc. (<50% margen)" },
-      { id: 18, name: "Club Sandwich Deluxe", units: 249542, gross: 69871760.0, discLine: 4990840.0, price: 300.0, cost: 178.11, marginUnit: 121.89, marginPct: 36.39, discPct: 6.67, discE2Pct: 0.0, discE2Val: 0.0, marginE1: 25425834.4, marginE2: 30416674.4, savingsE2: 4990840.0, status: "medio", action: "Eliminar desc. (<50% margen)" },
+      { id: 1, name: "Pure Mango Splash", units: 249353, gross: 39896480.0, discLine: 4987060.0, price: 180.0, cost: 51.92, marginUnit: 128.08, marginPct: 71.16, discPct: 11.11, discE2Pct: 5.56, discE2Val: 2493530.0, marginE1: 26950072.2, marginE2: 29443602.2, savingsE2: 2493530.0, status: "critico", action: "PROMOVER (71.2%): reducir 50% (al 5.56%)" },
+      { id: 14, name: "Blue Lagoon Mocktail", units: 249804, gross: 39968640.0, discLine: 4996080.0, price: 180.0, cost: 56.31, marginUnit: 123.69, marginPct: 68.72, discPct: 11.11, discE2Pct: 5.56, discE2Val: 2498040.0, marginE1: 25902176.8, marginE2: 28400216.8, savingsE2: 2498040.0, status: "critico", action: "PROMOVER (68.7%): reducir 50% (al 5.56%)" },
+      { id: 3, name: "Orange Citrus Detox", units: 249013, gross: 44822340.0, discLine: 4980260.0, price: 200.0, cost: 79.56, marginUnit: 120.44, marginPct: 60.22, discPct: 10.0, discE2Pct: 5.0, discE2Val: 2490130.0, marginE1: 25010865.7, marginE2: 27500995.7, savingsE2: 2490130.0, status: "critico", action: "PROMOVER (60.2%): reducir 50% (al 5.00%)" },
+      { id: 10, name: "Vanilla Bean Milkshake", units: 248416, gross: 44714880.0, discLine: 4968320.0, price: 200.0, cost: 99.5, marginUnit: 100.5, marginPct: 50.25, discPct: 10.0, discE2Pct: 2.5, discE2Val: 1242080.0, marginE1: 19997488.0, marginE2: 23723728.0, savingsE2: 3726240.0, status: "critico", action: "LIMITAR_PROMO (50.3%): recortar al 25% (2.5%)" },
+      { id: 6, name: "Berry Blast Smoothie", units: 249858, gross: 67461660.0, discLine: 7495740.0, price: 300.0, cost: 149.32, marginUnit: 150.68, marginPct: 50.23, discPct: 10.0, discE2Pct: 2.5, discE2Val: 1873935.0, marginE1: 30152863.4, marginE2: 35774668.4, savingsE2: 5621805.0, status: "critico", action: "LIMITAR_PROMO (50.2%): recortar al 25% (2.5%)" },
+      { id: 5, name: "Avocado Banana Energy", units: 249740, gross: 62435000.0, discLine: 7492200.0, price: 280.0, cost: 141.8, marginUnit: 138.2, marginPct: 49.36, discPct: 10.71, discE2Pct: 2.68, discE2Val: 1873050.0, marginE1: 27021868.0, marginE2: 32641018.0, savingsE2: 5619150.0, status: "critico", action: "LIMITAR_PROMO (49.4%): recortar al 25% (2.68%)" },
+      { id: 12, name: "Oreo Crunch Shake", units: 249393, gross: 57360390.0, discLine: 4987860.0, price: 250.0, cost: 124.0, marginUnit: 126.0, marginPct: 50.4, discPct: 8.0, discE2Pct: 2.0, discE2Val: 1246965.0, marginE1: 26435658.0, marginE2: 30176553.0, savingsE2: 3740895.0, status: "medio", action: "LIMITAR_PROMO (50.4%): recortar al 25% (2.00%)" },
+      { id: 20, name: "Caesar Salad with Chicken", units: 249265, gross: 72286850.0, discLine: 7477950.0, price: 320.0, cost: 162.35, marginUnit: 157.65, marginPct: 49.27, discPct: 9.38, discE2Pct: 2.34, discE2Val: 1869487.5, marginE1: 31818677.2, marginE2: 37427139.7, savingsE2: 5608462.5, status: "medio", action: "LIMITAR_PROMO (49.3%): recortar al 25% (2.34%)" },
+      { id: 18, name: "Club Sandwich Deluxe", units: 249542, gross: 69871760.0, discLine: 4990840.0, price: 300.0, cost: 178.11, marginUnit: 121.89, marginPct: 40.63, discPct: 6.67, discE2Pct: 0.0, discE2Val: 0.0, marginE1: 25425834.4, marginE2: 30416674.4, savingsE2: 4990840.0, status: "medio", action: "EXCLUIR_PROMO (<45% margen): eliminar desc." },
       { id: 2, name: "Watermelon Cooler", units: 250602, gross: 37590300.0, discLine: 0.0, price: 150.0, cost: 44.28, marginUnit: 105.72, marginPct: 70.48, discPct: 0.0, discE2Pct: 0.0, discE2Val: 0.0, marginE1: 26493643.4, marginE2: 26493643.4, savingsE2: 0.0, status: "alineado", action: "Alto margen (70.5%): mantener 0% desc." },
       { id: 16, name: "Pina Colada Mocktail", units: 250788, gross: 55173360.0, discLine: 0.0, price: 220.0, cost: 71.54, marginUnit: 148.46, marginPct: 67.48, discPct: 0.0, discE2Pct: 0.0, discE2Val: 0.0, marginE1: 37231986.5, marginE2: 37231986.5, savingsE2: 0.0, status: "alineado", action: "Alto margen (67.5%): mantener 0% desc." },
       { id: 13, name: "Virgin Mojito", units: 250110, gross: 40017600.0, discLine: 0.0, price: 160.0, cost: 53.8, marginUnit: 106.2, marginPct: 66.38, discPct: 0.0, discE2Pct: 0.0, discE2Val: 0.0, marginE1: 26561682.0, marginE2: 26561682.0, savingsE2: 0.0, status: "alineado", action: "Alto margen (66.4%): mantener 0% desc." },
@@ -2794,13 +2802,13 @@ ORDER BY auditoria_id DESC;`,
             datasets: [
               {
                 label: 'Costo Descuentos (% Subtotal)',
-                data: [7.24, 2.02, 2.77],
+                data: [7.24, 2.60, 2.77],
                 backgroundColor: ['rgba(239, 68, 68, 0.85)', 'rgba(16, 185, 129, 0.85)', 'rgba(59, 130, 246, 0.85)'],
                 borderRadius: 8
               },
               {
-                label: 'Margen Bruto Global (%)',
-                data: [50.64, 53.10, 52.76],
+                label: 'Margen Bruto s/ Ventas Netas (%)',
+                data: [50.64, 52.84, 52.76],
                 backgroundColor: ['rgba(244, 63, 94, 0.4)', 'rgba(99, 102, 241, 0.85)', 'rgba(16, 185, 129, 0.85)'],
                 borderRadius: 8
               }
@@ -2832,17 +2840,17 @@ ORDER BY auditoria_id DESC;`,
         chartSensibilidadInstance = new Chart(ctxSens.getContext('2d'), {
           type: 'line',
           data: {
-            labels: ['0% (Base)', '1%', '3%', '5%', '7%', '9.40% (Quiebre)', '10%'],
+            labels: ['0% (Base)', '1%', '2%', '4.46% (VN)', '5%', '8.43% (Margen)', '10%'],
             datasets: [
               {
                 label: 'Margen Total E2 (Millones BDT)',
-                data: [593.88, 587.94, 576.07, 564.19, 552.31, 538.09, 534.49],
+                data: [587.65, 581.77, 575.89, 561.44, 558.26, 538.11, 528.88],
                 borderColor: '#10b981',
                 backgroundColor: 'rgba(16, 185, 129, 0.1)',
                 fill: true,
                 tension: 0.2,
-                pointBackgroundColor: ['#10b981', '#10b981', '#10b981', '#10b981', '#10b981', '#f59e0b', '#ef4444'],
-                pointRadius: [5, 5, 5, 5, 5, 8, 5],
+                pointBackgroundColor: ['#10b981', '#10b981', '#10b981', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444'],
+                pointRadius: [5, 5, 5, 7, 5, 8, 5],
                 pointHoverRadius: 9
               },
               {
@@ -2952,16 +2960,16 @@ ORDER BY auditoria_id DESC;`,
           type: 'bar',
           data: {
             labels: [
-              'Delivery (δ₁)',
-              'Desc. Línea (β₂)',
-              'Sucursal Banani (γ₁)',
+              'Delivery (δ)',
+              'Fin de semana (θ)',
               'Sucursal Gulshan (γ₂)',
-              'Desc. Cupón (β₃)',
-              'ln(Precio) Elasticidad (β₁)'
+              'Sucursal Banani (γ₃)',
+              'Cupón (β₃)',
+              'ln(Precio) (β₁ No identif.)'
             ],
             datasets: [{
               label: 'Coeficiente Estimado',
-              data: [0.2009, 0.0006, -0.0028, -0.0023, -0.0113, -0.0792],
+              data: [0.2003, 0.0031, -0.0026, -0.0028, -0.0094, 0.0000],
               backgroundColor: [
                 'rgba(16, 185, 129, 0.85)',
                 'rgba(99, 102, 241, 0.85)',

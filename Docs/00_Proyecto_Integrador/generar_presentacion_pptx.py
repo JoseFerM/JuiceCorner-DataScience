@@ -381,8 +381,8 @@ p1.font.size = Pt(13)
 p1.font.color.rgb = LIME
 p1.space_before = Pt(6)
 
-add_kpi_card(s6, 0.8, 3.55, 3.7, 3.1, "01", "Elasticidad (β₁ = −0.0792)", "Precio y descuento son constantes por producto. En vez de inventar elasticidad, calculamos el umbral de caída.", dark=True)
-add_kpi_card(s6, 4.81, 3.55, 3.7, 3.1, "02", "Delivery bien leído (β₂ = 0.200)", "Coincide con ln(0.199) del ratio de pedidos: mide cuántos pedidos, no cuánto gasta cada uno.", dark=True)
+add_kpi_card(s6, 0.8, 3.55, 3.7, 3.1, "01", "Elasticidad no identificable", "Precio y descuento son constantes por producto. En vez de inventar elasticidad, calculamos el umbral de caída.", dark=True)
+add_kpi_card(s6, 4.81, 3.55, 3.7, 3.1, "02", "Delivery bien leído (δ = +0.200)", "Coincide con ln ratio de pedidos (0.199): mide cuántos pedidos, no cuánto gasta cada uno.", dark=True)
 add_kpi_card(s6, 8.83, 3.55, 3.7, 3.1, "03", "Datos limpios (n = 160)", "Quitar los 2 días parciales lleva la asimetría de −3.66 a −0.17. Base sólida para el LP.", dark=True)
 
 
@@ -520,14 +520,14 @@ tb_desc9 = s9.shapes.add_textbox(Inches(0.85), Inches(3.55), Inches(11.2), Inche
 tf = tb_desc9.text_frame
 tf.word_wrap = True
 p = tf.paragraphs[0]
-p.text = "Con elasticidad MCO (β₁ = −0.0792), la caída de volumen estimada es apenas ~0.38%, muy por debajo del umbral de equilibrio (8.12% en E3)."
+p.text = "Con efectos fijos de producto (19.200 obs), β₁ no es identificable; la política E3 se valida con umbrales de equilibrio (4.29% VN / 8.12% margen) y rango seguro LP (4.00%–11.18%)."
 p.font.name = FONT_BODY
 p.font.size = Pt(15)
 p.font.color.rgb = DARK_GREEN
 
 add_kpi_card(s9, 0.85, 4.65, 3.7, 2.0, "2.77%", "Costo de descuento", "S₀: 7.24% → Meta ≤ 5.00% ✓", dark=True, val_color=LIME)
 add_kpi_card(s9, 4.81, 4.65, 3.7, 2.0, "52.76%", "Margen tras cupón", "S₀: 50.64% → Meta ≥ 51.75% ✓", dark=True, val_color=LIME)
-add_kpi_card(s9, 8.77, 4.65, 3.7, 2.0, "8.12%", "Umbral de equilibrio", "Margen de seguridad > 20x vs 0.38%", dark=True, val_color=LIME)
+add_kpi_card(s9, 8.77, 4.65, 3.7, 2.0, "4.29% / 8.12%", "Umbral de equilibrio", "VN / Margen · Rango seguro 4.00%–11.18%", dark=True, val_color=LIME)
 
 
 # ==============================================================================
@@ -539,7 +539,7 @@ add_header(s10, "El plan · Probarlo antes de escalarlo", "Menos descuento a cie
 
 steps = [
     ("1", "PILOTO", "Aplicar E3 a una parte de los pedidos, con un grupo control que sigue igual."),
-    ("2", "MEDIR", "Seguir en Power BI el costo de descuento, el margen y la caída de volumen vs 8.12%."),
+    ("2", "MEDIR", "Seguir en Power BI el costo de descuento, el margen y la caída de volumen vs 4.29% VN / 8.12% margen."),
     ("3", "DECIDIR", "Si el volumen se mantiene dentro del límite, escalar a toda la operación."),
     ("4", "APRENDER", "El piloto genera variación de precio real para re-estimar elasticidad."),
 ]

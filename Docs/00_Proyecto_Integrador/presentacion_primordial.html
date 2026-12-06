@@ -492,33 +492,33 @@
         <div class="eyebrow">Diapositiva 4 · Modelización Econométrica</div>
         <h2>Modelización MCO: Validada y Lista</h2>
         <p class="subtitle">
-          El modelo de Mínimos Cuadrados Ordinarios confirma que la demanda es altamente inelástica al precio efectivo.
+          El modelo de Mínimos Cuadrados Ordinarios con efectos fijos de producto (19.200 obs) demuestra que β₁ no es identificable por varianza intra-producto nula, validándose mediante umbrales de equilibrio.
         </p>
 
         <div class="grid-3" style="margin-bottom: 18px;">
           <div class="kpi highlight">
             <div class="label">Elasticidad Precio (β₁)</div>
-            <div class="val">-0.0792</div>
-            <div class="sub">Demanda muy inelástica</div>
+            <div class="val">No identif.</div>
+            <div class="sub">Desv. intra-producto = 0,00</div>
           </div>
           <div class="kpi highlight">
-            <div class="label">Caída de Volumen Esperada</div>
-            <div class="val">~0.38%</div>
-            <div class="sub">Ante +4,82% en precio efectivo</div>
+            <div class="label">Umbral E3 (VN / Margen)</div>
+            <div class="val">4,29% / 8,12%</div>
+            <div class="sub">E2: 4,46% VN / 8,43% margen</div>
           </div>
           <div class="kpi highlight">
-            <div class="label">Umbral de Equilibrio (E3)</div>
-            <div class="val">~8.12%</div>
-            <div class="sub">Margen de seguridad &gt; 20x</div>
+            <div class="label">Rango Seguro LP</div>
+            <div class="val">4,00%–11,18%</div>
+            <div class="sub">Límite PROMOVER sin romper S₁</div>
           </div>
         </div>
 
         <div class="card">
           <h3>Por qué Todo lo de Modelización Está Bien</h3>
           <ul>
-            <li><strong>Sensibilidad controlada:</strong> Al reducir los descuentos del 7,24 % al 2,77 %, el precio efectivo promedio sube ~4,82 %, lo que bajo $\beta_1 = -0,0792$ implica una pérdida estimada de volumen de apenas <strong>0,38 %</strong>.</li>
-            <li><strong>Amplio margen de seguridad:</strong> El umbral máximo de caída de volumen antes de perder rentabilidad frente a S₀ es ~8,12 % en E3 (y 9,40 % en E2).</li>
-            <li><strong>Base sólida para el LP:</strong> Al ser el impacto en volumen despreciable, se justifica fijar $Q_i^0$ constante en el modelo de Programación Lineal de 21 variables.</li>
+            <li><strong>No identificabilidad probada:</strong> El precio y la rebaja son constantes dentro de cada producto (desv. máx. 0,00 BDT), por lo que β₁ requiere un piloto controlado.</li>
+            <li><strong>Amplio margen de seguridad:</strong> El umbral máximo de caída de volumen antes de perder rentabilidad frente a S₀ es 4,29 % VN / 8,12 % margen en E3 (y 4,46 % VN / 8,43 % margen en E2).</li>
+            <li><strong>Base sólida para el LP:</strong> El rango seguro de <code>PROMOVER</code> (4,00 %–11,18 %) garantiza el cumplimiento de S₁ (≥ 51,75 % VN) sin depender de supuestos de elasticidad.</li>
           </ul>
         </div>
       </div>

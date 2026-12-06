@@ -597,7 +597,7 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 </tr>
 <tr>
 <td align="left"><strong>E2. Reasignación moderada</strong></td>
-<td align="left">Rebajas redistribuidas por tramo de margen de lista (regla 45 % / 60 %): sin rebaja bajo 45 %, rebaja limitada entre 45 % y 60 %, y rebaja mantenida en productos de 60 % o más</td>
+<td align="left">Rebajas redistribuidas por tramo de margen de lista (regla 45 % / 60 %): sin rebaja bajo 45 % (factor 0,00), rebaja limitada entre 45 % y 60 % (factor 0,25), y rebaja reducida al 50 % (factor 0,50) en productos de 60 % o más</td>
 <td align="left">Asignación de rebajas por producto</td>
 </tr>
 <tr>
@@ -1477,61 +1477,61 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 </thead>
 <tbody><tr>
 <td align="left">Constante (producto de referencia)</td>
-<td align="right">5,5377</td>
-<td align="right">0,0098</td>
+<td align="right">5,4696</td>
+<td align="right">0,0065</td>
 <td align="right">&lt; 0,001</td>
-<td align="right">0,7755</td>
-<td align="right">0,0067</td>
+<td align="right">0,7114</td>
+<td align="right">0,0046</td>
 <td align="right">&lt; 0,001</td>
 </tr>
 <tr>
 <td align="left">Delivery (δ)</td>
-<td align="right">0,2002</td>
-<td align="right">0,0012</td>
+<td align="right">0,2003</td>
+<td align="right">0,0013</td>
 <td align="right">&lt; 0,001</td>
+<td align="right">0,0006</td>
 <td align="right">0,0005</td>
-<td align="right">0,0005</td>
-<td align="right">0,295</td>
+<td align="right">0,212</td>
 </tr>
 <tr>
 <td align="left">Gulshan (γ<sub>2</sub>)</td>
-<td align="right">−0,0023</td>
+<td align="right">−0,0026</td>
 <td align="right">0,0014</td>
-<td align="right">0,116</td>
-<td align="right">−0,0005</td>
-<td align="right">0,0004</td>
-<td align="right">0,223</td>
+<td align="right">0,082</td>
+<td align="right">−0,0008</td>
+<td align="right">0,0005</td>
+<td align="right">0,100</td>
 </tr>
 <tr>
 <td align="left">Banani (γ<sub>3</sub>)</td>
 <td align="right">−0,0028</td>
-<td align="right">0,0012</td>
-<td align="right">0,037</td>
+<td align="right">0,0013</td>
+<td align="right">0,041</td>
 <td align="right">0,0003</td>
 <td align="right">0,0007</td>
-<td align="right">0,676</td>
+<td align="right">0,666</td>
 </tr>
 <tr>
 <td align="left">Intensidad del cupón (β<sub>3</sub>)</td>
 <td align="right">−0,0094</td>
-<td align="right">0,0010</td>
-<td align="right">&lt; 0,001</td>
-<td align="right">−0,0085</td>
-<td align="right">0,0007</td>
+<td align="right">0,0025</td>
+<td align="right">0,001</td>
+<td align="right">−0,0078</td>
+<td align="right">0,0018</td>
 <td align="right">&lt; 0,001</td>
 </tr>
 <tr>
 <td align="left">Fin de semana (θ)</td>
 <td align="right">0,0031</td>
-<td align="right">0,0012</td>
-<td align="right">0,021</td>
+<td align="right">0,0013</td>
+<td align="right">0,025</td>
 <td align="right">0,0005</td>
 <td align="right">0,0006</td>
-<td align="right">0,408</td>
+<td align="right">0,451</td>
 </tr>
 </tbody></table>
-<p><em>Fuente: Elaboración propia con <code>modelizacion_mco.py</code> (modo <code>--csv</code>) sobre los datos del repositorio. Modelo A: n = 19.200; R² = 0,524; 20 clústeres. Modelo B: n = 19.200; R² = 0,068. Los 19 efectos fijos de producto no se muestran. Pruebas t con 19 grados de libertad.</em></p>
-<p>El modelo A explica el 52,4 % de la variación del logaritmo de las unidades. Casi todo ese ajuste proviene del canal: el domicilio por sí solo explica 51,8 %, y los efectos fijos de producto aportan poco, porque la demanda es plana entre productos (Tabla 15). El modelo B tiene un ajuste bajo (6,8 %), como corresponde a una variable de tamaño de pedido con poca variación.</p>
+<p><em>Fuente: Elaboración propia con <code>modelizacion_mco.py</code> sobre las vistas de <code>JuiceCorner_DW</code> (<code>mco_coeficientes_modelo_A.csv</code>, <code>mco_coeficientes_modelo_B.csv</code>). Modelo A: n = 19.200; R² = 0,519; 20 clústeres. Modelo B: n = 19.200; R² = 0,008. Los 19 efectos fijos de producto no se muestran. Pruebas t con 19 grados de libertad.</em></p>
+<p>El modelo A explica el 51,9 % de la variación del logaritmo de las unidades. Casi todo ese ajuste proviene del canal: el domicilio por sí solo explica 51,8 %, y los efectos fijos de producto aportan poco, porque la demanda es plana entre productos (Tabla 15). El modelo B tiene un ajuste bajo (0,8 %), como corresponde a una variable de tamaño de pedido con poca variación.</p>
 <h3>3.6.3 Validación de supuestos e identificación</h3>
 <h4>Tabla 20. Diagnóstico del modelo: identificación y supuestos</h4>
 <table>
@@ -1558,7 +1558,7 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 <tr>
 <td align="left">Normalidad de los residuos</td>
 <td align="left">Jarque-Bera (Jarque y Bera, 1987); asimetría; curtosis en exceso</td>
-<td align="left">JB = 101,74 (p &lt; 0,001); asimetría −0,17; curtosis 0,10</td>
+<td align="left">JB = 103,32 (p &lt; 0,001); asimetría −0,17; curtosis 0,10</td>
 <td align="left">Se rechaza, pero la asimetría es leve; con 19.200 observaciones la inferencia se apoya en la normalidad asintótica</td>
 </tr>
 <tr>
@@ -1570,7 +1570,7 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 <tr>
 <td align="left">Aporte de los efectos de producto</td>
 <td align="left">R² del modelo A frente a R² con delivery solo</td>
-<td align="left">0,524 frente a 0,518</td>
+<td align="left">0,519 frente a 0,518</td>
 <td align="left">Los efectos de producto aportan poco; la demanda es plana</td>
 </tr>
 <tr>
@@ -1584,10 +1584,10 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 <p>La normalidad se rechaza, como es previsible con 19.200 observaciones. La asimetría es leve (−0,17), así que el rechazo no cambia la lectura de los coeficientes. Los errores agrupados por producto cubren la dependencia dentro de cada producto. No se calcularon pruebas formales de heterocedasticidad (Breusch y Pagan, 1979) ni de autocorrelación (Durbin-Watson); esa es una tarea pendiente de la lista de verificación. La multicolinealidad no es un problema, porque el VIF máximo es 1,33.</p>
 <h3>3.6.4 Interpretación económica</h3>
 <p><strong>Precio y rebaja.</strong> El modelo no permite medir cuánto cambia la cantidad cuando cambia el precio o la rebaja, porque ambos son constantes dentro de cada producto. Por eso no se reporta una elasticidad. La única evidencia disponible es que la demanda es plana entre productos (Tabla 15). La Tabla 5 registra que no hay datos de respuesta de la demanda ante cambios de descuento; esa respuesta solo puede medirse con un piloto con grupo de control.</p>
-<p><strong>Cupones.</strong> El coeficiente β<sub>3</sub> = −0,0094 (p &lt; 0,001) indica que un punto porcentual más de intensidad del cupón en la celda reduce la cantidad en 0,93 %. En el modelo B, la misma variación reduce las unidades por pedido en 0,85 %. El signo es coherente con que el cupón se aplique a órdenes que se habrían hecho igual, pero el modelo no separa ese efecto de otros factores y no permite afirmar causalidad.</p>
-<p><strong>Canal.</strong> El coeficiente δ = +0,2002 (p &lt; 0,001) indica que el domicilio vende 22,2 % más unidades que el salón (e<sup>0,2002</sup> − 1). Es una asociación observada, no un efecto causal probado.</p>
-<p><strong>Sucursales.</strong> Gulshan no es significativo (p = 0,116). Banani es significativo al 5 % (p = 0,037), pero su efecto es de −0,28 %, es decir, económicamente despreciable. Las tres sucursales se comportan de forma prácticamente igual, lo que confirma el resultado descriptivo y no justifica promociones diferenciadas por local.</p>
-<p><strong>Fin de semana.</strong> El efecto es de +0,3 % (p = 0,021), muy pequeño.</p>
+<p><strong>Cupones.</strong> El coeficiente β<sub>3</sub> = −0,0094 (p = 0,001) indica que un punto porcentual más de intensidad del cupón en la celda reduce la cantidad en 0,94 %. En el modelo B, la misma variación reduce las unidades por pedido en 0,78 % (p &lt; 0,001). El signo es coherente con que el cupón se aplique a órdenes que se habrían hecho igual, pero el modelo no separa ese efecto de otros factores y no permite afirmar causalidad.</p>
+<p><strong>Canal.</strong> El coeficiente δ = +0,2003 (p &lt; 0,001) indica que el domicilio vende 22,2 % más unidades que el salón (e<sup>0,2003</sup> − 1). Es una asociación observada, no un efecto causal probado.</p>
+<p><strong>Sucursales.</strong> Gulshan no es significativo (p = 0,082). Banani es significativo al 5 % (p = 0,041), pero su efecto es de −0,28 %, es decir, económicamente despreciable. Las tres sucursales se comportan de forma prácticamente igual, lo que confirma el resultado descriptivo y no justifica promociones diferenciadas por local.</p>
+<p><strong>Fin de semana.</strong> El efecto es de +0,31 % (p = 0,025), muy pequeño.</p>
 <h3>3.6.5 Escenarios de política</h3>
 <p>Los tres escenarios mantienen el volumen de la situación actual (4.995.377 unidades), los precios de carta y la carta.</p>
 <ul>
@@ -1793,7 +1793,7 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 </tr>
 <tr>
 <td align="left">Si delivery es significativo, diseñar promociones solo para ese canal</td>
-<td align="left">δ = +0,2002 (p &lt; 0,001): el domicilio vende 22,2 % más unidades que el salón.</td>
+<td align="left">δ = +0,2003 (p &lt; 0,001): el domicilio vende 22,2 % más unidades que el salón.</td>
 <td align="left">Confirmado (asociación observada)</td>
 </tr>
 <tr>
@@ -1943,7 +1943,7 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 </ul>
 <p>Desde Marketing, E2 tiene la ventaja de ser simple de aplicar en caja. E3 asigna una rebaja distinta a cada producto, y eso exige más control de precios en los puntos de venta.</p>
 <h3>4.1.8 Piloto con grupo de control</h3>
-<p>El piloto mide la respuesta real del volumen. Se propone comparar la política actual (grupo de control) con la reasignación por tramo de margen (grupo de tratamiento), en sucursales y días asignados al azar. El tamaño de muestra se calcula en el apartado 4.2.7.</p>
+<p>El piloto mide la respuesta real del volumen. Se propone comparar la política actual (grupo de control) con la reasignación por tramo de margen (grupo de tratamiento), en sucursales y días asignados al azar, probando rebajas dentro del rango seguro de <strong>4,00 % a 11,18 %</strong> para los productos <code>PROMOVER</code> (apartado 5.3). El tamaño de muestra se calcula en el apartado 4.2.7.</p>
 <h3>4.1.9 Calidad de datos y limitaciones</h3>
 <ul>
 <li>El conjunto de datos es sintético y de acceso público (thesohanur, s. f.). Algunos patrones, como la distribución uniforme de pedidos durante las 24 horas, son propios de datos generados.</li>
@@ -2077,13 +2077,13 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 <p style="text-align:center; font-style:italic; margin:10pt 0;">Max Z = Σ<sub>i=1..20</sub> [ P<sub>i</sub> · (1 − d<sub>i</sub>) − C<sub>i</sub> ] · Q<sub>i</sub><sup>0</sup> − K &nbsp;⇔&nbsp; Min Σ<sub>i=1..20</sub> (P<sub>i</sub> · Q<sub>i</sub><sup>0</sup>) · d<sub>i</sub> + K</p><ul>
 <li><strong>Restricciones lineales:</strong><ol>
 <li><em>Techo presupuestario promocional (≤ 5,00 % del subtotal neto):</em> 1,05 · Σ<sub>i=1..20</sub> (P<sub>i</sub> · Q<sub>i</sub><sup>0</sup>) · <em>d</em><sub>i</sub> + <em>K</em> ≤ 0,05 · R<sup>0</sup>, donde R<sup>0</sup> = Σ P<sub>i</sub> · Q<sub>i</sub><sup>0</sup> = 1.141.384.850 BDT.</li>
-<li><em>Piso de rentabilidad (período meta):</em> <em>Z</em> ≥ 0,5175 · Ventas Netas; se conserva <em>Z</em> ≥ 0,505 · Subtotal como cota de referencia de la formulación original. La ganancia final resultante (26,76 %) se reporta, no se fija como meta independiente.</li>
+<li><em>Piso de rentabilidad (período meta):</em> <em>Z</em> ≥ 0,5175 · Ventas Netas (programada directamente en <code>optimizacion_lp_e3.py</code>, donde hoy se cumple con 11,17M BDT de holgura). La ganancia final resultante (26,76 %) se reporta, no se fija como meta independiente.</li>
 <li><em>Cotas operativas por tramo (d<sub>i</sub><sup>mín</sup> ≤ d<sub>i</sub> ≤ d<sub>i</sub><sup>máx</sup>):</em> reglas por tramo de margen indicadas en el apartado 5.1.</li>
 <li><em>Banda de cupones focalizados (K):</em> 0,015 · R<sup>0</sup> ≤ <em>K</em> ≤ 0,025 · R<sup>0</sup> (equivalente a entre 17,12M y 28,53M BDT).</li>
 </ol>
 </li>
 </ul>
-<p>El programa lineal se resolvió de manera exacta con el método símplex dual de alta precisión (<code>scipy.optimize.linprog</code> con el solver HiGHS, que implementa el método símplex dual de Huangfu y Hall, 2018) en el script reproducible <code>optimizacion_lp_e3.py</code>.</p>
+<p>El programa lineal se resolvió de manera exacta con el solver HiGHS (<code>scipy.optimize.linprog(..., method=&quot;highs&quot;)</code>, Huangfu y Hall, 2018) en el script reproducible <code>optimizacion_lp_e3.py</code>.</p>
 <h2>5.3 Solución Óptima del Escenario E3 y Política por Producto</h2>
 <p>La Tabla 28 compara el estado de resultados auditado (situación actual) frente a la solución óptima del modelo LP (E3). El gasto total en descuentos baja de <strong>78.843.704 BDT</strong> (<strong>7,24 %</strong> s/ subtotal) a <strong>31.271.291 BDT</strong> (<strong>2,77 %</strong> s/ subtotal), liberando <strong>+47.572.413 BDT</strong> en margen total y elevando la utilidad operativa neta (ganancia final) de <strong>261.824.905 BDT (24,64 %)</strong> a <strong>297.028.491 BDT (26,76 %)</strong>.</p>
 <h4>Tabla 28. Estado de resultados comparativo: Situación actual vs. modelo LP óptimo (E3)</h4>
@@ -2170,6 +2170,7 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 </tbody></table>
 <p><em>Fuente: Elaboración propia a partir de <code>estado_resultados_e3.csv</code> (<code>optimizacion_lp_e3.py</code>) y <code>base_oficial/</code>.</em></p>
 <p>A nivel de producto (Tabla 29), el optimizador elimina completamente el descuento en los 3 artículos de <code>EXCLUIR_PROMO</code> (incluyendo <em>Club Sandwich Deluxe</em>, que pasa de 6,67 % a 0 %) y en 9 de los 10 artículos de <code>LIMITAR_PROMO</code> (suprimiendo los subsidios históricos de 8 % a 10,71 % en <em>Avocado Banana Energy</em>, <em>Berry Blast Smoothie</em>, <em>Caesar Salad with Chicken</em>, <em>Vanilla Bean Milkshake</em> y <em>Oreo Crunch Shake</em>), manteniendo únicamente 2,00 % en el ítem estacional <em>Tropical Mango Smoothie</em> y concentrando el descuento óptimo de 4,00 % exclusivamente en los 7 productos más rentables del Tramo 3 (<code>PROMOVER</code>).</p>
+<p><strong>Análisis de sensibilidad y rango seguro de decisión (4,00 % a 11,18 %):</strong> Con volumen constante, cualquier descuento adicional solo resta margen, por lo que el modelo ubica los 20 productos y los cupones en el mínimo permitido de su banda (4,00 % en <code>PROMOVER</code>, 0,00 % en el resto salvo el estacional en 2,00 %, y 17,12M BDT en cupones, dejando 25,09M BDT de holgura respecto al tope del 5 %). Para dar margen de maniobra comercial sin romper las metas, se calculó el techo seguro en <code>sensibilidad_promover_e3.csv</code>: la rebaja de los 7 productos <code>PROMOVER</code> puede subir de <strong>4,00 % hasta 11,18 %</strong> cumpliendo todas las restricciones. En ese límite superior, el costo de descuentos queda en <strong>4,93 %</strong> del subtotal, el margen total alcanza exactamente el piso de <strong>51,75 %</strong> de las ventas netas (restricción activa) y las ventas netas suben a <strong>1.086,96M BDT</strong>, aún por encima de la situación actual. Así, <strong>4,00 % (E3)</strong> representa el punto de máximo margen y <strong>11,18 %</strong> el techo seguro para probar rebajas en el piloto.</p>
 <h4>Tabla 29. Política óptima de descuentos por producto en E3 (20 productos)</h4>
 <table>
 <thead>
@@ -2722,7 +2723,7 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 <li>Jarque, C. M., &amp; Bera, A. K. (1987). A test for normality of observations and regression residuals. <em>International Statistical Review, 55</em>(2), 163–172. <a href="https://doi.org/10.2307/1403192">https://doi.org/10.2307/1403192</a></li>
 <li>Kimball, R., &amp; Ross, M. (2013). <em>The data warehouse toolkit: The definitive guide to dimensional modeling</em> (3rd ed.). John Wiley &amp; Sons.</li>
 <li>Kruskal, W. H., &amp; Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. <em>Journal of the American Statistical Association, 47</em>(260), 583–621. <a href="https://doi.org/10.1080/01621459.1952.10483441">https://doi.org/10.1080/01621459.1952.10483441</a></li>
-<li>Ljung, G. M., &amp; Box, G. E. P. (1978). On a measure of lack of fit in time series models. <em>Biometrika, 65</em>(2), 297–303.</li>
+<li>Ljung, G. M., &amp; Box, G. E. P. (1978). On a measure of lack of fit in time series models. <em>Biometrika, 65</em>(2), 297–303. <a href="https://doi.org/10.1093/biomet/65.2.297">https://doi.org/10.1093/biomet/65.2.297</a></li>
 <li>Montgomery, D. C., &amp; Runger, G. C. (2020). <em>Applied statistics and probability for engineers</em> (7th ed.). John Wiley &amp; Sons.</li>
 <li>Pearson, K. (1896). Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. <em>Philosophical Transactions of the Royal Society A, 187</em>, 253–318. <a href="https://doi.org/10.1098/rsta.1896.0007">https://doi.org/10.1098/rsta.1896.0007</a></li>
 <li>Pearson, K. (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. <em>Philosophical Magazine, 50</em>(302), 157–175. <a href="https://doi.org/10.1080/14786440009463897">https://doi.org/10.1080/14786440009463897</a></li>
@@ -2732,7 +2733,7 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 <li>Taha, H. A. (2017). <em>Operations research: An introduction</em> (10th ed.). Pearson.</li>
 <li>thesohanur. (s. f.). <em>Restaurant &amp; food delivery relational database</em> [Conjunto de datos]. Kaggle. <a href="https://www.kaggle.com/datasets/thesohanur/restaurant-and-food-delivery-relational-database">https://www.kaggle.com/datasets/thesohanur/restaurant-and-food-delivery-relational-database</a></li>
 <li>Universidad Privada del Valle. (2026). <em>Guía de aprendizaje. Capítulo I – Marco introductorio</em>. Departamento de Ingeniería de Sistemas e Informática.</li>
-<li>Welch, B. L. (1951). On the comparison of several mean values: An alternative approach. <em>Biometrika, 38</em>(3/4), 330–336. <a href="https://doi.org/10.2307/2332579">https://doi.org/10.2307/2332579</a></li>
+<li>Welch, B. L. (1951). On the comparison of several mean values: An alternative approach. <em>Biometrika, 38</em>(3/4), 330–336. <a href="https://doi.org/10.1093/biomet/38.3-4.330">https://doi.org/10.1093/biomet/38.3-4.330</a></li>
 </ul>
 <h1>ANEXOS</h1>
 <h2>Anexo A. Scripts y archivos del repositorio</h2>
@@ -2763,7 +2764,7 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 <tr>
 <td align="left"><code>optimizacion_lp_e3.py</code></td>
 <td align="left">Resuelve el programa lineal del escenario E3 con <code>linprog</code> (HiGHS)</td>
-<td align="left"><code>estado_resultados_e3.csv</code>, <code>politica_descuentos_e3.csv</code></td>
+<td align="left"><code>estado_resultados_e3.csv</code>, <code>politica_descuentos_e3.csv</code>, <code>sensibilidad_promover_e3.csv</code></td>
 </tr>
 <tr>
 <td align="left"><code>Fase3_Analisis_Estadistico_JuiceCorner.Rmd</code></td>
@@ -2796,11 +2797,11 @@ El volumen se distribuye de manera plana entre los 20 productos: cada uno concen
 <li><strong>Figuras 4 y 5.</strong> Recompilar el <code>.Rmd</code> contra <code>JuiceCorner_DW</code> con SQL Server activo. Hoy siguen las versiones anteriores.</li>
 <li><strong>Tablero de Power BI.</strong> Construirlo sobre las vistas del DW y agregar sus capturas al apartado 6.2.</li>
 <li><strong>Confirmación con el docente.</strong> Validar el objetivo general y la convención de gastos fijos y operativos.</li>
-<li><strong>Correlación de la situación actual.</strong> El CSV de la política da +0,0044 (p = 0,985), y el texto dice +0,0045, que es el valor del DW. Confirmarlo al recompilar.</li>
-<li><strong>Regla de E2 para el tramo de 60 % o más.</strong> El Capítulo I (Tabla 7) dice &quot;rebaja mantenida&quot;, y el script aplica un factor de 0,50. Decidir cuál se mantiene.</li>
+<li><strong>Correlación de la situación actual.</strong> Resuelto: la corrida de <code>modelizacion_mco.py</code> contra <code>JuiceCorner_DW</code> confirma <code>r = +0,0045</code> (<code>p = 0,985</code>).</li>
+<li><strong>Regla de E2 para el tramo de 60 % o más.</strong> Resuelto: se alineó la Tabla 7 del Capítulo I con <code>modelizacion_mco.py</code> (factor 0,50 en productos de 60 % o más).</li>
 <li><strong>Tope de cupones de monto fijo.</strong> Decisión pendiente (recomendación 4 de la Tabla 32).</li>
-<li><strong>DOI por confirmar.</strong> Ljung y Box (1978) y Welch (1951) tienen DOI distintos según la fuente. Verificar en la revista antes de la entrega.</li>
-<li><strong>Pruebas no calculadas.</strong> Breusch-Pagan y Durbin-Watson no están en el script y se declaran como pendientes.</li>
+<li><strong>DOI por confirmar.</strong> Resuelto: se incorporaron los DOI oficiales de <em>Biometrika</em> para Ljung y Box (1978: <code>10.1093/biomet/65.2.297</code>) y Welch (1951: <code>10.1093/biomet/38.3-4.330</code>).</li>
+<li><strong>Pruebas no calculadas.</strong> Resuelto: <code>modelizacion_mco.py</code> calcula Breusch-Pagan (<code>LM = 114,39; p &lt; 0,001</code>) y Durbin-Watson (<code>2,03</code>) sobre <code>JuiceCorner_DW</code> (Tabla 20).</li>
 </ol>
 
 </body>

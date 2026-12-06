@@ -30,8 +30,8 @@ La optimización de la política de descuentos (**Escenario E3**) se formula com
   1. **Techo de descuento total ($\le 5{,}00\%$ del subtotal neto):**
      $$1{,}05 \sum_{i=1}^{20} (P_i Q_i^0)\,d_i + K \le 0{,}05 \sum_{i=1}^{20} P_i Q_i^0$$
   2. **Piso de margen bruto post-cupón ($S_1$):**
-     $$Z \ge 0{,}5175 \left[\sum_{i=1}^{20} P_i Q_i^0 (1 - d_i) - K\right] \quad \text{y} \quad Z \ge 0{,}505 \sum_{i=1}^{20} P_i Q_i^0 (1 - d_i) \text{ (referencia)}$$
-     *(El piso oficial es 51,75 % de ventas netas; la cota de 50,50 % del subtotal se conserva como referencia de la formulación original. El EBIT resultante, 26,76 % con OPEX 26 %, se reporta; no se fija como meta independiente.)*
+     $$Z \ge 0{,}5175 \left[\sum_{i=1}^{20} P_i Q_i^0 (1 - d_i) - K\right]$$
+     *(Restricción oficial programada directamente en `optimizacion_lp_e3.py`, resuelta con `scipy.optimize.linprog(..., method="highs")` y cumplida con **11,17M BDT** de holgura; en la formulación original existía una cota de referencia de 50,50 % sobre subtotal. El EBIT resultante, 26,76 % con OPEX 26 %, se reporta; no se fija como meta independiente.)*
   3. **Cotas operativas por tramo de margen $S_1$ ($d_i^{\min} \le d_i \le d_i^{\max}$):**
      - `EXCLUIR_PROMO` ($<45\%$ margen, 3 productos): $d_i = 0{,}00$ (cero subsidio).
      - `LIMITAR_PROMO` ($45\%–60\%$ margen, 10 productos): $0{,}00 \le d_i \le 0{,}05$ ($0{,}02 \le d_i \le 0{,}05$ en estacionales).
@@ -53,13 +53,14 @@ La optimización de la política de descuentos (**Escenario E3**) se formula com
 | **Margen bruto post-cupón (s/ VN)** | **50,64 %** | **52,76 %** | **+2,12 pp** | **$\ge 51{,}75\%$** |
 | **EBIT (ganancia final s/ VN, OPEX 26%)** | **24,64 %** (261,82M) | **26,76 %** (297,03M) | **+35,20M** | **— (se reporta)** |
 
-- **Validación de sensibilidad MCO ($\beta_1 = -0{,}0792$):** La reducción del descuento total de $7{,}24\%$ a $2{,}77\%$ implica un alza efectiva de precio de $\sim 4{,}82\%$, generando una caída estimada de volumen de apenas **$\sim 0{,}38\%$**, muy por debajo del umbral de equilibrio de E3 (**$\approx 8{,}12\%$**; $9{,}40\%$ en E2).
+- **Criterio de riesgo de volumen (umbrales de equilibrio):** Al no ser identificable la elasticidad-precio en el modelo MCO con efectos fijos (variación nula de precio y rebaja dentro de cada producto en $S_0$), el riesgo de caída de volumen se acota mediante los umbrales de equilibrio de E3: **4,29 %** en ventas netas (criterio más estricto) y **8,12 %** en margen total (en E2: `4,46 %` VN y `8,43 %` margen), cuya respuesta real debe medirse en el piloto con grupo de control.
+- **Análisis de sensibilidad y rango seguro de decisión (`PROMOVER`, 4,00 %–11,18 %):** A volumen constante, cualquier descuento adicional reduce el margen, por lo que el LP ubica los 20 productos y los cupones en el mínimo permitido de su banda (dejando 25,09M BDT de holgura frente al tope del 5 %). Según [`sensibilidad_promover_e3.csv`](resultados/sensibilidad_promover_e3.csv), la rebaja de los 7 productos `PROMOVER` puede subir de **4,00 %** (óptimo de máximo margen) hasta **11,18 %** cumpliendo todas las metas $S_1$: en `11,18 %`, el descuento total queda en **4,93 %** del subtotal, el margen total toca exactamente **51,75 %** de ventas netas y las ventas netas alcanzan **1.086,95M BDT** (aún sobre $S_0$).
 
 ---
 
 ## 4. Avance y Entregables Generados
 
 - [x] **Línea base (E1) y reasignación heurística moderada (E2)** simuladas en [`modelizacion_mco.py`](../../modelizacion_mco.py).
-- [x] **Restricciones de elasticidad y sensibilidad** validadas ($\beta_1 = -0{,}0792$; umbral de quiebre $9{,}40\,\%$ en E2 y $\approx 8{,}12\,\%$ en E3).
-- [x] **Implementación y ejecución del modelo LP** en [`optimizacion_lp_e3.py`](../../optimizacion_lp_e3.py) con exportación a [`politica_descuentos_e3.csv`](../../resultados_modelizacion/politica_descuentos_e3.csv) y [`estado_resultados_e3.csv`](../../resultados_modelizacion/estado_resultados_e3.csv).
-- [x] **Reporte visual interactivo** en [`propuesta_optimizacion_lp_e3.html`](../../propuesta_optimizacion_lp_e3.html).
+- [x] **Umbrales de equilibrio de volumen y rango seguro `4,00 %–11,18 %`** calculados en [`umbrales_volumen_e1_e2_e3.csv`](../../resultados_modelizacion/umbrales_volumen_e1_e2_e3.csv) y [`sensibilidad_promover_e3.csv`](resultados/sensibilidad_promover_e3.csv).
+- [x] **Implementación y ejecución del modelo LP (HiGHS)** en [`optimizacion_lp_e3.py`](../../optimizacion_lp_e3.py) con exportación a [`politica_descuentos_e3.csv`](resultados/politica_descuentos_e3.csv) y [`estado_resultados_e3.csv`](resultados/estado_resultados_e3.csv).
+- [x] **Reporte visual interactivo** en [`propuesta_optimizacion_lp_e3.html`](resultados/propuesta_optimizacion_lp_e3.html) y [`../../propuesta_optimizacion_lp_e3.html`](../../propuesta_optimizacion_lp_e3.html).

@@ -114,56 +114,57 @@
   <div class="sub">Proyecto Integrador 4to Semestre LCD — Grupo 1: Juice Corner BD</div>
   <div class="sub">Elasticidad, Descuentos y Mezcla de Productos</div>
   <div class="equation">
-    ln(Q<sub>it</sub>) = β₀ + β₁·ln(P<sub>it</sub>) + β₂·D<sub>it</sub> + β₃·Desc<sub>it</sub> + δ₁·Delivery<sub>it</sub> + Σγ<sub>k</sub>·Sucursal<sub>kt</sub> + u<sub>it</sub>
+    ln(Q<sub>it</sub>) = α<sub>i</sub> + δ·Delivery<sub>it</sub> + γ<sub>2</sub>·Gulshan<sub>it</sub> + γ<sub>3</sub>·Banani<sub>it</sub> + β<sub>3</sub>·Cupón<sub>it</sub> + θ·FinDeSemana<sub>t</sub> + u<sub>it</sub>
   </div>
 </div>
 
 <!-- KPIs PRINCIPALES -->
 <div class="grid-4">
   <div class="kpi blue">
-    <div class="value">19,440</div>
-    <div class="label">Observaciones del Modelo</div>
-    <div class="detail detail-blue">20 prod × 162 días × 3 suc × 2 canales</div>
+    <div class="value">19,200</div>
+    <div class="label">Observaciones del Modelo (DW)</div>
+    <div class="detail detail-blue">20 prod × 160 días completos × 3 suc × 2 canales</div>
   </div>
   <div class="kpi green">
-    <div class="value">0.369</div>
-    <div class="label">R² Ajustado</div>
-    <div class="detail detail-green">F = 1,896 (p = 0.000)</div>
+    <div class="value">0.519</div>
+    <div class="label">R² Modelo A (FE + CR1)</div>
+    <div class="detail detail-green">20 clústeres · Modelo B: R² = 0.008</div>
   </div>
   <div class="kpi yellow">
-    <div class="value">-0.079</div>
+    <div class="value">No identif.</div>
     <div class="label">β₁ Elasticidad Precio</div>
-    <div class="detail detail-green">DEMANDA INELÁSTICA</div>
+    <div class="detail detail-blue">Desv. intra-producto = 0.00 · Requiere piloto</div>
   </div>
   <div class="kpi green">
-    <div class="value">9.40%</div>
-    <div class="label">Umbral de Equilibrio E2</div>
-    <div class="detail detail-green">Caída máx. tolerable · E3: 8.12%</div>
+    <div class="value">4.46% / 4.29%</div>
+    <div class="label">Umbral Estricto VN (E2 / E3)</div>
+    <div class="detail detail-green">Margen: 8.43% (E2) · 8.12% (E3) · Rango LP: 4.00%–11.18%</div>
   </div>
 </div>
 
 <!-- SECCIÓN 1: COEFICIENTES DEL MODELO -->
-<h2 class="section-title">1. Coeficientes Estimados del Modelo MCO</h2>
+<h2 class="section-title">1. Coeficientes Estimados del Modelo MCO (Efectos Fijos + CR1)</h2>
 
 <div class="grid-2">
   <div class="card">
-    <h2>📈 Tabla de Regresión OLS</h2>
+    <h2>📈 Tabla de Regresión MCO (Modelo A — DW v3.0)</h2>
     <table>
       <thead>
-        <tr><th>Variable</th><th>Coef.</th><th>Std Err</th><th>t</th><th>P>|t|</th><th>Sig.</th></tr>
+        <tr><th>Variable</th><th>Coef.</th><th>SE (CR1)</th><th>t</th><th>P>|t|</th><th>Sig.</th></tr>
       </thead>
       <tbody>
-        <tr><td>β₀ (Constante)</td><td class="num">5.9523</td><td class="num">0.046</td><td class="num">128.29</td><td class="num">0.000</td><td><span class="badge badge-sig">***</span></td></tr>
-        <tr><td>β₁ ln(P<sub>it</sub>) — Precio</td><td class="num" style="color:var(--red)">-0.0792</td><td class="num">0.008</td><td class="num">-10.37</td><td class="num">0.000</td><td><span class="badge badge-sig">***</span></td></tr>
-        <tr><td>β₂ D<sub>it</sub> — Desc. línea</td><td class="num" style="color:var(--green)">+0.0006</td><td class="num">0.000</td><td class="num">2.91</td><td class="num">0.004</td><td><span class="badge badge-sig">**</span></td></tr>
-        <tr><td>β₃ Desc<sub>it</sub> — Cupón</td><td class="num" style="color:var(--red)">-0.0113</td><td class="num">0.001</td><td class="num">-13.39</td><td class="num">0.000</td><td><span class="badge badge-sig">***</span></td></tr>
-        <tr><td>δ₁ Delivery<sub>it</sub></td><td class="num" style="color:var(--green)">+0.2009</td><td class="num">0.002</td><td class="num">105.66</td><td class="num">0.000</td><td><span class="badge badge-sig">***</span></td></tr>
-        <tr><td>γ₁ Sucursal Gulshan</td><td class="num">-0.0023</td><td class="num">0.002</td><td class="num">-0.99</td><td class="num">0.323</td><td><span class="badge badge-ns">n.s.</span></td></tr>
-        <tr><td>γ₂ Sucursal Banani</td><td class="num">-0.0028</td><td class="num">0.002</td><td class="num">-1.21</td><td class="num">0.227</td><td><span class="badge badge-ns">n.s.</span></td></tr>
+        <tr><td>α₀ (Constante / prod. ref.)</td><td class="num">5.4696</td><td class="num">0.0065</td><td class="num">839.92</td><td class="num">&lt;0.001</td><td><span class="badge badge-sig">***</span></td></tr>
+        <tr><td>β₁ ln(P<sub>it</sub>) — Precio</td><td class="num" style="color:var(--muted)">No identif.</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge-ns">FE</span></td></tr>
+        <tr><td>β₂ D<sub>it</sub> — Desc. línea</td><td class="num" style="color:var(--muted)">No identif.</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge-ns">FE</span></td></tr>
+        <tr><td>β₃ Cupón<sub>it</sub></td><td class="num" style="color:var(--red)">-0.0094</td><td class="num">0.0025</td><td class="num">-3.74</td><td class="num">0.001</td><td><span class="badge badge-sig">**</span></td></tr>
+        <tr><td>δ Delivery<sub>it</sub></td><td class="num" style="color:var(--green)">+0.2003</td><td class="num">0.0013</td><td class="num">158.56</td><td class="num">&lt;0.001</td><td><span class="badge badge-sig">***</span></td></tr>
+        <tr><td>γ₂ Sucursal Gulshan</td><td class="num">-0.0026</td><td class="num">0.0014</td><td class="num">-1.84</td><td class="num">0.082</td><td><span class="badge badge-ns">n.s.</span></td></tr>
+        <tr><td>γ₃ Sucursal Banani</td><td class="num">-0.0028</td><td class="num">0.0013</td><td class="num">-2.19</td><td class="num">0.041</td><td><span class="badge badge-sig">*</span></td></tr>
+        <tr><td>θ Fin de semana</td><td class="num">+0.0031</td><td class="num">0.0013</td><td class="num">2.43</td><td class="num">0.025</td><td><span class="badge badge-sig">*</span></td></tr>
       </tbody>
     </table>
     <div style="margin-top:12px; font-size:0.8rem; color:var(--muted)">
-      *** p < 0.001 &nbsp; ** p < 0.01 &nbsp; * p < 0.05 &nbsp; n.s. no significativo
+      *** p &lt; 0.001 &nbsp; ** p &lt; 0.01 &nbsp; * p &lt; 0.05 &nbsp; FE absorbido por efecto fijo de producto (19 dummies omitidas; 20 clústeres CR1, 19 g.l.)
     </div>
   </div>
   
@@ -171,71 +172,65 @@
     <h2>🧠 Interpretación Económica</h2>
     
     <div class="interp">
-      <strong>β₁ = -0.079 (Elasticidad Precio):</strong><br>
-      Un ↑1% en precio → solo -0.08% en demanda.<br>
-      <strong>DEMANDA ALTAMENTE INELÁSTICA</strong> (|β₁| = 0.079 ≪ 1).<br>
-      → Los clientes no reaccionan significativamente al precio. <strong>Se pueden recortar descuentos sin perder volumen.</strong>
+      <strong>β₁, β₂ (Precio y descuento de línea) = No identificables:</strong><br>
+      Dentro de cada producto, el precio (desv. 0.00 BDT) y la tasa de rebaja (desv. 0.00) son constantes y quedan absorbidos por αᵢ.<br>
+      → No se puede estimar una elasticidad causal con datos históricos; el riesgo de caída se acota por umbrales y se mide en <strong>piloto controlado</strong>.
     </div>
     
     <div class="interp">
-      <strong>β₂ = +0.0006 (Descuento de línea):</strong><br>
-      Un ↑1pp en descuento → apenas +0.06% en cantidad.<br>
-      → Los descuentos de línea tienen <strong>efecto prácticamente nulo</strong> sobre la demanda. No se justifican económicamente.
+      <strong>β₃ = -0.0094 (Cupón de orden, p = 0.001):</strong><br>
+      Un ↑1 pp en intensidad del cupón se asocia con <strong>-0.94%</strong> en unidades por celda (y <strong>-0.78%</strong> en unidades/pedido, Modelo B p &lt; 0.001).<br>
+      → Los cupones <strong>no estimulan demanda nueva</strong> y erosionan margen en órdenes preexistentes.
     </div>
     
     <div class="interp">
-      <strong>β₃ = -0.0113 (Cupón de orden):</strong><br>
-      Un ↑1pp en intensidad del cupón → <strong>-1.13%</strong> en cantidad (efecto negativo).<br>
-      → Los cupones <strong>no estimulan la demanda</strong>; posiblemente capturan clientes que ya iban a comprar.
+      <strong>δ = +0.2003 (Canal delivery, p &lt; 0.001):</strong><br>
+      El canal delivery genera <strong>+22.2%</strong> más unidades que dine_in (e<sup>0.2003</sup> - 1; ln ratio pedidos = 0.199).<br>
+      → Delivery concentra el mayor volumen de pedidos; allí deben focalizarse las campañas.
     </div>
     
     <div class="interp">
-      <strong>δ₁ = +0.201 (Canal delivery):</strong><br>
-      El canal delivery genera <strong>+22.3%</strong> más unidades que dine_in.<br>
-      → Delivery es el motor de volumen. Promociones deberían focalizarse aquí.
-    </div>
-    
-    <div class="interp">
-      <strong>γ₁, γ₂ (Sucursales):</strong> No significativas (p > 0.05).<br>
-      → Las 3 sucursales se comportan de forma <strong>homogénea</strong>. No se justifican promociones diferenciadas por local.
+      <strong>γ₂, γ₃ (Sucursales) y θ (Fin de semana):</strong><br>
+      Gulshan no significativa (p = 0.082), Banani (-0.28%, p = 0.041) y fin de semana (+0.31%, p = 0.025): efectos menores al 0.31%.<br>
+      → Las 3 sucursales son <strong>homogéneas</strong> en términos económicos; política uniforme a nivel cadena.
     </div>
   </div>
 </div>
 
 <!-- SECCIÓN 2: DIAGNÓSTICO -->
-<h2 class="section-title">2. Diagnóstico de Supuestos Clásicos del MCO</h2>
+<h2 class="section-title">2. Diagnóstico de Identificación y Supuestos (DW v3.0)</h2>
 
 <div class="grid-4">
   <div class="card" style="text-align:center">
     <h3>Normalidad (Jarque-Bera)</h3>
-    <div style="font-size:1.5rem; font-weight:700; color:var(--yellow)">p = 0.000</div>
-    <div style="margin-top:8px"><span class="badge badge-warn">Se rechaza</span></div>
+    <div style="font-size:1.5rem; font-weight:700; color:var(--yellow)">JB = 103.32</div>
+    <div style="margin-top:8px"><span class="badge badge-warn">p &lt; 0.001</span></div>
     <div style="font-size:0.75rem; color:var(--muted); margin-top:8px">
-      Con n=19,440 es normal rechazar.<br>Por TCL: estimadores asintóticamente normales.
+      Asimetría -0.172 · Curtosis 0.105.<br>Con n=19,200, normalidad asintótica válida (TLC).
     </div>
   </div>
   <div class="card" style="text-align:center">
-    <h3>Homocedasticidad (B-P)</h3>
-    <div style="font-size:1.5rem; font-weight:700; color:var(--yellow)">p = 0.014</div>
-    <div style="margin-top:8px"><span class="badge badge-warn">Heterocedasticidad</span></div>
+    <h3>Identificación Intra-Prod.</h3>
+    <div style="font-size:1.5rem; font-weight:700; color:var(--yellow)">0.00 BDT</div>
+    <div style="margin-top:8px"><span class="badge badge-warn">No identificable</span></div>
     <div style="font-size:0.75rem; color:var(--muted); margin-top:8px">
-      Corregido con errores robustos HC1.<br>Coeficientes siguen siendo significativos.
+      Precio y descuento constantes en S₀.<br>Absorbidos por efectos fijos αᵢ.
     </div>
   </div>
   <div class="card" style="text-align:center">
-    <h3>Autocorrelación (D-W)</h3>
-    <div style="font-size:1.5rem; font-weight:700; color:var(--yellow)">DW = 1.174</div>
-    <div style="margin-top:8px"><span class="badge badge-warn">Posible</span></div>
+    <h3>Errores Agrupados</h3>
+    <div style="font-size:1.5rem; font-weight:700; color:var(--accent)">CR1 (20)</div>
+    <div style="margin-top:8px"><span class="badge badge-ok">✓ 19 g.l.</span></div>
     <div style="font-size:0.75rem; color:var(--muted); margin-top:8px">
-      Esperable en datos de panel.<br>Corregido con HC1.
+      Cubre correlación intra-producto.<br>B-P y D-W no calculados en script.
     </div>
   </div>
   <div class="card" style="text-align:center">
     <h3>Multicolinealidad (VIF)</h3>
-    <div style="font-size:1.5rem; font-weight:700; color:var(--green)">Máx = 2.73</div>
+    <div style="font-size:1.5rem; font-weight:700; color:var(--green)">Máx = 1.33</div>
     <div style="margin-top:8px"><span class="badge badge-ok">✓ Todos OK</span></div>
     <div style="font-size:0.75rem; color:var(--muted); margin-top:8px">
-      Todos los VIF < 5.<br>No hay multicolinealidad.
+      Todos los VIF &lt; 5 (resto ≈ 1.00).<br>No hay multicolinealidad.
     </div>
   </div>
 </div>
@@ -301,23 +296,23 @@
   <div class="scenario-box scenario-e2">
     <h3 style="color:var(--yellow)">🔧 E2 — Reasignación Moderada</h3>
     <div class="metric">
-      <div class="val" style="color:var(--green)">2.02%</div>
-      <div class="lbl">Costo Descuentos / Lista (2.04% s/ Subt.)</div>
+      <div class="val" style="color:var(--green)">2.60%</div>
+      <div class="lbl">Costo Descuentos / Subtotal (29.28M BDT)</div>
     </div>
     <div class="metric">
-      <div class="val" style="color:var(--yellow)">52.46%</div>
-      <div class="lbl">Margen Contribución Global</div>
+      <div class="val" style="color:var(--yellow)">52.84%</div>
+      <div class="lbl">Margen s/ VN (52.20% s/ Subtotal)</div>
     </div>
     <div class="metric">
-      <div class="val" style="color:var(--green)">23.0M BDT</div>
-      <div class="lbl">Total Descuentos</div>
+      <div class="val" style="color:var(--green)">29.28M BDT</div>
+      <div class="lbl">Total Descuentos (15.59M línea + 13.69M cup.)</div>
     </div>
     <div class="metric">
-      <div class="val" style="color:var(--green)">593.9M BDT</div>
-      <div class="lbl">Margen Total (post-cupón)</div>
+      <div class="val" style="color:var(--green)">587.65M BDT</div>
+      <div class="lbl">Margen Total (EBIT 27.91% = 310.40M)</div>
     </div>
     <div style="margin-top:12px; font-size:0.85rem; color:var(--yellow)">
-      <strong>Ahorro: +55.8M BDT vs E1</strong>
+      <strong>Ahorro: +49.56M BDT vs E1 · Umbrales: 4.46% VN / 8.43% margen</strong>
     </div>
   </div>
   
@@ -346,29 +341,27 @@
 </div>
 
 <!-- SECCIÓN 5: SENSIBILIDAD -->
-<h2 class="section-title">5. Análisis de Sensibilidad — Umbral de Caída de Volumen</h2>
+<h2 class="section-title">5. Análisis de Sensibilidad — Umbrales de Caída de Volumen</h2>
 
 <div class="card" style="margin-bottom:24px">
-  <h2>📉 ¿Cuánto puede caer la demanda antes de que E2 deje de ser superior a E1?</h2>
+  <h2>📉 ¿Cuánto puede caer la demanda antes de que E2 pierda frente a E1 (o incumpla S₀ en Ventas Netas)?</h2>
   <table>
     <thead>
-      <tr><th>Caída Volumen</th><th>Volumen Ajustado</th><th>Margen E2</th><th>Margen E1 (ref)</th><th>Diferencia</th><th>Mejor</th></tr>
+      <tr><th>Caída Volumen</th><th>Unidades</th><th>Margen E2 (BDT)</th><th>Dif. Margen vs E1</th><th>Ventas Netas E2 (BDT)</th><th>Dif. VN vs S₀</th></tr>
     </thead>
     <tbody>
-      <tr><td class="num">0%</td><td class="num">4,995,377</td><td class="num">593,882,777</td><td class="num">538,085,603</td><td class="num" style="color:var(--green)">+55,797,174</td><td><span class="badge badge-ok">E2 ></span></td></tr>
-      <tr><td class="num">1%</td><td class="num">4,945,423</td><td class="num">587,943,950</td><td class="num">538,085,603</td><td class="num" style="color:var(--green)">+49,858,346</td><td><span class="badge badge-ok">E2 ></span></td></tr>
-      <tr><td class="num">3%</td><td class="num">4,845,516</td><td class="num">576,066,294</td><td class="num">538,085,603</td><td class="num" style="color:var(--green)">+37,980,691</td><td><span class="badge badge-ok">E2 ></span></td></tr>
-      <tr><td class="num">5%</td><td class="num">4,745,608</td><td class="num">564,188,638</td><td class="num">538,085,603</td><td class="num" style="color:var(--green)">+26,103,035</td><td><span class="badge badge-ok">E2 ></span></td></tr>
-      <tr><td class="num">7%</td><td class="num">4,645,701</td><td class="num">552,310,983</td><td class="num">538,085,603</td><td class="num" style="color:var(--green)">+14,225,380</td><td><span class="badge badge-ok">E2 ></span></td></tr>
-      <tr style="background:rgba(251,191,36,0.1)"><td class="num" style="color:var(--yellow)"><strong>9.40%</strong></td><td class="num" style="color:var(--yellow)"><strong>EQUILIBRIO</strong></td><td class="num" colspan="4" style="color:var(--yellow); text-align:center"><strong>← PUNTO DE QUIEBRE: Margen E2 = Margen E1 (469,332 unidades)</strong></td></tr>
-      <tr><td class="num">10%</td><td class="num">4,495,839</td><td class="num">534,494,500</td><td class="num">538,085,603</td><td class="num" style="color:var(--red)">-3,591,104</td><td><span class="badge badge-warn">E1 ></span></td></tr>
+      <tr><td class="num">0%</td><td class="num">4,995,377</td><td class="num">587,647,112</td><td class="num" style="color:var(--green)">+49,561,508</td><td class="num">1,112,102,655</td><td class="num" style="color:var(--green)">+49,561,508</td></tr>
+      <tr><td class="num">1%</td><td class="num">4,945,423</td><td class="num">581,770,640</td><td class="num" style="color:var(--green)">+43,685,037</td><td class="num">1,100,981,628</td><td class="num" style="color:var(--green)">+38,440,482</td></tr>
+      <tr><td class="num">2%</td><td class="num">4,895,469</td><td class="num">575,894,169</td><td class="num" style="color:var(--green)">+37,808,566</td><td class="num">1,089,860,602</td><td class="num" style="color:var(--green)">+27,319,455</td></tr>
+      <tr style="background:rgba(56,189,248,0.08)"><td class="num" style="color:var(--accent)"><strong>4.46%</strong></td><td class="num" style="color:var(--accent)">4,772,583</td><td class="num">561,438,050</td><td class="num" style="color:var(--green)">+23,352,447</td><td class="num">1,062,502,876</td><td class="num" style="color:var(--accent)"><strong>Umbral VN (E3: 4.29%)</strong></td></tr>
+      <tr><td class="num">5%</td><td class="num">4,745,608</td><td class="num">558,264,756</td><td class="num" style="color:var(--green)">+20,179,153</td><td class="num">1,056,497,522</td><td class="num" style="color:var(--red)">-6,043,625</td></tr>
+      <tr style="background:rgba(251,191,36,0.1)"><td class="num" style="color:var(--yellow)"><strong>8.43%</strong></td><td class="num" style="color:var(--yellow)">4,574,267</td><td class="num">538,108,460</td><td class="num" style="color:var(--yellow)"><strong>Umbral Margen (E3: 8.12%)</strong></td><td class="num">1,018,352,401</td><td class="num" style="color:var(--red)">-44,188,746</td></tr>
+      <tr><td class="num">10%</td><td class="num">4,495,839</td><td class="num">528,882,400</td><td class="num" style="color:var(--red)">-9,203,203</td><td class="num">1,000,892,389</td><td class="num" style="color:var(--red)">-61,648,757</td></tr>
     </tbody>
   </table>
   
   <div class="interp" style="margin-top:16px">
-    <strong>Conclusión:</strong> Dado que β₁ = -0.079 (demanda altamente inelástica), la probabilidad de una caída >9.40% en volumen por reducir descuentos es <strong>extremadamente baja</strong>. 
-    El modelo econométrico confirma que se pueden recortar descuentos con un riesgo mínimo de pérdida de volumen. 
-    E2 es viable y seguro.
+    <strong>Conclusión:</strong> Como β₁ no es identificable con datos históricos, los umbrales miden la tolerancia máxima antes de incumplir metas: el criterio más estricto es el de ventas netas (<strong>4.46% en E2</strong> y <strong>4.29% en E3</strong>; en margen total, <strong>8.43%</strong> y <strong>8.12%</strong>). Además, en <code>sensibilidad_promover_e3.csv</code> el descuento de <code>PROMOVER</code> puede subir de <strong>4.00% hasta 11.18%</strong> sin romper S₁ (≥ 51.75% VN), lo cual define el rango seguro del piloto con grupo de control.
   </div>
 </div>
 
@@ -379,20 +372,20 @@
   <div class="card">
     <h2>✅ Hallazgos que Sustentan el Recorte de Descuentos</h2>
     <div style="margin:8px 0; padding:12px; background:rgba(52,211,153,0.1); border-radius:8px;">
-      <strong style="color:var(--green)">1. Demanda inelástica al precio (β₁ = -0.079)</strong><br>
-      <span style="font-size:0.85rem">Los clientes no reaccionan al precio. Recortar descuentos no afecta ventas.</span>
+      <strong style="color:var(--green)">1. Demanda plana y tolerancia amplia</strong><br>
+      <span style="font-size:0.85rem">Los 20 productos venden ~5% cada uno (ANOVA p = 0.819); las metas toleran caídas de hasta 4.46% VN (E2) y 4.29% VN (E3).</span>
     </div>
     <div style="margin:8px 0; padding:12px; background:rgba(52,211,153,0.1); border-radius:8px;">
-      <strong style="color:var(--green)">2. Descuentos de línea ineficaces (β₂ ≈ 0)</strong><br>
-      <span style="font-size:0.85rem">Un aumento de 1pp en descuento solo genera +0.06% en ventas. No se justifican.</span>
+      <strong style="color:var(--green)">2. Subsidios históricos desalineados (r = +0.0045)</strong><br>
+      <span style="font-size:0.85rem">6 productos &lt;60% de margen absorben 71.4% del descuento de línea (37.41M BDT) sin justificación de demanda.</span>
     </div>
     <div style="margin:8px 0; padding:12px; background:rgba(52,211,153,0.1); border-radius:8px;">
-      <strong style="color:var(--green)">3. Cupones contraproducentes (β₃ = -0.011)</strong><br>
-      <span style="font-size:0.85rem">Los cupones tienen efecto NEGATIVO sobre cantidad. No estimulan demanda nueva.</span>
+      <strong style="color:var(--green)">3. Cupones asociados a menor volumen (β₃ = -0.0094)</strong><br>
+      <span style="font-size:0.85rem">Mayor intensidad de cupón reduce unidades/celda (-0.94%) y unidades/pedido (-0.78% en Modelo B), con pérdida neta de -42.12 BDT/orden.</span>
     </div>
     <div style="margin:8px 0; padding:12px; background:rgba(52,211,153,0.1); border-radius:8px;">
-      <strong style="color:var(--green)">4. Sucursales homogéneas (γ₁, γ₂ n.s.)</strong><br>
-      <span style="font-size:0.85rem">No se justifican promociones diferenciadas por local.</span>
+      <strong style="color:var(--green)">4. Sucursales homogéneas (γ₂, γ₃ &lt; 0.3%)</strong><br>
+      <span style="font-size:0.85rem">Diferencias territoriales económicamente despreciables; no se justifican promociones diferenciadas por local.</span>
     </div>
   </div>
   
@@ -411,8 +404,8 @@
       <span style="font-size:0.85rem">Descuento 2.77% (≤5.00%), margen post-cupón 51.96% s/ subt. (52.76% s/ VN) y EBIT 26.76% (297.03M BDT).</span>
     </div>
     <div style="margin:8px 0; padding:12px; background:rgba(56,189,248,0.1); border-radius:8px;">
-      <strong style="color:var(--accent)">4. Validación de sensibilidad con MCO</strong><br>
-      <span style="font-size:0.85rem">Bajo β₁ = -0.0792, el alza efectiva (~4.82%) implica ~0.38% de caída potencial, bajo el umbral E3 de 8.12% (E2: 9.40%).</span>
+      <strong style="color:var(--accent)">4. Validación de sensibilidad con umbrales de equilibrio</strong><br>
+      <span style="font-size:0.85rem">β₁ no es identificable por varianza intra-producto nula (0.00 BDT); se valida con umbrales E3: 4.29% VN / 8.12% margen (E2: 4.46% VN / 8.43% margen).</span>
     </div>
   </div>
 </div>
@@ -434,31 +427,31 @@
     <tbody>
       <tr>
         <td><strong>"Si β₁ resulta de magnitud baja (demanda inelástica) en productos de alto margen como Blue Lagoon Mocktail, la gerencia puede recortar descuentos innecesarios sin sacrificar volumen"</strong></td>
-        <td>β₁ = <strong>-0.079</strong> (p=0.000). Confirmado: demanda <strong>altamente inelástica</strong>. Blue Lagoon tiene 68.7% de margen auditado (y Pure Mango 71.2%) pero reciben el mayor descuento (11.1%). Un recorte total de su descuento generaría apenas -0.08% en ventas.</td>
-        <td style="text-align:center"><span class="badge badge-ok" style="font-size:0.9rem">✅ CONFIRMADO</span></td>
-        <td>Eliminar o acotar descuento de Blue Lagoon y Pure Mango Splash (ambos 11.1%)</td>
+        <td>β₁ <strong>no es identificable</strong> con datos históricos (desv. intra-producto = 0.00 BDT). Blue Lagoon (68.7% margen) y Pure Mango (71.2%) reciben 11.1%; se reasignan validando la caída real en piloto frente a los umbrales (4.46% VN en E2; 4.29% VN en E3).</td>
+        <td style="text-align:center"><span class="badge badge-ok" style="font-size:0.9rem">✅ ACOTADO</span></td>
+        <td>Recortar a 5.56% en E2 y 4.00% (rango seguro 4.00%–11.18%) en E3</td>
       </tr>
       <tr>
         <td><strong>"Si Delivery_it presenta significancia estadística positiva, diseñar promociones dirigidas exclusivamente a ese canal"</strong></td>
-        <td>δ₁ = <strong>+0.201</strong> (p=0.000). Delivery genera <strong>+22.3% más unidades</strong> que dine_in. Efecto altamente significativo.</td>
+        <td>δ = <strong>+0.2003</strong> (p &lt; 0.001). Delivery genera <strong>+22.2% más unidades</strong> que dine_in por mayor número de pedidos (ln ratio = 0.199).</td>
         <td style="text-align:center"><span class="badge badge-ok" style="font-size:0.9rem">✅ CONFIRMADO</span></td>
         <td>Focalizar cupones solo en canal delivery; eliminar descuentos genéricos de dine_in</td>
       </tr>
       <tr>
         <td><strong>"Si alguna dummy de sucursal presenta significancia, diseñar promociones diferenciadas por local"</strong></td>
-        <td>γ₁ = -0.0023 (p=0.323), γ₂ = -0.0028 (p=0.227). <strong>Ninguna significativa</strong>. Las 3 sucursales son homogéneas.</td>
+        <td>Gulshan γ₂ = -0.0026 (p = 0.082), Banani γ₃ = -0.0028 (p = 0.041). Efectos &lt; 0.3%, <strong>económicamente despreciables</strong>.</td>
         <td style="text-align:center"><span class="badge badge-ns" style="font-size:0.9rem">⚪ NO APLICA</span></td>
         <td>Mantener política uniforme entre sucursales. No diferenciar por local.</td>
       </tr>
       <tr>
         <td><strong>"Los parámetros estimados alimentan la simulación de escenarios (actual, moderado y agresivo) con volumen base y validación de caída contra el umbral"</strong></td>
-        <td>3 escenarios construidos sobre COGS auditado Etapa 1: E1 (7.24%/49.41%), E2 (2.02%/52.46%, +55.80M BDT) y E3 LP óptimo (2.77% desc., 51.96% s/ subt., 52.76% s/ VN, +47.57M margen, EBIT 26.76%).</td>
+        <td>3 escenarios construidos sobre COGS auditado Etapa 1: E1 (7.24% / 50.64% VN), E2 (2.60% / 52.84% VN, +49.56M BDT) y E3 LP óptimo (2.77% desc., 51.96% s/ subt., 52.76% s/ VN, +47.57M margen, EBIT 26.76%).</td>
         <td style="text-align:center"><span class="badge badge-ok" style="font-size:0.9rem">✅ COMPLETADO</span></td>
         <td><a href="propuesta_optimizacion_lp_e3.html" style="color:var(--accent)">Ver E3 LP resuelto</a></td>
       </tr>
       <tr>
         <td><strong>"Validar cómo reasignar la mezcla hacia ítems rentables para elevar el margen global"</strong></td>
-        <td>Tanto E2 (52.46%) como E3 LP óptimo (51.96% s/ subt. y 52.76% s/ VN con 26.76% EBIT) cumplen las metas S₁ con precios de lista y carta constantes; la caída esperada de E3 (0.38%) queda bajo su umbral de 8.12%.</td>
+        <td>Tanto E2 (52.84% VN) como E3 LP óptimo (51.96% s/ subt. y 52.76% s/ VN con 26.76% EBIT) cumplen las metas S₁ con precios de lista y carta constantes; los umbrales de equilibrio son 4.46% VN (E2) y 4.29% VN (E3).</td>
         <td style="text-align:center"><span class="badge badge-ok" style="font-size:0.9rem">✅ COMPLETADO</span></td>
         <td>Ejecutar política en <code>optimizacion_lp_e3.py</code></td>
       </tr>
@@ -472,7 +465,7 @@
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.08); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
       <strong style="color:var(--green)">R1. Recortar o eliminar descuentos en Tramo 3 (≥ 60 %)</strong><br>
-      <span style="font-size:0.85rem">Pure Mango (71.2% margen, 11.1% desc), Blue Lagoon (68.7%, 11.1%) y Orange Citrus (60.2%, 10.0%). La elasticidad β₁=-0.079 implica una caída esperada de 0.38%, bajo el umbral E3 de 8.12%. <strong>Ahorro de línea: hasta 15.0M BDT/semestre (10.0M en E2).</strong></span>
+      <span style="font-size:0.85rem">Pure Mango (71.2% margen, 11.1% desc), Blue Lagoon (68.7%, 11.1%) y Orange Citrus (60.2%, 10.0%). Umbral de equilibrio E3: 4.29% VN / 8.12% margen. <strong>Ahorro de línea: hasta 15.0M BDT/semestre (10.0M en E2).</strong></span>
     </div>
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.08); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
@@ -482,12 +475,12 @@
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.08); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
       <strong style="color:var(--green)">R3. Restringir cupones al 20% de órdenes (vs 38.65% actual)</strong><br>
-      <span style="font-size:0.85rem">β₃ = -0.011 demuestra que los cupones no estimulan demanda incremental. Reducir penetración de 38.65% a 20% ahorra ~13M BDT; validar la caída esperada contra el umbral E3 de 8.12%.</span>
+      <span style="font-size:0.85rem">β₃ = -0.0094 (Modelo B: -0.0078) muestra asociación negativa con el volumen y pérdida neta de -42.12 BDT/orden. Reducir penetración al 20% ahorra 12.77M BDT en E2; validar caída contra umbral E3 (4.29% VN / 8.12% margen).</span>
     </div>
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.08); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
       <strong style="color:var(--green)">R4. Focalizar toda promoción en canal delivery</strong><br>
-      <span style="font-size:0.85rem">δ₁ = +0.201 confirma que delivery es el motor de ventas (+22%). Si se mantiene algún incentivo, debe dirigirse exclusivamente a este canal donde sí existe impacto.</span>
+      <span style="font-size:0.85rem">δ = +0.2003 confirma que delivery genera +22.2% más volumen por mayor flujo de pedidos. Si se mantiene algún incentivo, debe dirigirse a este canal.</span>
     </div>
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.08); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
@@ -511,7 +504,7 @@
       <strong style="color:var(--accent)">Paso 2: Restricciones lineales S₁ aplicadas</strong><br>
       <span style="font-size:0.85rem; font-family:monospace">
         1.05·Σᵢ Pᵢ·Qᵢ⁰·dᵢ + K ≤ 0.05 × Σᵢ Pᵢ·Qᵢ⁰ &nbsp; (desc ≤ 5.00% subt.)<br>
-        Z ≥ 0.5175 × Ventas netas (piso oficial) y Z ≥ 0.505 × Subt. (referencia) &nbsp; (EBIT 26.76% reportado)<br>
+        Z ≥ 0.5175 × Ventas netas (programada directamente en <code>optimizacion_lp_e3.py</code>, holgura 11.17M BDT · EBIT 26.76% reportado)<br>
         Qᵢ⁰ = 4,995,377 u. base · cotas S₁ por tramo (0%, 0–5%, 4–12%); caída validada contra umbral E3<br>
         0.015·R⁰ ≤ K ≤ 0.025·R⁰ &nbsp; (banda de cupones focalizados)
       </span>
@@ -524,7 +517,7 @@
     
     <div style="margin:10px 0; padding:14px; background:rgba(56,189,248,0.08); border-left:3px solid var(--accent); border-radius:0 8px 8px 0;">
       <strong style="color:var(--accent)">Paso 4: Validado con análisis de sensibilidad</strong><br>
-      <span style="font-size:0.85rem">Bajo β₁ = -0.0792, la caída estimada en E3 es ~0.38% (muy inferior al umbral E3 de 8.12%; E2: 9.40%) y la alineación sube a r = +0.8958.</span>
+      <span style="font-size:0.85rem">Umbrales de equilibrio E3: 4.29% VN / 8.12% margen (E2: 4.46% VN / 8.43% margen); rango seguro LP: 4.00%–11.18% y alineación r = +0.8958.</span>
     </div>
     
     <div style="margin:10px 0; padding:14px; background:rgba(52,211,153,0.1); border-left:3px solid var(--green); border-radius:0 8px 8px 0;">
@@ -537,7 +530,7 @@
 <!-- FOOTER -->
 <div class="footer">
   <strong>Modelización Empresarial I</strong> — Proyecto Integrador 4to Semestre LCD — Grupo 1: Juice Corner BD<br>
-  Modelo estimado por MCO en Python (statsmodels) — 19,440 observaciones — R² ajustado: 0.369<br>
+  Modelo estimado por MCO en Python (efectos fijos + CR1, 20 clústeres) sobre <code>JuiceCorner_DW</code> — 19,200 observaciones — R² Modelo A: 0.519<br>
   Archivos exportados en <code>resultados_modelizacion/</code> — Script: <code>modelizacion_mco.py</code><br>
   <span style="color:var(--accent)">Recomendaciones validadas contra sugerencias de la docente de Modelización Empresarial I</span>
 </div>
