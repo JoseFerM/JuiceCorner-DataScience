@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Lámina 13 — Hoy vs Óptimo</title>
+<style>
+@font-face { font-family:"Oswald"; src:url("fonts/Oswald.ttf") format("truetype"); font-weight:200 700; }
+@font-face { font-family:"DM Sans"; src:url("fonts/DMSans.ttf") format("truetype"); font-weight:100 1000; }
+@page { size: 960px 540px; margin: 0; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:960px; height:540px; background:#fbf6ec; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.slide { position:relative; width:960px; height:540px; overflow:hidden; font-family:"DM Sans"; font-variation-settings:"opsz" 9; color:#0f2a1f; }
+.kicker { position:absolute; left:64px; top:62px; font:500 14px/16px "Oswald"; letter-spacing:2.1px; color:#b4570a; text-transform:uppercase; }
+.title { position:absolute; left:64px; top:84px; font:600 36px/48px "Oswald"; color:#0f2a1f; text-transform:uppercase; letter-spacing:0; }
+.legend { position:absolute; right:64px; top:63px; display:flex; gap:16px; align-items:center; font:500 11.5px "DM Sans"; color:#4a5a52; }
+.legend span { display:flex; align-items:center; gap:6px; }
+.dot { width:11px; height:11px; border-radius:50%; display:inline-block; }
+.zone { width:18px; height:10px; border-radius:2px; background:#c9e265; opacity:.6; display:inline-block; }
+.card { position:absolute; top:148px; width:264px; height:210px; padding:13px 18px 0; background:#fffbf3; border:1px solid #e3d9c4; border-radius:6px; }
+.clabel { font:600 14px/16px "Oswald"; letter-spacing:1.4px; color:#0f2a1f; }
+.csub { font:400 11px/14px "DM Sans"; color:#4a5a52; margin-top:3px; }
+.nums { position:relative; display:flex; align-items:flex-end; gap:10px; margin-top:9px; height:48px; }
+.who { font:500 10px/12px "Oswald"; letter-spacing:1.6px; }
+.who.g { color:#8a8170; } .who.o { color:#b4570a; }
+.v { font-family:"Oswald"; font-weight:600; line-height:1; margin-top:2px; }
+.vh { font-size:24px; color:#8a8170; }
+.vo { font-size:30px; color:#b4570a; }
+.arr { font:400 20px "DM Sans"; color:#f28c28; padding-bottom:3px; }
+.delta { position:absolute; right:0; top:0; font:700 11px/1 "DM Sans"; color:#0f2a1f; background:#c9e265; padding:4px 6px; border-radius:3px; }
+.trk { margin-top:11px; }
+.tk { font:400 9.5px "DM Sans"; fill:#7d867c; }
+.tkm { font-weight:700; fill:#0f2a1f; }
+.chips { display:flex; gap:6px; margin-top:4px; }
+.chip { display:inline-flex; align-items:center; gap:4px; font:500 10px/1 "DM Sans"; color:#6b6457; background:#efe8d9; padding:5px 7px; border-radius:3px; white-space:nowrap; }
+.chip b { font-weight:700; margin-right:2px; }
+.chip.ok { background:#0f2a1f; color:#e9f3c4; }
+.band { position:absolute; left:64px; top:372px; width:832px; height:82px; background:#0f2a1f; border-radius:6px; display:flex; }
+.stat { flex:1; padding:13px 22px 0; border-right:1px solid #2e5244; }
+.stat:last-child { border-right:0; }
+.sv { font:600 27px/1 "Oswald"; }
+.sv small { font-size:15px; font-weight:500; margin-left:4px; }
+.sl { font:400 11.5px/15px "DM Sans"; color:#bfd3c7; margin-top:7px; }
+.foot { position:absolute; left:64px; top:470px; width:832px; font:400 13px/18px "DM Sans"; color:#4a5a52; }
+.foot b { color:#0f2a1f; font-weight:600; }
+</style></head>
+<body><div class="slide">
+  <div class="kicker">Impacto · Hoy vs. óptimo, sin disminuir el volumen de ventas</div>
+  <div class="title">La política óptima cumple todas las metas</div>
+  <div class="legend">
+    <span><i class="dot" style="background:#a99f8b"></i>Hoy</span>
+    <span><i class="dot" style="background:#f28c28"></i>Óptimo</span>
+    <span><i class="zone"></i>Zona que cumple la meta</span>
+  </div>
+  
+<div class="card" style="left:64px">
+  <div class="clabel">COSTO DE DESCUENTOS</div>
+  <div class="csub">% del subtotal neto · meta ≤ 5,00 %</div>
+  <div class="nums">
+    <div class="col"><div class="who g">HOY</div><div class="v vh">7,24 %</div></div>
+    <div class="arr">→</div>
+    <div class="col"><div class="who o">ÓPTIMO</div><div class="v vo">2,77 %</div></div>
+    <div class="delta">−4,47 pp</div>
+  </div>
+  <div class="trk"><svg width="228" height="56" viewBox="0 0 228 56" overflow="visible">
+  <rect x="0.0" y="9" width="142.5" height="22" rx="3" fill="#c9e265" fill-opacity=".38"/>
+  <line x1="0" y1="20" x2="228" y2="20" stroke="#d9d1bf" stroke-width="3" stroke-linecap="round"/>
+  <line x1="142.5" y1="5" x2="142.5" y2="35" stroke="#0f2a1f" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+  <line x1="206.3" y1="20" x2="96.9" y2="20" stroke="#f28c28" stroke-width="2.6"/>
+  <path d="M96.9,15 L89.9,20 L96.9,25 Z" fill="#f28c28"/>
+  <circle cx="206.3" cy="20" r="7" fill="#a99f8b" stroke="#fbf6ec" stroke-width="2"/>
+  <circle cx="78.9" cy="20" r="8.5" fill="#f28c28" stroke="#fbf6ec" stroke-width="2"/>
+  <text x="0.0" y="50" text-anchor="start" class="tk">0 %</text><text x="142.5" y="50" text-anchor="middle" class="tk tkm">meta 5 %</text><text x="228.0" y="50" text-anchor="end" class="tk">8 %</text>
+</svg></div>
+  <div class="chips"><span class="chip"><b>Hoy</b><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.2 2.2 L7.8 7.8 M7.8 2.2 L2.2 7.8" fill="none" stroke="#8a5a3c" stroke-width="1.7" stroke-linecap="round"/></svg>No cumple</span><span class="chip ok"><b>Óptimo</b><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5.2 L4 7.6 L8.6 2.4" fill="none" stroke="#c9e265" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cumple</span></div>
+</div>
+<div class="card" style="left:348px">
+  <div class="clabel">MARGEN TOTAL</div>
+  <div class="csub">% de las ventas netas · meta ≥ 51,75 %</div>
+  <div class="nums">
+    <div class="col"><div class="who g">HOY</div><div class="v vh">50,64 %</div></div>
+    <div class="arr">→</div>
+    <div class="col"><div class="who o">ÓPTIMO</div><div class="v vo">52,76 %</div></div>
+    <div class="delta">+2,12 pp</div>
+  </div>
+  <div class="trk"><svg width="228" height="56" viewBox="0 0 228 56" overflow="visible">
+  <rect x="114.0" y="9" width="114.0" height="22" rx="3" fill="#c9e265" fill-opacity=".38"/>
+  <line x1="0" y1="20" x2="228" y2="20" stroke="#d9d1bf" stroke-width="3" stroke-linecap="round"/>
+  <line x1="114.0" y1="5" x2="114.0" y2="35" stroke="#0f2a1f" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+  <line x1="41.7" y1="20" x2="161.8" y2="20" stroke="#f28c28" stroke-width="2.6"/>
+  <path d="M161.8,15 L168.8,20 L161.8,25 Z" fill="#f28c28"/>
+  <circle cx="41.7" cy="20" r="7" fill="#a99f8b" stroke="#fbf6ec" stroke-width="2"/>
+  <circle cx="179.8" cy="20" r="8.5" fill="#f28c28" stroke="#fbf6ec" stroke-width="2"/>
+  <text x="0.0" y="50" text-anchor="start" class="tk">50 %</text><text x="114.0" y="50" text-anchor="middle" class="tk tkm">meta 51,75 %</text><text x="228.0" y="50" text-anchor="end" class="tk">53,5 %</text>
+</svg></div>
+  <div class="chips"><span class="chip"><b>Hoy</b><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.2 2.2 L7.8 7.8 M7.8 2.2 L2.2 7.8" fill="none" stroke="#8a5a3c" stroke-width="1.7" stroke-linecap="round"/></svg>No cumple</span><span class="chip ok"><b>Óptimo</b><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5.2 L4 7.6 L8.6 2.4" fill="none" stroke="#c9e265" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cumple</span></div>
+</div>
+<div class="card" style="left:632px">
+  <div class="clabel">VENTAS NETAS</div>
+  <div class="csub">millones de BDT · meta: no bajan</div>
+  <div class="nums">
+    <div class="col"><div class="who g">HOY</div><div class="v vh">1.062,5M</div></div>
+    <div class="arr">→</div>
+    <div class="col"><div class="who o">ÓPTIMO</div><div class="v vo">1.110,1M</div></div>
+    <div class="delta">+4,48 %</div>
+  </div>
+  <div class="trk"><svg width="228" height="56" viewBox="0 0 228 56" overflow="visible">
+  <rect x="88.2" y="9" width="139.8" height="22" rx="3" fill="#c9e265" fill-opacity=".38"/>
+  <line x1="0" y1="20" x2="228" y2="20" stroke="#d9d1bf" stroke-width="3" stroke-linecap="round"/>
+  <line x1="88.2" y1="5" x2="88.2" y2="35" stroke="#0f2a1f" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+  <line x1="88.2" y1="20" x2="168.8" y2="20" stroke="#f28c28" stroke-width="2.6"/>
+  <path d="M168.8,15 L175.8,20 L168.8,25 Z" fill="#f28c28"/>
+  <circle cx="88.2" cy="20" r="7" fill="#a99f8b" stroke="#fbf6ec" stroke-width="2"/>
+  <circle cx="186.8" cy="20" r="8.5" fill="#f28c28" stroke="#fbf6ec" stroke-width="2"/>
+  <text x="0.0" y="50" text-anchor="start" class="tk">1.020M</text><text x="88.2" y="50" text-anchor="middle" class="tk tkm">piso = hoy</text><text x="228.0" y="50" text-anchor="end" class="tk">1.130M</text>
+</svg></div>
+  <div class="chips"><span class="chip"><b>Hoy</b>Línea base</span><span class="chip ok"><b>Óptimo</b><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5.2 L4 7.6 L8.6 2.4" fill="none" stroke="#c9e265" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cumple</span></div>
+</div>
+  <div class="band">
+    <div class="stat"><div class="sv" style="color:#c9e265">+47,57M<small>BDT</small></div><div class="sl">de margen total ganado en 162 días, con el mismo volumen.</div></div>
+    <div class="stat"><div class="sv" style="color:#fbf6ec">24,64 % <span style="color:#f28c28">→</span> 26,76 %</div><div class="sl">ganancia final sobre ventas netas.</div></div>
+    <div class="stat"><div class="sv" style="color:#f28c28">4,29 % <span style="color:#bfd3c7;font-weight:400">/</span> 8,12 %</div><div class="sl">caída de ventas / margen que se puede tolerar sin perder la mejora.</div></div>
+  </div>
+  <div class="foot">Mismos precios y carta: <b>rebaja exacta por producto</b>, cupones focalizados y <b>0 productos de bajo margen en promoción</b>.</div>
+</div></body></html>

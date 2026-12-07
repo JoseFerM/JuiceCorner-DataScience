@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú digital Juice Corner (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pantalla de menú de juice bar; poco texto, números grandes.
+   IDEA: el menú digital del mostrador que rota producto por producto.
+   PICTURE: la foto real de cada producto a pantalla completa; las gráficas antes/después flotan encima, abajo.
+   COLOUR and TYPE: el color de la foto manda; panel oscuro translúcido; color propio del producto para "ahora". Baloo 2 + DM Sans.
+   LAYOUT: escenario 16:9 escalado; nombre arriba a la izquierda, descuento arriba a la derecha, gráficas abajo. */
+:root{color-scheme:light dark;--bg:light-dark(#efe9df,#0e0d0c);--panel:light-dark(#ffffff,#1a1816);--ink:light-dark(#1d1a16,#f4efe8);--mute:light-dark(#6b645b,#a59d92);--line:light-dark(#e7e1d7,#2e2a26);--up:light-dark(#178a4a,#4cd287);--down:light-dark(#c4362b,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2{font-family:"Baloo 2","DM Sans",sans-serif;margin:0;line-height:1.02;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#wrap{flex:1;position:relative;overflow:hidden}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;border-radius:18px;box-shadow:0 20px 60px #0004;background:var(--panel)}
+#track{display:flex;height:100%;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.sl{flex:0 0 1600px;height:900px;position:relative;overflow:hidden;display:grid;grid-template-columns:780px 820px}
+.pic{display:grid;place-items:center;padding:50px}
+.pic img{max-width:680px;max-height:780px;width:auto;height:auto;border-radius:26px;box-shadow:0 26px 60px #0004;border:8px solid #fff}
+.kp{padding:60px 60px 50px 40px;display:flex;flex-direction:column}
+.kp h2{font-size:60px}
+.kp .u{font-size:22px;color:var(--mute);margin-top:8px}
+.dn2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:auto;margin-bottom:auto}
+.dn2 figure{margin:0;text-align:center}
+.dn2 svg{width:300px;height:300px;display:block;margin:0 auto}
+.dn2 figcaption{font:700 26px "DM Sans";margin-top:10px}
+.leg{font-size:18px;color:var(--mute);margin-top:6px;line-height:1.5;white-space:nowrap}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.key{font-size:16px;color:var(--mute);text-align:center}</style>
+<div id="wrap"><div id="stage"><div id="track"></div></div></div>
+
+<style>
+.chg{background:var(--panel);color:var(--ink);padding:44px 56px 50px;display:flex;flex-direction:column;gap:16px}
+.chg h2{font-size:52px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 26px}
+.card{display:grid;grid-template-columns:70px 1fr auto auto;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:6px 8px;margin:0 -8px;border-radius:10px;font-size:18px;cursor:pointer;transition:background .15s}
+.card:hover{background:var(--bg)}
+.card img{width:70px;height:70px;border-radius:12px;object-fit:cover}
+.card .nm{font-weight:700;font-size:20px;line-height:1.15}
+.card .v{text-align:right;white-space:nowrap}
+.card .v small{display:block;color:var(--mute);font-size:14px}
+.d{font-weight:700}.d.up{color:var(--up)}.d.dn{color:var(--down)}
+.tot{display:flex;gap:40px;flex-wrap:wrap;font-size:21px;margin-top:auto;padding-top:10px;border-top:2px solid var(--ink)}
+#ctl{display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+#ctl button{font:inherit;cursor:pointer;min-height:44px;min-width:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#ctl button:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+#prog{flex:1 1 160px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:#ff9f1c}
+#cnt{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+#src{font-size:13px;color:var(--mute);padding:0 max(3vw,12px) 10px;background:var(--panel)}
+</style>
+<div id="ctl">
+  <button id="prev" aria-label="Anterior">◀</button>
+  <button id="play">Pausar</button>
+  <button id="next" aria-label="Siguiente">▶</button>
+  <button id="goChg">Resumen</button>
+  <button id="theme" aria-label="Cambiar tema">Tema</button>
+  <button id="fs">Pantalla completa</button>
+  <div id="prog"><i></i></div>
+  <span id="cnt"></span>
+</div>
+<div id="src">Antes = Escenario 1 (descuentos actuales) · Ahora = Escenario 3 (optimización de descuentos) · Volumen total de 160 días, unidades y costo auditado constantes · Utilidad = margen bruto en BDT.</div>
+
+<script>
+{
+// id, nombre, precio lista, costo unitario, unidades, desc E1 %, desc E3 %, descuento E1 en BDT (CSV oficial), color, foto apaisada
+const DK={1:"#f29a00",2:"#e63950",3:"#f07a00",5:"#7fa23a",6:"#a3245d",7:"#f0a000",10:"#c79a4a",12:"#5a4636",13:"#3e9a3a",14:"#0a8fd0",16:"#d9a520",18:"#b5722e",19:"#e8743f",20:"#5f9a32"};
+const P=[
+[1,"Pure Mango Splash",180,51.92,249353,11.11,4,4987060,"#ffb627"],
+[2,"Watermelon Cooler",150,44.28,250602,0,4,0,"#ff5d73"],
+[3,"Orange Citrus Detox",200,79.56,249013,10,4,4980260,"#ff9e2c"],
+[5,"Avocado Banana Energy",280,141.8,249740,10.71,0,7492200,"#c3d36a"],
+[6,"Berry Blast Smoothie",300,149.32,249858,10,0,7495740,"#d0477f"],
+[7,"Tropical Mango Smoothie",250,101.88,250621,0,2,0,"#ffc247"],
+[10,"Vanilla Bean Milkshake",200,99.5,248416,10,0,4968320,"#f4e6bd"],
+[12,"Oreo Crunch Shake",250,124,249393,8,0,4987860,"#c9b9a8"],
+[13,"Virgin Mojito",160,53.8,250110,0,4,0,"#9be27a"],
+[14,"Blue Lagoon Mocktail",180,56.31,249804,11.11,4,4996080,"#34c6f4"],
+[16,"Pina Colada Mocktail",220,71.54,250788,0,4,0,"#ffe58a"],
+[18,"Club Sandwich Deluxe",300,178.11,249542,6.67,0,4990840,"#e9a85c",1],
+[19,"Exotic Fruit Bowl",200,70.72,250016,0,4,0,"#ff8a4c",1],
+[20,"Caesar Salad with Chicken",320,162.35,249265,9.38,0,7477950,"#8cc84b",1]
+].map(([id,n,L,c,u,d1,d3,desc1,col,wide])=>{const v1=u*L-desc1,v3=u*L*(1-d3/100),cg=u*c;return{id,n,L,u,d1,d3,col,dark:DK[id],wide,v1,v3,p1:v1/u,p3:v3/u,m1:v1-cg,m3:v3-cg}});
+const TOT={v1:1089008540,v3:1127234332.2,m1:564552996.9,m3:602778789.1}; // estado_resultados_e3.csv (los 20 productos)
+
+const nf=(x,d=0)=>x.toLocaleString("es-BO",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=x=>nf(x,Number.isInteger(x)?0:2)+" %";
+const dl=x=>`${x>=0?"+":"−"}${nf(Math.abs(x))} BDT`;
+const img=p=>`img/p${p.id}.jpg`;
+
+function donut(a,b,col,big,small,neg){const C=(r,f,c,o)=>{const L=2*Math.PI*r;return`<circle cx="150" cy="150" r="${r}" fill="none" stroke="${c}" stroke-width="30" stroke-dasharray="${f*L} ${L}" transform="rotate(-90 150 150)" opacity="${o}" stroke-linecap="butt"/>`};
+ return`<svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="130" fill="none" stroke="var(--line)" stroke-width="30"/><circle cx="150" cy="150" r="94" fill="none" stroke="var(--line)" stroke-width="30"/>${C(130,a,"#9a928a",1)}${C(94,b,col,1)}
+ <text x="150" y="${small?146:162}" text-anchor="middle" font-family="Baloo 2,DM Sans" font-weight="800" font-size="34" fill="${neg?"var(--down)":"var(--up)"}">${big}</text>${small?`<text x="150" y="178" text-anchor="middle" font-family="DM Sans" font-size="18" fill="var(--mute)">${small}</text>`:""}</svg>`}
+const mp=(m,v)=>m/v;
+function slide(p,i){const dd=p.d3-p.d1,dm=p.m3-p.m1,M=x=>(x>=0?"+":"−")+nf(Math.abs(x)/1e6,2)+" M";
+ return`<section class="sl" data-i="${i}" aria-label="${p.n}" style="--c:${p.col}">
+ <div class="pic" style="background:${p.col}"><img src="${img(p)}" alt="${p.n}"></div>
+ <div class="kp"><h2>${p.n}</h2><div class="u">${nf(p.u)} unidades vendidas · Lista ${nf(p.L)} BDT · Precio efectivo ${nf(p.p1,1)} → <b>${nf(p.p3,1)} BDT</b></div>
+ <div class="dn2">
+  <figure>${donut(Math.min(p.d1/15,1),Math.min(p.d3/15,1),p.dark,(dd>0?"+":dd<0?"−":"")+nf(Math.abs(dd),2)+" pp","puntos",dd>0)}<figcaption>Descuento</figcaption>
+   <div class="leg"><i style="background:#9a928a"></i>Antes ${pc(p.d1)} &nbsp; <i style="background:${p.dark}"></i>Ahora ${pc(p.d3)}</div></figure>
+  <figure>${donut(mp(p.m1,p.v1),mp(p.m3,p.v3),p.dark,M(dm),"BDT",dm<0)}<figcaption>Utilidad</figcaption>
+   <div class="leg"><i style="background:#9a928a"></i>Antes ${nf(p.m1)} BDT<br><i style="background:${p.dark}"></i>Ahora ${nf(p.m3)} BDT</div></figure>
+ </div>
+ <div class="key">Anillo exterior = antes · anillo interior = ahora · en utilidad el anillo marca qué parte de cada venta queda como ganancia (${nf(mp(p.m1,p.v1)*100,1)} % → ${nf(mp(p.m3,p.v3)*100,1)} %)</div></div></section>`}
+const sum=()=>`<section class="sl chg" aria-label="Resumen"><h2>Los ${P.length} productos con descuento optimizado</h2>
+ <div class="grid">${P.map((p,i)=>({p,i})).sort((a,b)=>(b.p.m3-b.p.m1)-(a.p.m3-a.p.m1)).map(({p,i})=>`<div class="card" data-go="${i}" role="button" tabindex="0"><img src="${img(p)}" alt=""><div class="nm">${p.n}</div>
+ <div class="v">${pc(p.d1)} → <b>${pc(p.d3)}</b><small>descuento</small></div><div class="v"><span class="d ${p.m3>=p.m1?"up":"dn"}">${dl(p.m3-p.m1)}</span><small>utilidad</small></div></div>`).join("")}</div>
+ <div class="tot"><span>Monto generado: <b>${nf(TOT.v1)} → ${nf(TOT.v3)} BDT</b></span><span>Utilidad: <b>${nf(TOT.m1)} → ${nf(TOT.m3)} BDT</b> <span class="d up">(${dl(TOT.m3-TOT.m1)})</span></span></div></section>`;
+
+const track=document.getElementById("track"),stage=document.getElementById("stage"),bar=document.querySelector("#prog i"),wrap=document.getElementById("wrap");
+const N=P.length+1;let cur=0,playing=true,t0=performance.now(),frac=0;
+const dur=i=>i==N-1?15000:8000;
+track.innerHTML=P.map(slide).join("")+sum();
+function fit(){const s=Math.min(wrap.clientWidth/1600,wrap.clientHeight/900)*.97;stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+const ro=new ResizeObserver(fit);ro.observe(wrap);
+function go(i){cur=(i+N)%N;track.style.transform=`translateX(${-cur*1600}px)`;document.getElementById("cnt").textContent=cur==N-1?"Resumen":`Producto ${cur+1} de ${P.length}`;t0=performance.now();frac=0}
+function tick(now){if(playing){frac=Math.min((now-t0)/dur(cur),1);if(frac>=1)go(cur+1)}bar.style.width=frac*100+"%";requestAnimationFrame(tick)}
+function setPlay(v){playing=v;document.getElementById("play").textContent=v?"Pausar":"Reanudar";if(v)t0=performance.now()-frac*dur(cur)}
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>go(cur+1);
+document.getElementById("play").onclick=()=>setPlay(!playing);
+document.getElementById("goChg").onclick=()=>go(N-1);
+document.getElementById("theme").onclick=()=>{const r=document.documentElement;const curT=r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");r.dataset.theme=curT==="dark"?"light":"dark"};
+track.addEventListener("click",e=>{const c=e.target.closest(".card[data-go]");if(c)go(+c.dataset.go)});
+track.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest(".card[data-go]");if(c){e.preventDefault();go(+c.dataset.go)}}});
+document.getElementById("fs").onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
+addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(cur+1);else if(e.key=="ArrowLeft")go(cur-1);else if(e.key==" "&&e.target.tagName!="BUTTON"){e.preventDefault();setPlay(!playing)}});
+let sx=null;stage.addEventListener("pointerdown",e=>sx=e.clientX);stage.addEventListener("pointerup",e=>{if(sx!=null&&Math.abs(e.clientX-sx)>50)go(cur+(e.clientX<sx?1:-1));sx=null});
+go(0);fit();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

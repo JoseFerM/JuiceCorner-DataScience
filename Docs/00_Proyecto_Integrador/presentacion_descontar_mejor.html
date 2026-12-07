@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juice Corner BD — Descontar mejor, ganar más</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #0F2A1F;
+      --green-card: #173A2C;
+      --green-border: #283E34;
+      --green-muted: #BFD3C7;
+      --cream-bg: #FBF6ED;
+      --cream-card: #FAF5EB;
+      --cream-border: #E4DCCD;
+      --cream-hi: #F6E7CF;
+      --orange: #F28C28;
+      --orange-burnt: #B4570A;
+      --lime: #C9E265;
+      --ink-dark: #0F2A1F;
+      --ink-muted: #4A5A52;
+      --taupe: #8C8272;
+      --font-display: 'Oswald', 'Bahnschrift Condensed', 'Impact', sans-serif;
+      --font-body: 'DM Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-body);
+      background: #091812;
+      color: var(--ink-dark);
+      overflow: hidden;
+    }
+
+    /* Screen UI Chrome */
+    .stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px 64px;
+      position: relative;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 960px;
+      height: 540px;
+      transform-origin: center center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 960px;
+      height: 540px;
+      padding: 44px 56px 38px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .slide--dark {
+      background: var(--green-dark);
+      color: var(--cream-bg);
+    }
+
+    .slide--cream {
+      background: var(--cream-bg);
+      color: var(--ink-dark);
+    }
+
+    .slide--orange {
+      background: var(--orange);
+      color: var(--ink-dark);
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .slide--dark .eyebrow { color: var(--orange); }
+    .slide--cream .eyebrow { color: var(--orange-burnt); }
+    .slide--orange .eyebrow { color: var(--ink-dark); }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.04;
+      letter-spacing: -0.005em;
+    }
+
+    h2 {
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+
+    .slide--dark h2 { color: var(--cream-bg); }
+    .slide--cream h2 { color: var(--ink-dark); }
+
+    .subtitle {
+      font-size: 16.5px;
+      line-height: 1.45;
+      color: var(--green-muted);
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card-dark {
+      background: var(--green-card);
+      border: 1px solid var(--green-border);
+      border-radius: 10px;
+      padding: 24px 22px;
+    }
+
+    .card-cream {
+      background: var(--cream-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 10px;
+      padding: 22px 22px;
+    }
+
+    .kpi-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .slide--dark .kpi-num { color: var(--orange); }
+    .slide--cream .kpi-num { color: var(--orange-burnt); }
+
+    .kpi-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .slide--dark .kpi-label { color: var(--cream-bg); }
+    .slide--cream .kpi-label { color: var(--ink-dark); }
+
+    .card-desc {
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .slide--dark .card-desc { color: var(--green-muted); }
+    .slide--cream .card-desc { color: var(--ink-muted); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--lime);
+      color: var(--ink-dark);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .footnote {
+      margin-top: auto;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .slide--dark .footnote { color: var(--green-muted); }
+    .slide--cream .footnote { color: var(--ink-muted); }
+
+    /* Citrus SVG positions */
+    .citrus-top-right {
+      position: absolute;
+      top: -54px;
+      right: -76px;
+      width: 410px;
+      height: 410px;
+      pointer-events: none;
+    }
+
+    .citrus-bottom-right {
+      position: absolute;
+      bottom: -118px;
+      right: 92px;
+      width: 270px;
+      height: 270px;
+      pointer-events: none;
+    }
+
+    .citrus-close {
+      position: absolute;
+      top: 18px;
+      right: -95px;
+      width: 440px;
+      height: 440px;
+      pointer-events: none;
+    }
+
+    /* Slide 2 hero */
+    .hero-78 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 98px;
+      line-height: 0.94;
+      color: var(--orange-burnt);
+      margin: 2px 0 4px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Slide 5 Bars */
+    .bars-wrap {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 7px;
+      align-items: end;
+      height: 128px;
+      border-bottom: 1.5px solid var(--green-muted);
+      padding-bottom: 1px;
+      margin-top: 6px;
+    }
+
+    .bar-u {
+      background: var(--orange);
+      border-radius: 3px 3px 0 0;
+      height: 118px;
+    }
+
+    .bars-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--green-muted);
+      margin: 8px 0 22px;
+    }
+
+    /* Slide 6 Headline */
+    .s6-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.15;
+      color: var(--ink-dark);
+      text-transform: none;
+      margin-bottom: 30px;
+      max-width: 830px;
+    }
+
+    /* Slide 7 Architecture */
+    .arch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 0 26px;
+      position: relative;
+      height: 186px;
+    }
+
+    .arch-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 2;
+    }
+
+    .arch-box-dark {
+      width: 158px;
+      background: var(--green-card);
+      border: 1px solid var(--green-border);
+      border-radius: 9px;
+      padding: 14px 14px;
+      text-align: center;
+    }
+
+    .arch-box-dark .t {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--cream-bg);
+      letter-spacing: 0.03em;
+    }
+
+    .arch-box-dark .s {
+      font-size: 11.5px;
+      color: var(--green-muted);
+      margin-top: 2px;
+    }
+
+    .arch-ssis {
+      width: 136px;
+      background: var(--lime);
+      color: var(--ink-dark);
+      border-radius: 9px;
+      padding: 16px 12px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .arch-ssis .t {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .arch-ssis .s {
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .arch-dw {
+      width: 222px;
+      background: var(--cream-bg);
+      color: var(--ink-dark);
+      border-radius: 12px;
+      padding: 20px 18px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .arch-dw .t {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--orange-burnt);
+      margin-bottom: 6px;
+    }
+
+    .arch-dw .s {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .arch-pill-orange {
+      width: 168px;
+      background: var(--orange);
+      color: var(--ink-dark);
+      border-radius: 8px;
+      padding: 11px 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Slide 8 Formula */
+    .formula-cream {
+      background: var(--cream-hi);
+      border-radius: 8px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+    }
+
+    .formula-cream .eq {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .formula-cream .sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Slide 9 Tolerances */
+    .s9-grid {
+      display: grid;
+      grid-template-columns: 315px 1fr;
+      gap: 38px;
+      align-items: start;
+      margin-top: 6px;
+    }
+
+    .track-bar {
+      width: 100%;
+      height: 34px;
+      background: var(--green-border);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .fill-bar {
+      height: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    /* Slide 10 */
+    .formula-dark {
+      background: var(--green-dark);
+      border-radius: 10px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .pill-head-dark {
+      display: inline-block;
+      background: var(--green-dark);
+      color: var(--cream-bg);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    /* Slide 13 Redesigned HOY vs OPTIMO */
+    .s13-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .s13-card {
+      background: var(--cream-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .s13-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .s13-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+
+    .s13-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E5F2C9;
+      color: #1A4425;
+      white-space: nowrap;
+    }
+
+    .s13-bar-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 54px;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+    }
+
+    .s13-bar-lbl {
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .s13-bar-lbl.opt { color: var(--orange-burnt); }
+
+    .s13-bar-track {
+      height: 12px;
+      background: #EAE2D3;
+      border-radius: 999px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .s13-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .s13-meta-line {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      background: var(--ink-dark);
+      border-radius: 2px;
+    }
+
+    .s13-bar-val {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-dark);
+    }
+
+    .s13-bar-val.opt { color: var(--orange-burnt); }
+
+    .s13-meta-note {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px dashed var(--cream-border);
+      padding-top: 5px;
+    }
+
+    .s13-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--cream-border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+
+    .s13-table th {
+      background: var(--green-dark);
+      color: var(--cream-bg);
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 11px;
+      font-size: 11.5px;
+    }
+
+    .s13-table td {
+      padding: 6.5px 11px;
+      border-bottom: 1px solid var(--cream-border);
+      color: var(--ink-dark);
+      background: var(--cream-bg);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s13-table tr.hi td {
+      background: var(--cream-hi);
+      font-weight: 600;
+    }
+
+    .s13-table td.opt-col {
+      color: var(--orange-burnt);
+      font-weight: 700;
+    }
+
+    .s13-table td.delta-col {
+      color: #175B32;
+      font-weight: 700;
+    }
+
+    /* Slide 16 list */
+    .s16-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .s16-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--cream-border);
+      gap: 12px;
+    }
+
+    .s16-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--orange-burnt);
+    }
+
+    .s16-text {
+      font-size: 15px;
+      color: var(--ink-dark);
+    }
+
+    .s16-owner {
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    /* Bottom Navigation Bar (Screen only) */
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 42, 31, 0.94);
+      border: 1px solid var(--green-border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--cream-bg);
+      font-size: 12.5px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .ctrl-btn {
+      background: var(--green-card);
+      border: 1px solid var(--green-border);
+      color: var(--cream-bg);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: var(--orange);
+      color: var(--ink-dark);
+      border-color: var(--orange);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .ctrl-counter {
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      color: var(--lime);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .ctrl-select {
+      background: var(--green-card);
+      color: var(--cream-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: var(--font-body);
+      cursor: pointer;
+      max-width: 240px;
+    }
+
+    /* Exact 16:9 PDF Print Rules */
+    @page {
+      size: 960px 540px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 960px !important;
+        height: auto !important;
+        background: none !important;
+        overflow: visible !important;
+      }
+
+      .controls {
+        display: none !important;
+      }
+
+      .stage {
+        display: block !important;
+        padding: 0 !important;
+        width: 960px !important;
+        height: auto !important;
+      }
+
+      .deck-viewport {
+        width: 960px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        width: 960px !important;
+        height: 540px !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="deck-viewport" id="deckViewport">
+
+      <!-- LÁMINA 1: PORTADA -->
+      <section class="slide slide--dark active" data-title="1 · Portada">
+        <svg class="citrus-top-right" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="#F28C28" />
+          <circle cx="100" cy="100" r="82" fill="#F6AA4F" />
+          <g stroke="#F28C28" stroke-width="3.2" stroke-linecap="round">
+            <line x1="100" y1="18" x2="100" y2="182" />
+            <line x1="18" y1="100" x2="182" y2="100" />
+            <line x1="42" y1="42" x2="158" y2="158" />
+            <line x1="158" y1="42" x2="42" y2="158" />
+          </g>
+          <circle cx="100" cy="100" r="14" fill="#FBF6ED" />
+        </svg>
+
+        <svg class="citrus-bottom-right" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="#C9E265" />
+          <circle cx="100" cy="100" r="82" fill="#DBEE8A" />
+          <g stroke="#C9E265" stroke-width="3.2" stroke-linecap="round">
+            <line x1="100" y1="18" x2="100" y2="182" />
+            <line x1="18" y1="100" x2="182" y2="100" />
+            <line x1="42" y1="42" x2="158" y2="158" />
+            <line x1="158" y1="42" x2="42" y2="158" />
+          </g>
+          <circle cx="100" cy="100" r="14" fill="#FBF6ED" />
+        </svg>
+
+        <div class="eyebrow" style="margin-top:18px;">JUICE CORNER BD · DHAKA, BANGLADESH · PROYECTO INTEGRADOR</div>
+        <h1 style="font-size:64px; line-height:1.04; margin:10px 0 18px; max-width:560px;">
+          NO HAY QUE VENDER<br />
+          MÁS. HAY QUE<br />
+          <span style="color:var(--orange);">DESCONTAR MEJOR.</span>
+        </h1>
+        <p class="subtitle" style="max-width:500px;">
+          Una política de descuentos por producto, optimizada con programación lineal, que recupera
+          <strong style="color:var(--orange);">+47,6M BDT</strong> de margen total sin tocar precios ni carta.
+        </p>
+        <div class="pill" style="margin-top:auto;">Data Warehouse · Estadística · MCO · Optimización · BI</div>
+      </section>
+
+      <!-- LÁMINA 2: EL DOLOR -->
+      <section class="slide slide--cream" data-title="2 · El dolor">
+        <div class="eyebrow">EL DOLOR · 162 DÍAS · 1.000.000 DE ÓRDENES</div>
+        <h2 style="margin-bottom:4px;">EN DESCUENTOS SE FUERON</h2>
+        <div class="hero-78">78,84M BDT</div>
+        <h2 style="font-size:32px; margin-bottom:32px;">Y EL MARGEN NO SE MOVIÓ.</h2>
+
+        <div class="grid-3">
+          <div class="card-cream">
+            <div class="kpi-num">7,24 %</div>
+            <p class="card-desc">Costo total de descuentos sobre el subtotal neto. La meta institucional es 5,00 %.</p>
+          </div>
+          <div class="card-cream">
+            <div class="kpi-num">24,39M</div>
+            <p class="card-desc">BDT por período gastados por encima de esa meta.</p>
+          </div>
+          <div class="card-cream">
+            <div class="kpi-num">50,64 %</div>
+            <p class="card-desc">Margen total sobre ventas netas, por debajo de la meta de 51,75 %.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 3: CAUSA 1 -->
+      <section class="slide slide--dark" data-title="3 · Causa 1: Rebaja sin criterio">
+        <div class="eyebrow">CAUSA 1 · REBAJAS SIN CRITERIO</div>
+        <h2>LA REBAJA NO MIRA EL MARGEN</h2>
+
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="card-dark">
+            <div class="kpi-num">r = +0,0045</div>
+            <div class="kpi-label">CORRELACIÓN NULA</div>
+            <p class="card-desc">Entre la tasa de rebaja y el margen de lista de los 20 productos (p = 0,985). Rebajar es casi aleatorio.</p>
+          </div>
+          <div class="card-dark">
+            <div class="kpi-num">71,4 %</div>
+            <div class="kpi-label">MAL DIRIGIDA</div>
+            <p class="card-desc">De las rebajas (37,41M BDT) cae en 6 productos con margen de lista menor a 60 %.</p>
+          </div>
+          <div class="card-dark">
+            <div class="kpi-num" style="font-size:30px; padding-top:6px; white-space:nowrap;">11,11 % vs 6,67 %</div>
+            <div class="kpi-label">AL REVÉS</div>
+            <p class="card-desc">Blue Lagoon (68,72 % de margen) tiene la rebaja más alta. Club Sandwich (40,63 %) también tiene rebaja.</p>
+          </div>
+        </div>
+
+        <p class="footnote">9 de los 20 productos tienen rebaja, entre 6,67 % y 11,11 %, sin relación con lo que cada uno deja de margen.</p>
+      </section>
+
+      <!-- LÁMINA 4: CAUSAS 2 Y 3 -->
+      <section class="slide slide--cream" data-title="4 · Causas 2 y 3: Cupones">
+        <div class="eyebrow">CAUSAS 2 Y 3 · CUPONES A CIEGAS Y SIN CONTROL</div>
+        <h2>CUPONES QUE NADIE CONTROLA</h2>
+
+        <div style="display:grid; grid-template-columns: 1fr 370px; gap:40px; align-items:center; margin-top:10px;">
+          <div>
+            <div class="hero-78" style="font-size:88px;">38,65 %</div>
+            <p style="font-size:15.5px; line-height:1.5; color:var(--ink-muted); max-width:390px;">
+              de las órdenes usa cupón (386.527), sobre toda la canasta. Cada una cede
+              <strong style="color:var(--ink-dark);">68,47 BDT</strong> de margen.
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card-cream" style="padding:16px 20px;">
+              <div class="kpi-num" style="font-size:32px; margin-bottom:2px;">94,4 %</div>
+              <p class="card-desc" style="font-size:12.5px;">de los usos de EID50 fueron fuera de su vigencia.</p>
+            </div>
+            <div class="card-cream" style="padding:16px 20px;">
+              <div class="kpi-num" style="font-size:32px; margin-bottom:2px;">18,7 %</div>
+              <p class="card-desc" style="font-size:12.5px;">de los usos de VIP100 no alcanzaban el monto mínimo.</p>
+            </div>
+            <div class="card-cream" style="padding:16px 20px;">
+              <div class="kpi-num" style="font-size:32px; margin-bottom:2px;">5 de 5</div>
+              <p class="card-desc" style="font-size:12.5px;">cupones con límite de usos lo superaron.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 5: CAUSA DE FONDO -->
+      <section class="slide slide--dark" data-title="5 · Causa de fondo: 20 productos">
+        <div class="eyebrow">CAUSA DE FONDO · LA REBAJA NO COMPRA ROTACIÓN</div>
+        <h2 style="margin-bottom:14px;">LOS 20 PRODUCTOS VENDEN LO MISMO</h2>
+
+        <div style="font-size:12.5px; color:var(--green-muted);">≈ 250.000 unidades cada uno</div>
+        <div class="bars-wrap" aria-label="20 productos con ~250.000 unidades cada uno">
+          <div class="bar-u" style="height:117px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:117px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:116px"></div>
+          <div class="bar-u" style="height:117px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:119px"></div>
+          <div class="bar-u" style="height:119px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:118px"></div>
+          <div class="bar-u" style="height:117px"></div>
+        </div>
+        <div class="bars-axis">
+          <span>Producto 1</span>
+          <span>Producto 20</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="card-dark" style="padding:18px 20px;">
+            <div class="kpi-num" style="font-size:34px;">0,26 %</div>
+            <p class="card-desc" style="font-size:12.5px;">Coeficiente de variación de las unidades: de 248.416 a 250.952.</p>
+          </div>
+          <div class="card-dark" style="padding:18px 20px;">
+            <div class="kpi-num" style="font-size:34px;">p = 0,819</div>
+            <p class="card-desc" style="font-size:12.5px;">ANOVA: la demanda diaria no difiere entre productos.</p>
+          </div>
+          <div class="card-dark" style="padding:18px 20px;">
+            <div class="kpi-num" style="font-size:34px;">p = 0,908</div>
+            <p class="card-desc" style="font-size:12.5px;">Kruskal-Wallis: confirma lo mismo sin suponer normalidad.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 6: OBJETIVO GENERAL -->
+      <section class="slide slide--cream" data-title="6 · Objetivo general">
+        <div class="eyebrow">OBJETIVO GENERAL</div>
+        <h2 class="s6-title">
+          Diseñar una política de descuentos para los 20 productos que reduzca su costo y eleve el margen, sin disminuir las ventas netas, con precios y carta constantes, en 162 días.
+        </h2>
+
+        <div class="grid-3">
+          <div class="card-cream" style="padding:22px;">
+            <div class="kpi-label" style="font-size:13px; margin-bottom:4px;">COSTO DE DESCUENTOS</div>
+            <p class="card-desc" style="font-size:12.5px; margin-bottom:10px;">7,24 % del subtotal neto</p>
+            <div class="kpi-num" style="font-size:38px;">→ 5,00 %</div>
+          </div>
+          <div class="card-cream" style="padding:22px;">
+            <div class="kpi-label" style="font-size:13px; margin-bottom:4px;">MARGEN TOTAL</div>
+            <p class="card-desc" style="font-size:12.5px; margin-bottom:10px;">50,64 % de las ventas netas</p>
+            <div class="kpi-num" style="font-size:38px;">→ 51,75 %</div>
+          </div>
+          <div class="card-cream" style="padding:22px;">
+            <div class="kpi-label" style="font-size:13px; margin-bottom:4px;">VENTAS NETAS</div>
+            <p class="card-desc" style="font-size:12.5px; margin-bottom:10px;">1.062,54M BDT</p>
+            <div class="kpi-num" style="font-size:38px;">→ no bajan</div>
+          </div>
+        </div>
+
+        <p class="footnote">Además: 0 productos con margen menor a 45 % en promoción, y rebaja alineada con el margen (r &gt; 0).</p>
+      </section>
+
+      <!-- LÁMINA 7: DATA WAREHOUSE -->
+      <section class="slide slide--dark" data-title="7 · Data Warehouse">
+        <div class="eyebrow">LA BASE · FASE 2</div>
+        <h2 style="margin-bottom:16px;">UNA SOLA FUENTE DE VERDAD</h2>
+
+        <div class="arch-row">
+          <svg viewBox="0 0 848 186" style="position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none;">
+            <line x1="158" y1="45" x2="215" y2="93" stroke="#BFD3C7" stroke-width="1.6" />
+            <line x1="158" y1="141" x2="215" y2="93" stroke="#BFD3C7" stroke-width="1.6" />
+            <line x1="351" y1="93" x2="405" y2="93" stroke="#BFD3C7" stroke-width="1.6" />
+            <line x1="627" y1="70" x2="680" y2="30" stroke="#BFD3C7" stroke-width="1.6" />
+            <line x1="627" y1="93" x2="680" y2="93" stroke="#BFD3C7" stroke-width="1.6" />
+            <line x1="627" y1="116" x2="680" y2="156" stroke="#BFD3C7" stroke-width="1.6" />
+          </svg>
+
+          <div class="arch-col">
+            <div class="arch-box-dark">
+              <div class="t">OLTP</div>
+              <div class="s">1.000.000 de órdenes</div>
+            </div>
+            <div class="arch-box-dark">
+              <div class="t">COSTOS</div>
+              <div class="s">45 insumos · 112 recetas</div>
+            </div>
+          </div>
+
+          <div class="arch-ssis">
+            <div class="t">SSIS</div>
+            <div class="s">14 tareas · SCD tipo 1</div>
+          </div>
+
+          <div class="arch-dw">
+            <div class="t">DATA WAREHOUSE</div>
+            <div class="s">
+              Esquema en estrella<br />
+              FACT_VENTAS · dimensiones<br />
+              vistas de KPI · escenarios
+            </div>
+          </div>
+
+          <div class="arch-col" style="gap:18px;">
+            <div class="arch-pill-orange">R · Estadística</div>
+            <div class="arch-pill-orange">Python · MCO y LP</div>
+            <div class="arch-pill-orange">Power BI</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card-dark" style="padding:18px 20px;">
+            <div class="kpi-num" style="font-size:36px;">0</div>
+            <p class="card-desc" style="font-size:12.5px;">Pedidos descuadrados: todos los controles coinciden con el sistema transaccional.</p>
+          </div>
+          <div class="card-dark" style="padding:18px 20px;">
+            <div class="kpi-num" style="font-size:36px;">524,46M</div>
+            <p class="card-desc" style="font-size:12.5px;">BDT de costo de ingredientes auditado, con 12 % de merma y empaque.</p>
+          </div>
+          <div class="card-dark" style="padding:18px 20px;">
+            <div class="kpi-num" style="font-size:36px;">2.498.660</div>
+            <p class="card-desc" style="font-size:12.5px;">Líneas de venta en FACT_VENTAS; cada cifra del informe se reproduce desde aquí.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 8: MODELO MCO -->
+      <section class="slide slide--cream" data-title="8 · Modelo MCO">
+        <div class="eyebrow">MODELIZACIÓN · MODELO ECONOMÉTRICO MCO LOG-LINEAL</div>
+        <h2 style="margin-bottom:18px;">¿QUÉ MUEVE LA DEMANDA?</h2>
+
+        <div class="formula-cream">
+          <div class="eq">
+            ln(Q<sub>it</sub>) = α<sub>i</sub> + δ·Delivery<sub>it</sub> + γ<sub>2</sub>·Gulshan<sub>it</sub> + γ<sub>3</sub>·Banani<sub>it</sub> + β<sub>3</sub>·Cupón<sub>it</sub> + θ·FinDeSemana<sub>t</sub> + u<sub>it</sub>
+          </div>
+          <div class="sub">α<sub>i</sub> = efecto fijo de producto: absorbe el precio y la rebaja, que no varían dentro de cada producto (ver lámina 9).</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card-cream" style="padding:20px;">
+            <div class="kpi-num" style="font-size:36px;">+22,2 %</div>
+            <div class="kpi-label">DELIVERY</div>
+            <p class="card-desc" style="font-size:13px;">Vende más unidades (δ = 0,2002). Por pedido es igual: <strong>más pedidos, no pedidos más grandes.</strong></p>
+          </div>
+          <div class="card-cream" style="padding:20px;">
+            <div class="kpi-num" style="font-size:36px;">−0,93 %</div>
+            <div class="kpi-label">CUPÓN</div>
+            <p class="card-desc" style="font-size:13px;">Cada punto de cupón va con menos unidades (coeficiente −0,0094). <strong>El cupón no compra volumen.</strong></p>
+          </div>
+          <div class="card-cream" style="padding:20px;">
+            <div class="kpi-num" style="font-size:36px;">≈ 0 %</div>
+            <div class="kpi-label">SUCURSALES Y DÍAS</div>
+            <p class="card-desc" style="font-size:13px;">Gulshan y Banani ≈ Dhanmondi; fin de semana +0,3 %. Una sola política para toda la cadena.</p>
+          </div>
+        </div>
+
+        <p class="footnote" style="font-size:12.5px;">19.200 observaciones (producto × día × sucursal × canal) · R² = 0,524 · errores agrupados por producto (20 clústeres) · VIF máx. 1,33</p>
+      </section>
+
+      <!-- LÁMINA 9: HALLAZGO HONESTO (SIN E2, SIN E3) -->
+      <section class="slide slide--dark" data-title="9 · Límite de tolerancia">
+        <div class="eyebrow">MODELIZACIÓN · EL HALLAZGO HONESTO</div>
+        <h2 style="margin-bottom:26px;">NO ADIVINAMOS LA ELASTICIDAD. MEDIMOS CUÁNTO AGUANTAMOS.</h2>
+
+        <div class="s9-grid">
+          <div style="font-size:14.5px; line-height:1.58; color:var(--green-muted); display:flex; flex-direction:column; gap:18px;">
+            <p>
+              Las ventas <strong style="color:var(--orange);">casi no reaccionan a la rebaja:</strong> con 0 % o con 11 %, cada producto vende lo mismo. Pero no se puede medir exacto, porque los precios nunca cambiaron.
+            </p>
+            <p>
+              Por eso usamos un <strong style="color:var(--orange);">límite de tolerancia:</strong> cuánto pueden caer las ventas sin perder la mejora.
+            </p>
+          </div>
+
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--cream-bg); margin-bottom:10px;">
+              Ventas netas no bajan mientras la caída sea menor a...
+            </div>
+            <div class="track-bar" style="margin-bottom:24px;">
+              <div class="fill-bar" style="width:42.9%; background:var(--orange);">Política óptima · 4,29 %</div>
+            </div>
+
+            <div style="font-size:13px; font-weight:700; color:var(--cream-bg); margin-bottom:10px;">
+              El margen total supera al actual mientras la caída sea menor a...
+            </div>
+            <div class="track-bar">
+              <div class="fill-bar" style="width:81.2%; background:var(--lime);">Política óptima · 8,12 %</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--green-muted); margin-top:-4px;">
+              <span>0 %</span><span>5 %</span><span>10 % caída máxima tolerada</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footnote" style="font-size:14px; line-height:1.5;">
+          La política óptima tolera una caída de hasta <strong style="color:var(--lime);">4,29 %</strong> (unas 214.000 unidades).<br />
+          <strong style="color:var(--orange);">Funciona como alerta:</strong> si el piloto la supera, se detiene el cambio para cuidar la rentabilidad.
+        </div>
+      </section>
+
+      <!-- LÁMINA 10: OPTIMIZACIÓN EL MODELO -->
+      <section class="slide slide--cream" data-title="10 · El modelo de optimización">
+        <div class="eyebrow">OPTIMIZACIÓN · EL MODELO</div>
+        <h2 style="margin-bottom:18px;">LE PEDIMOS A LA MATEMÁTICA LA MEJOR REBAJA</h2>
+
+        <div class="formula-dark">
+          <div>
+            <div style="font-family:var(--font-display); font-size:11px; letter-spacing:0.12em; color:var(--lime); margin-bottom:6px;">
+              FUNCIÓN OBJETIVO · MAXIMIZAR EL MARGEN TOTAL
+            </div>
+            <div style="font-size:21px; font-style:italic; color:var(--cream-bg); margin-bottom:4px;">
+              Max Z = Σ [ P<sub>i</sub> (1 − d<sub>i</sub>) − C<sub>i</sub> ] · Q<sub>i</sub><sup>0</sup> − K
+            </div>
+            <div style="font-size:11.5px; color:var(--green-muted);">
+              Lo que se cobra − el costo de ingredientes − los cupones.
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:15px; font-style:italic; color:var(--lime); margin-bottom:4px;">
+              ⇔ Min Σ (P<sub>i</sub>·Q<sub>i</sub><sup>0</sup>)·d<sub>i</sub> + K
+            </div>
+            <div style="font-size:11px; color:var(--green-muted);">
+              Es lo mismo que gastar lo mínimo en descuentos.
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card-cream" style="padding:18px 20px;">
+            <span class="pill-head-dark">VARIABLES DE DECISIÓN</span>
+            <div class="kpi-num" style="font-size:32px; margin-bottom:8px;">21</div>
+            <p class="card-desc" style="font-size:12.5px;">20 × d<sub>i</sub>: rebaja de cada producto.<br />1 × K: presupuesto de cupones.</p>
+          </div>
+          <div class="card-cream" style="padding:18px 20px;">
+            <span class="pill-head-dark">DATOS FIJOS</span>
+            <div class="kpi-num" style="font-size:32px; margin-bottom:8px;">Lineal</div>
+            <p class="card-desc" style="font-size:12.5px;">P<sub>i</sub> precio, C<sub>i</sub> costo y Q<sub>i</sub><sup>0</sup> unidades son datos fijos de hoy.</p>
+          </div>
+          <div class="card-cream" style="padding:18px 20px;">
+            <span class="pill-head-dark">MODELO EMPLEADO</span>
+            <div class="kpi-num" style="font-size:28px; margin-bottom:10px; line-height:1.15;">Programación lineal</div>
+            <p class="card-desc" style="font-size:12.5px;">Creador de la programación lineal: George Dantzig (1947)</p>
+          </div>
+        </div>
+
+        <p class="footnote" style="font-size:13px;">
+          Sin cambiar precios ni disminuir el volumen de ventas, toda rebaja resta margen. Por eso las reglas de la siguiente lámina deciden cuánto se puede o se debe descontar.
+        </p>
+      </section>
+
+      <!-- LÁMINA 11: CUATRO REGLAS (SIN E3) -->
+      <section class="slide slide--dark" data-title="11 · Cuatro reglas">
+        <div class="eyebrow">OPTIMIZACIÓN · SUJETO A</div>
+        <h2 style="margin-bottom:20px;">CUATRO REGLAS QUE EL MODELO DEBE CUMPLIR</h2>
+
+        <div class="grid-2" style="gap:18px;">
+          <div class="card-dark" style="padding:20px 22px;">
+            <div style="font-weight:700; font-size:13.5px; color:var(--orange); margin-bottom:8px;">1 · Techo de descuentos</div>
+            <div style="font-size:16.5px; font-style:italic; color:var(--cream-bg); margin-bottom:8px;">
+              1,05 · Σ (P<sub>i</sub>·Q<sub>i</sub><sup>0</sup>)·d<sub>i</sub> + K ≤ 0,05 · R<sup>0</sup>
+            </div>
+            <div style="font-size:12.5px; color:var(--green-muted); margin-bottom:8px;">Rebajas + cupones ≤ 5 % del subtotal neto.</div>
+            <div style="font-size:12px; color:var(--lime); font-weight:600;">Óptimo: 2,77 % · holgura 25,09M BDT</div>
+          </div>
+
+          <div class="card-dark" style="padding:20px 22px;">
+            <div style="font-weight:700; font-size:13.5px; color:var(--orange); margin-bottom:8px;">2 · Piso de margen</div>
+            <div style="font-size:16.5px; font-style:italic; color:var(--cream-bg); margin-bottom:8px;">
+              Z ≥ 0,5175 · Ventas netas
+            </div>
+            <div style="font-size:12.5px; color:var(--green-muted); margin-bottom:8px;">Margen total ≥ 51,75 % de las ventas netas.</div>
+            <div style="font-size:12px; color:var(--lime); font-weight:600;">Óptimo: 52,76 % · holgura 11,17M BDT</div>
+          </div>
+
+          <div class="card-dark" style="padding:20px 22px;">
+            <div style="font-weight:700; font-size:13.5px; color:var(--orange); margin-bottom:8px;">3 · Bandas por segmento</div>
+            <div style="font-size:16.5px; font-style:italic; color:var(--cream-bg); margin-bottom:8px;">
+              d<sub>i</sub><sup>mín</sup> ≤ d<sub>i</sub> ≤ d<sub>i</sub><sup>máx</sup>
+            </div>
+            <div style="font-size:12px; color:var(--green-muted); line-height:1.45; margin-bottom:8px;">
+              &lt; 45 %: 0 % · 45–60 %: 0–5 % · ≥ 60 %: 4–12 %<br />
+              Estacional (Tropical Mango): 2–5 %
+            </div>
+            <div style="font-size:12px; color:var(--lime); font-weight:600;">Óptimo: cada rebaja queda en su piso</div>
+          </div>
+
+          <div class="card-dark" style="padding:20px 22px;">
+            <div style="font-weight:700; font-size:13.5px; color:var(--orange); margin-bottom:8px;">4 · Cupones focalizados</div>
+            <div style="font-size:16.5px; font-style:italic; color:var(--cream-bg); margin-bottom:8px;">
+              0,015 · R<sup>0</sup> ≤ K ≤ 0,025 · R<sup>0</sup>
+            </div>
+            <div style="font-size:12.5px; color:var(--green-muted); margin-bottom:8px;">Cupones entre 17,12M y 28,53M BDT.</div>
+            <div style="font-size:12px; color:var(--lime); font-weight:600;">Óptimo: K = 17,12M BDT (en su piso)</div>
+          </div>
+        </div>
+
+        <p class="footnote" style="font-size:12.5px;">
+          R<sup>0</sup> = ventas a precio de carta = 1.141,38M BDT. Las reglas 1 y 2 tienen holgura: la solución la deciden los pisos de 3 y 4.
+        </p>
+      </section>
+
+      <!-- LÁMINA 12: DISPERSIÓN HOY VS ÓPTIMO (SIN E3) -->
+      <section class="slide slide--cream" data-title="12 · Rebaja vs Margen">
+        <div class="eyebrow">OPTIMIZACIÓN · RESULTADO POR PRODUCTO</div>
+        <h2 style="margin-bottom:18px;">LA REBAJA POR FIN SIGUE AL MARGEN</h2>
+
+        <div class="grid-2" style="gap:28px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; padding:0 12px 6px 42px;">
+              <span style="font-weight:700; font-size:14px;">HOY</span>
+              <span style="font-weight:700; font-size:13.5px; color:var(--orange-burnt);">r = +0,0045</span>
+            </div>
+            <svg id="scatterHoy" viewBox="0 0 410 250" style="width:100%; height:245px;"></svg>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; padding:0 12px 6px 42px;">
+              <span style="font-weight:700; font-size:14px;">ÓPTIMO</span>
+              <span style="font-weight:700; font-size:13.5px; color:var(--orange-burnt);">r = +0,8958</span>
+            </div>
+            <svg id="scatterOpt" viewBox="0 0 410 250" style="width:100%; height:245px;"></svg>
+          </div>
+        </div>
+
+        <p class="footnote" style="font-size:13px;">
+          Eje horizontal: margen de carta. Eje vertical: rebaja. La política óptima lleva a 0 % los 3 productos de menos de 45 % y 9 de los 10 intermedios, deja 2 % en el estacional Tropical Mango y da 4 % a los 7 de mayor margen. Rebajas: <strong>52,38M → 14,15M BDT</strong>.
+        </p>
+      </section>
+
+      <!-- LÁMINA 13: REDISEÑADA — COMPARATIVA CLARA E ILUSTRATIVA HOY VS ÓPTIMO (SIN E1, SIN E2, SIN E3) -->
+      <section class="slide slide--cream" data-title="13 · Comparación Hoy vs Óptimo">
+        <div class="eyebrow">IMPACTO · COMPARACIÓN A VOLUMEN CONSTANTE</div>
+        <h2 style="margin-bottom:14px; font-size:33px;">DE HOY AL ÓPTIMO: TODAS LAS METAS CUMPLIDAS</h2>
+
+        <!-- Bloque ilustrativo visual -->
+        <div class="s13-hero-grid">
+          <!-- Tarjeta 1: Costo de descuentos -->
+          <div class="s13-card">
+            <div class="s13-card-top">
+              <span class="s13-card-title" style="font-size:11.5px; white-space:nowrap;">Costo de descuentos</span>
+              <span class="s13-badge">−4,47 pp · Cumple</span>
+            </div>
+            <div class="s13-bar-row">
+              <span class="s13-bar-lbl">Hoy</span>
+              <div class="s13-bar-track">
+                <div class="s13-bar-fill" style="width:85.2%; background:#9B9182;"></div>
+                <div class="s13-meta-line" style="left:58.8%;" title="Meta 5,00 %"></div>
+              </div>
+              <span class="s13-bar-val">7,24 %</span>
+            </div>
+            <div class="s13-bar-row">
+              <span class="s13-bar-lbl opt">Óptimo</span>
+              <div class="s13-bar-track">
+                <div class="s13-bar-fill" style="width:32.6%; background:var(--orange);"></div>
+                <div class="s13-meta-line" style="left:58.8%;" title="Meta 5,00 %"></div>
+              </div>
+              <span class="s13-bar-val opt">2,77 %</span>
+            </div>
+            <div class="s13-meta-note">
+              <span>Gasto: 78,84M → 31,27M BDT</span>
+              <strong>Meta ≤ 5,00 %</strong>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Margen total -->
+          <div class="s13-card">
+            <div class="s13-card-top">
+              <span class="s13-card-title" style="font-size:11.5px; white-space:nowrap;">Margen total (% VN)</span>
+              <span class="s13-badge">+2,12 pp · Cumple</span>
+            </div>
+            <div class="s13-bar-row">
+              <span class="s13-bar-lbl">Hoy</span>
+              <div class="s13-bar-track">
+                <div class="s13-bar-fill" style="width:44%; background:#9B9182;"></div>
+                <div class="s13-meta-line" style="left:62.5%;" title="Meta 51,75 %"></div>
+              </div>
+              <span class="s13-bar-val">50,64 %</span>
+            </div>
+            <div class="s13-bar-row">
+              <span class="s13-bar-lbl opt">Óptimo</span>
+              <div class="s13-bar-track">
+                <div class="s13-bar-fill" style="width:79.3%; background:#2D7A4F;"></div>
+                <div class="s13-meta-line" style="left:62.5%;" title="Meta 51,75 %"></div>
+              </div>
+              <span class="s13-bar-val opt">52,76 %</span>
+            </div>
+            <div class="s13-meta-note">
+              <span>538,09M → 585,66M BDT</span>
+              <strong>Meta ≥ 51,75 %</strong>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Ventas y Ganancia final -->
+          <div class="s13-card">
+            <div class="s13-card-top">
+              <span class="s13-card-title" style="font-size:11.5px; white-space:nowrap;">Ganancia final (% VN)</span>
+              <span class="s13-badge">+35,20M BDT</span>
+            </div>
+            <div class="s13-bar-row">
+              <span class="s13-bar-lbl">Hoy</span>
+              <div class="s13-bar-track">
+                <div class="s13-bar-fill" style="width:68%; background:#9B9182;"></div>
+              </div>
+              <span class="s13-bar-val">24,64 %</span>
+            </div>
+            <div class="s13-bar-row">
+              <span class="s13-bar-lbl opt">Óptimo</span>
+              <div class="s13-bar-track">
+                <div class="s13-bar-fill" style="width:84%; background:var(--orange-burnt);"></div>
+              </div>
+              <span class="s13-bar-val opt">26,76 %</span>
+            </div>
+            <div class="s13-meta-note">
+              <span>261,82M → 297,03M BDT</span>
+              <strong>VN +47,57M</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla comparativa compacta y directa -->
+        <table class="s13-table">
+          <thead>
+            <tr>
+              <th style="width:32%;">Indicador clave</th>
+              <th style="width:15%;">Hoy</th>
+              <th style="width:16%;">Óptimo</th>
+              <th style="width:20%;">Impacto directo</th>
+              <th style="width:17%;">Meta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Costo total de descuentos (% subtotal)</td>
+              <td>7,24 %</td>
+              <td class="opt-col">2,77 %</td>
+              <td class="delta-col">−4,47 pp (−47,57M)</td>
+              <td>≤ 5,00 %</td>
+            </tr>
+            <tr class="hi">
+              <td>Margen total (% ventas netas)</td>
+              <td>50,64 %</td>
+              <td class="opt-col">52,76 %</td>
+              <td class="delta-col">+2,12 pp (+47,57M)</td>
+              <td>≥ 51,75 %</td>
+            </tr>
+            <tr>
+              <td>Ventas netas (BDT)</td>
+              <td>1.062,54M</td>
+              <td class="opt-col">1.110,11M</td>
+              <td class="delta-col">+47,57M (+4,48 %)</td>
+              <td>No bajan</td>
+            </tr>
+            <tr class="hi">
+              <td>Ganancia final (% ventas netas)</td>
+              <td>24,64 %</td>
+              <td class="opt-col">26,76 %</td>
+              <td class="delta-col">+2,12 pp (+35,20M)</td>
+              <td>Se reporta</td>
+            </tr>
+            <tr>
+              <td>Productos &lt; 45 % margen en promo</td>
+              <td>1 producto</td>
+              <td class="opt-col">0 productos</td>
+              <td class="delta-col">−100 % fuga</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>Umbral de caída (ventas / margen)</td>
+              <td>—</td>
+              <td class="opt-col">4,29 % / 8,12 %</td>
+              <td class="delta-col">Límite de seguridad</td>
+              <td>&gt; caída real</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="footnote" style="font-size:12.5px; margin-top:10px;">
+          La política óptima recorta 60 % del gasto en descuentos, elimina subsidios en productos de bajo margen y focaliza los cupones sin alterar precios ni carta.
+        </p>
+      </section>
+
+      <!-- LÁMINA 14: EN DINERO (SIN E3) -->
+      <section class="slide slide--orange" data-title="14 · En dinero">
+        <div class="eyebrow" style="margin-top:16px;">LO QUE SIGNIFICA EN DINERO · POLÍTICA ÓPTIMA</div>
+        <div style="font-family:var(--font-display); font-weight:700; font-size:120px; line-height:1.0; color:var(--ink-dark); margin:10px 0 12px;">
+          +47,6M
+        </div>
+        <div style="font-family:var(--font-display); font-weight:700; font-size:34px; line-height:1.05; color:var(--ink-dark); margin-bottom:42px;">
+          BDT DE MARGEN TOTAL EN 162 DÍAS
+        </div>
+
+        <div class="grid-3" style="gap:28px;">
+          <div>
+            <div style="font-family:var(--font-display); font-weight:700; font-size:34px; margin-bottom:6px;">+35,2M</div>
+            <p style="font-size:13.5px; line-height:1.45;">de ganancia final: de 261,8M a 297,0M BDT (24,64 % → 26,76 %).</p>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display); font-weight:700; font-size:34px; margin-bottom:6px;">+4,48 %</div>
+            <p style="font-size:13.5px; line-height:1.45;">de ventas netas, con el mismo volumen, precios y carta.</p>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display); font-weight:700; font-size:34px; margin-bottom:6px;">297–308M</div>
+            <p style="font-size:13.5px; line-height:1.45;">rango de ganancia final según cómo se traten los gastos fijos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 15: PILOTO CON GRUPO DE CONTROL -->
+      <section class="slide slide--dark" data-title="15 · Piloto con grupo de control">
+        <div class="eyebrow">EL PLAN · PROBAR ANTES DE ESCALAR</div>
+        <h2 style="margin-bottom:36px;">UN PILOTO CON GRUPO DE CONTROL</h2>
+
+        <div style="height:3px; background:var(--orange); width:100%; margin-bottom:26px;"></div>
+
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:24px;">
+          <div>
+            <div class="kpi-num" style="font-size:32px; margin-bottom:4px;">1</div>
+            <div class="kpi-label" style="font-size:14px; margin-bottom:10px;">ASIGNAR</div>
+            <p class="card-desc" style="font-size:13px;">Sucursales y días al azar: un grupo sigue igual (control) y otro aplica la nueva política.</p>
+          </div>
+          <div>
+            <div class="kpi-num" style="font-size:32px; margin-bottom:4px;">2</div>
+            <div class="kpi-label" style="font-size:14px; margin-bottom:10px;">CORRER</div>
+            <p class="card-desc" style="font-size:13px;">Al menos 2 semanas por grupo, para cubrir los fines de semana. Basta con 210 celdas por grupo.</p>
+          </div>
+          <div>
+            <div class="kpi-num" style="font-size:32px; margin-bottom:4px;">3</div>
+            <div class="kpi-label" style="font-size:14px; margin-bottom:10px;">MEDIR</div>
+            <p class="card-desc" style="font-size:13px;">La caída real de volumen frente al umbral de 4,29 %, en el tablero de Power BI sobre el DW.</p>
+          </div>
+          <div>
+            <div class="kpi-num" style="font-size:32px; margin-bottom:4px;">4</div>
+            <div class="kpi-label" style="font-size:14px; margin-bottom:10px;">DECIDIR</div>
+            <p class="card-desc" style="font-size:13px;">Bajo el umbral: escalar a toda la cadena. Y de paso, estimar por fin la elasticidad.</p>
+          </div>
+        </div>
+
+        <p class="footnote">Potencia de 80 % y significancia de 5 % para detectar una caída del tamaño del umbral.</p>
+      </section>
+
+      <!-- LÁMINA 16: RECOMENDACIONES (SIN E2, SIN E3) -->
+      <section class="slide slide--cream" data-title="16 · Qué hacer desde el lunes">
+        <div class="eyebrow">RECOMENDACIONES · EN ORDEN DE PRIORIDAD</div>
+        <h2 style="margin-bottom:22px;">QUÉ HACER DESDE EL LUNES</h2>
+
+        <div class="s16-list">
+          <div class="s16-row">
+            <span class="s16-num">1</span>
+            <span class="s16-text">Sacar de promoción los 3 productos con margen menor a 45 %.</span>
+            <span class="s16-owner">Marketing · sin condición previa</span>
+          </div>
+          <div class="s16-row">
+            <span class="s16-num">2</span>
+            <span class="s16-text">Validar cada cupón en caja: vigencia, monto mínimo y límite de usos.</span>
+            <span class="s16-owner">Operaciones · sin condición previa</span>
+          </div>
+          <div class="s16-row">
+            <span class="s16-num">3</span>
+            <span class="s16-text">Correr el piloto con grupo de control de al menos 2 semanas por grupo.</span>
+            <span class="s16-owner">Dirección y Marketing</span>
+          </div>
+          <div class="s16-row">
+            <span class="s16-num">4</span>
+            <span class="s16-text">Aplicar la política óptima por producto y cupones focalizados.</span>
+            <span class="s16-owner">Marketing y Finanzas · tras el piloto</span>
+          </div>
+          <div class="s16-row" style="border-bottom:none;">
+            <span class="s16-num">5</span>
+            <span class="s16-text">Mantener el tablero de KPI sobre el DW con actualización mensual.</span>
+            <span class="s16-owner">Inteligencia de negocios</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 17: CIERRE -->
+      <section class="slide slide--dark" data-title="17 · Cierre">
+        <svg class="citrus-close" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="#F28C28" />
+          <circle cx="100" cy="100" r="82" fill="#F6AA4F" />
+          <g stroke="#F28C28" stroke-width="3.2" stroke-linecap="round">
+            <line x1="100" y1="18" x2="100" y2="182" />
+            <line x1="18" y1="100" x2="182" y2="100" />
+            <line x1="42" y1="42" x2="158" y2="158" />
+            <line x1="158" y1="42" x2="42" y2="158" />
+          </g>
+          <circle cx="100" cy="100" r="14" fill="#FBF6ED" />
+        </svg>
+
+        <div class="eyebrow" style="margin-top:18px;">EN UNA FRASE</div>
+        <h1 style="font-size:60px; line-height:1.05; margin:10px 0 30px; max-width:570px;">
+          MENOS DESCUENTO A<br />
+          CIEGAS. <span style="color:var(--orange);">MÁS MARGEN</span><br />
+          <span style="color:var(--orange);">CON DATOS.</span>
+        </h1>
+
+        <div style="display:flex; gap:36px; margin-bottom:28px;">
+          <div style="width:155px;">
+            <div class="kpi-num" style="font-size:38px;">2,77 %</div>
+            <p class="card-desc" style="font-size:12.5px;">costo de descuentos (meta 5,00 %)</p>
+          </div>
+          <div style="width:165px;">
+            <div class="kpi-num" style="font-size:38px;">52,76 %</div>
+            <p class="card-desc" style="font-size:12.5px;">margen total (meta 51,75 %)</p>
+          </div>
+          <div style="width:155px;">
+            <div class="kpi-num" style="font-size:38px;">+47,6M</div>
+            <p class="card-desc" style="font-size:12.5px;">BDT de margen total</p>
+          </div>
+        </div>
+
+        <div class="pill" style="margin-top:auto;">Lo que pedimos: luz verde para el piloto</div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="controls" aria-label="Controles de presentación">
+    <button class="ctrl-btn" id="prevBtn">← Anterior</button>
+    <span class="ctrl-counter" id="slideCounter">1 / 17</span>
+    <button class="ctrl-btn" id="nextBtn">Siguiente →</button>
+    <select class="ctrl-select" id="slideSelect" aria-label="Ir a lámina"></select>
+  </div>
+
+  <script>
+    // Datos auditados de los 20 productos para Lámina 12 (margen_lista_pct, d_hoy_pct, d_opt_pct)
+    const PRODUCTS = [
+      { name: "Pure Mango Splash", m: 71.16, hoy: 11.11, opt: 4.0 },
+      { name: "Watermelon Cooler", m: 70.48, hoy: 0.0, opt: 4.0 },
+      { name: "Orange Citrus Detox", m: 60.22, hoy: 10.0, opt: 4.0 },
+      { name: "Green Apple Delight", m: 50.63, hoy: 0.0, opt: 0.0 },
+      { name: "Avocado Banana Energy", m: 49.36, hoy: 10.71, opt: 0.0 },
+      { name: "Berry Blast Smoothie", m: 50.23, hoy: 10.0, opt: 0.0 },
+      { name: "Tropical Mango Smoothie", m: 59.25, hoy: 0.0, opt: 2.0 },
+      { name: "Green Detox Smoothie", m: 45.37, hoy: 0.0, opt: 0.0 },
+      { name: "Classic Chocolate Shake", m: 43.86, hoy: 0.0, opt: 0.0 },
+      { name: "Vanilla Bean Milkshake", m: 50.25, hoy: 10.0, opt: 0.0 },
+      { name: "Strawberry Cream Shake", m: 39.23, hoy: 0.0, opt: 0.0 },
+      { name: "Oreo Crunch Shake", m: 50.40, hoy: 8.0, opt: 0.0 },
+      { name: "Virgin Mojito", m: 66.38, hoy: 0.0, opt: 4.0 },
+      { name: "Blue Lagoon Mocktail", m: 68.72, hoy: 11.11, opt: 4.0 },
+      { name: "Sunrise Citrus Fizz", m: 55.23, hoy: 0.0, opt: 0.0 },
+      { name: "Pina Colada Mocktail", m: 67.48, hoy: 0.0, opt: 4.0 },
+      { name: "Grilled Chicken Sandwich", m: 55.92, hoy: 0.0, opt: 0.0 },
+      { name: "Club Sandwich Deluxe", m: 40.63, hoy: 6.67, opt: 0.0 },
+      { name: "Exotic Fruit Bowl", m: 64.64, hoy: 0.0, opt: 4.0 },
+      { name: "Caesar Salad with Chicken", m: 49.27, hoy: 9.38, opt: 0.0 }
+    ];
+
+    function renderScatter(svgId, key, dotColor) {
+      const svg = document.getElementById(svgId);
+      const ns = "http://www.w3.org/2000/svg";
+      const padL = 44, padR = 16, padT = 16, padB = 34;
+      const w = 410 - padL - padR;
+      const h = 250 - padT - padB;
+      const minX = 35, maxX = 75;
+      const minY = 0, maxY = 12;
+
+      const xPos = x => padL + ((x - minX) / (maxX - minX)) * w;
+      const yPos = y => padT + h - ((y - minY) / (maxY - minY)) * h;
+
+      const addEl = (tag, attrs, text) => {
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        if (text !== undefined) el.textContent = text;
+        svg.appendChild(el);
+        return el;
+      };
+
+      // Threshold vertical dashed lines at 45% and 60%
+      [45, 60].forEach(xv => {
+        addEl("line", {
+          x1: xPos(xv), y1: padT, x2: xPos(xv), y2: padT + h,
+          stroke: "#D4CBB9", "stroke-width": 1.1, "stroke-dasharray": "3,3"
+        });
+      });
+
+      // Axes
+      addEl("line", { x1: padL, y1: padT, x2: padL, y2: padT + h, stroke: "#4A5A52", "stroke-width": 1.2 });
+      addEl("line", { x1: padL, y1: padT + h, x2: padL + w, y2: padT + h, stroke: "#4A5A52", "stroke-width": 1.2 });
+
+      // Y ticks
+      [0, 4, 8, 12].forEach(yv => {
+        const y = yPos(yv);
+        addEl("text", {
+          x: padL - 8, y: y + 4, "text-anchor": "end",
+          "font-size": "11", fill: "#4A5A52", "font-family": "DM Sans, sans-serif"
+        }, `${yv} %`);
+      });
+
+      // X ticks
+      [40, 50, 60, 70].forEach(xv => {
+        const x = xPos(xv);
+        addEl("line", { x1: x, y1: padT + h, x2: x, y2: padT + h + 4, stroke: "#4A5A52", "stroke-width": 1 });
+        addEl("text", {
+          x: x, y: padT + h + 18, "text-anchor": "middle",
+          "font-size": "11", fill: "#4A5A52", "font-family": "DM Sans, sans-serif"
+        }, `${xv} %`);
+      });
+
+      // Points
+      PRODUCTS.forEach(p => {
+        const cx = xPos(p.m);
+        const cy = yPos(p[key]);
+        const c = addEl("circle", {
+          cx, cy, r: 5.5, fill: dotColor, stroke: "#FBF6ED", "stroke-width": 1.2
+        });
+        const t = document.createElementNS(ns, "title");
+        t.textContent = `${p.name}: margen ${p.m} %, rebaja ${p[key]} %`;
+        c.appendChild(t);
+      });
+    }
+
+    renderScatter("scatterHoy", "hoy", "#8F8373");
+    renderScatter("scatterOpt", "opt", "#F28C28");
+
+    // Navigation & responsive scaling
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const counter = document.getElementById("slideCounter");
+    const select = document.getElementById("slideSelect");
+    const viewport = document.getElementById("deckViewport");
+    let current = 0;
+
+    slides.forEach((s, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = s.dataset.title || `Lámina ${i + 1}`;
+      select.appendChild(opt);
+    });
+
+    function showSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[current].classList.remove("active");
+      current = idx;
+      slides[current].classList.add("active");
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      select.value = String(current);
+    }
+
+    function fitViewport() {
+      if (window.matchMedia("print").matches) return;
+      const availW = window.innerWidth - 40;
+      const availH = window.innerHeight - 86;
+      const scale = Math.min(availW / 960, availH / 540, 1.35);
+      viewport.style.transform = `scale(${scale})`;
+    }
+
+    prevBtn.addEventListener("click", () => showSlide(current - 1));
+    nextBtn.addEventListener("click", () => showSlide(current + 1));
+    select.addEventListener("change", e => showSlide(Number(e.target.value)));
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") showSlide(current + 1);
+      if (e.key === "ArrowLeft" || e.key === "PageUp") showSlide(current - 1);
+      if (e.key === "Home") showSlide(0);
+      if (e.key === "End") showSlide(slides.length - 1);
+    });
+
+    window.addEventListener("resize", fitViewport);
+    fitViewport();
+    showSlide(0);
+  </script>
+</body>
+</html>
