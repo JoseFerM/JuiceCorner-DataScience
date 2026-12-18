@@ -197,7 +197,7 @@ Las definiciones siguientes son únicas para todo el proyecto (informe, scripts,
 | Escenario | Descripción | Qué cambia |
 | :--- | :--- | :--- |
 | **E1. Mezcla actual** | La política vigente en la situación actual | Nada; es la línea base de comparación |
-| **E2. Reasignación moderada** | Rebajas redistribuidas por tramo de margen de lista (regla 45 % / 60 %): sin rebaja bajo 45 %, rebaja limitada entre 45 % y 60 %, y rebaja mantenida en productos de 60 % o más | Asignación de rebajas por producto |
+| **E2. Reasignación moderada** | Rebajas redistribuidas por tramo de margen de lista (regla 45 % / 60 %): sin rebaja bajo 45 %, rebaja limitada entre 45 % y 60 %, y rebaja reducida al 50 % (factor 0,50) en productos de 60 % o más | Asignación de rebajas por producto |
 | **E3. Optimización lineal** | Política óptima por producto, que maximiza el margen total con límites de rebaja por tramo | Asignación de rebajas por producto y de cupones |
 
 En los tres escenarios se mantienen el volumen base, los precios de carta y la carta. Los resultados de E1 y E2 se presentan en la Fase 3 y los de E3 en la Fase 5.
