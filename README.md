@@ -5,7 +5,7 @@
 [![Menú Digital Interactivo](https://img.shields.io/badge/Men%C3%BA_Digital-Ilustraci%C3%B3n_Interactiva-f97316?style=flat&logo=html5&logoColor=white)](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/)
 [![1er Lugar Feria LCD](https://img.shields.io/badge/Premio-1.%C2%BA_Lugar_Feria_LCD_4to_Semestre-eab308?style=flat&logo=trophy&logoColor=white)](#6-visualizador-web-interactivo-y-sql-studio-v3)
 [![Modelización Econométrica MCO](https://img.shields.io/badge/Modelizaci%C3%B3n_MCO-Reporte_Econom%C3%A9trico_Interactivo-8b5cf6?style=flat&logo=python&logoColor=white)](https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html)
-[![ETL PowerShell](https://img.shields.io/badge/ETL-PowerShell_.NET_SqlBulkCopy-5391FE?style=flat&logo=powershell&logoColor=white)](#paso-2-carga-masiva-de-datos-transaccionales)
+[![ETL SSIS](https://img.shields.io/badge/ETL-SSIS_+_SQL_v3.0-4479A1?style=flat&logo=visualstudio&logoColor=white)](#10-guía-de-puesta-en-marcha-local)
 [![Repositorio GitHub](https://img.shields.io/badge/Repositorio-JoseFerM%2FJuiceCorner--DataScience-181717?style=flat&logo=github&logoColor=white)](https://github.com/JoseFerM/JuiceCorner-DataScience)
 [![Calidad y Gobernanza](https://img.shields.io/badge/Calidad-ISO_8000_|_DMBOK_|_ISO_25012-f59e0b?style=flat&logo=checkmarx&logoColor=white)](#11-normativas-de-gobernanza-y-calidad-aplicadas)
 
@@ -43,10 +43,10 @@ Toda la arquitectura, ingeniería de datos, modelado analítico y código ejecut
   ┌───────────────────────────────────┴────────────────────────────────────┐
   │          NIVEL 4: ARTEFACTOS TECNOLÓGICOS Y CÓDIGO OPERATIVO           │
   │   DDL: JuiceCorner_OLTP.sql, JuiceCorner_DW.sql                        │
-  │   ETL: Cargar_Datos_OLTP.ps1, Ejecutar_Carga.bat, Crear_Backup.bat     │
-  │   Visualizador: index.html (GitHub Pages y uso local)                  │
-  │   Econometría & LP: modelizacion_mco.py, reporte_modelizacion_mco.html,│
-  │                     optimizacion_lp_e3.py, propuesta_optimizacion_lp_e3│
+│   ETL: SSIS/DW_JUICE_CORNER/ y sql_dw/ (scripts v3.0)                  │
+│   Visualizador: index.html (GitHub Pages y uso local)                  │
+│   Econometría & LP: Docs/03_Modelizacion_MCO/modelizacion_mco.py,      │
+│                     Docs/04_Optimizacion/optimizacion_lp_e3.py         │
   │   Resultados: resultados_modelizacion/ (MCO, Etapa 1 y política E3 LP) │
   └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -56,7 +56,7 @@ Toda la arquitectura, ingeniería de datos, modelado analítico y código ejecut
 > 1. **Cima y Marco Metodológico:** [`Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md`](Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.md) (y [`Capitulo_I_Marco_Introductorio_Limpio.html`](Docs/00_Proyecto_Integrador/Capitulo_I_Marco_Introductorio_Limpio.html)) define la formulación académica, el árbol del problema, las hipótesis y los objetivos específicos OE1 a OE6.
 > 2. **Informe Final Consolidado Vigente (Fases 1 a 6):** [`Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD_Jurado.pdf`](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD_Jurado.pdf) (versión jurado en [`.pdf`](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD_Jurado.pdf) y [`.docx`](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD_Jurado.docx)) junto con las fuentes [`Informe_Final_Juice_Corner_BD.md`](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD.md) ([`.docx`](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD.docx) / [`.html`](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD.html)), que agrupan las evidencias y resultados de las Fases 1 a 6; [`Informe_Consolidado_Fases_1_a_4.md`](Docs/00_Proyecto_Integrador/Informe_Consolidado_Fases_1_a_4.md) se conserva como antecedente de Fases 1–4.
 > 3. **Avance y Bases por Materia:** [`Docs/AVANCE_POR_MATERIAS.md`](Docs/AVANCE_POR_MATERIAS.md) centraliza el estado de avance y fundamentos teóricos por asignatura (Ingeniería de Datos, Estadística, Modelización MCO, Optimización y Finanzas/Marketing).
-> 4. **Base Financiera Etapa 1 (Base Oficial Única):** [`base_oficial/`](base_oficial/README.md) centraliza los datos auditados y modificados (45 insumos, 20 recetas con merma/empaque, COGS oficial, $S_0$, parámetros LP y respaldos de auditoría), sincronizados mediante [`construir_base_oficial.py`](construir_base_oficial.py). Se complementa con [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md) y [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx).
+> 4. **Base Financiera Etapa 1 (Base Oficial Única):** [`base_oficial/`](base_oficial/README.md) centraliza los datos auditados y modificados (45 insumos, 20 recetas con merma/empaque, COGS oficial, $S_0$, parámetros LP y respaldos de auditoría), sincronizados mediante [`construir_base_oficial.py`](Docs/DW/construir_base_oficial.py). Se complementa con [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md) y [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx).
 > 5. **Horizonte de Análisis:** el período base $S_0$ va del **11/01/2026 08:00 al 21/06/2026 07:59** (161 períodos de 24 h que abarcan **162 fechas**; los análisis descriptivos diarios usan **160 días completos** y el panel MCO conserva las 162 fechas), y las metas se proyectan a un período **$S_1$ de la misma duración (162 días)**. Desde diciembre de 2026 (v3.0), el Data Warehouse incorpora los costos auditados, cupones, parámetros y escenarios como **fuente única** para R, Python y Power BI mediante sus vistas.
 
 ---
@@ -142,7 +142,7 @@ Numeración según el documento oficial del Proyecto Integrador.
 - **Fórmula de Monto Neto Auditada y Prorrateo con Ajuste de Resto:**
   $$\text{monto\_neto} = \text{subtotal} - \text{descuento\_cupon\_prorr} + \text{costo\_envio\_prorr} + \text{impuesto\_prorr}$$
   Cada importe de cabecera se redondea a 2 decimales por peso de línea y la última línea de cada pedido recibe el resto, logrando cuadre al centavo (cupones `26.467.393,50 BDT`, `total_amount = 1.147.618.023,60 BDT`, 0 descuadres).
-- **Pipeline ETL Masivo (OLTP) y Paquete SSIS (DW):** Carga inicial al OLTP vía PowerShell (`Cargar_Datos_OLTP.ps1` y `Ejecutar_Carga.bat`) basada en .NET `SqlBulkCopy`; carga del DW mediante el proyecto SSIS [`SSIS/DW_JUICE_CORNER/`](SSIS/) (`DW_JUICE_CORNER.dtsx`, 14 tareas T0–T14 documentadas en [`SSIS_JuiceCorner_DW_consultas.sql`](SSIS/SSIS_JuiceCorner_DW_consultas.sql)) y scripts SQL v3.0 en [`sql_dw/`](sql_dw/README.md) (`Completar_DW_Fases_3_a_6.sql`, `Vistas_DW_Fases_3_a_6.sql`, `Controles_DW.sql`, `Validacion_Costos_DW.sql`).
+- **Pipeline ETL (SSIS + SQL v3.0):** La carga del DW se realiza mediante el proyecto SSIS [`SSIS/DW_JUICE_CORNER/`](SSIS/) (`DW_JUICE_CORNER.dtsx`, 14 tareas T0–T14 documentadas en [`SSIS_JuiceCorner_DW_consultas.sql`](SSIS/SSIS_JuiceCorner_DW_consultas.sql)) sobre `JuiceCorner_OLTP` y `JuiceCorner_DW` restaurados en la misma instancia, y scripts SQL v3.0 en [`sql_dw/`](sql_dw/README.md) (`Completar_DW_Fases_3_a_6.sql`, `Vistas_DW_Fases_3_a_6.sql`, `Controles_DW.sql`, `Validacion_Costos_DW.sql`).
 - **Vistas de Lectura por Fase (7):** `v_kpi_s0`, `v_producto_s0`, `v_panel_diario` (19.200 filas, 160 días completos), `v_pedido`, `v_cupones_cumplimiento`, `v_cliente_segmento` y `v_escenarios`.
 - **Validación (03/12/2026):** 0 pedidos descuadrados, 0 claves huérfanas, COGS `524.455.543,10 BDT`, margen bruto post-cupón `538.085.603,40 BDT` (`50,64 %` de ventas netas).
 
@@ -153,15 +153,15 @@ Numeración según el documento oficial del Proyecto Integrador.
 - **Entregables en R:** [`Fase3_Analisis_Estadistico_JuiceCorner.Rmd`](Docs/02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.Rmd) (ya conectado a `JuiceCorner_DW` vía ODBC) y reporte compilado [`Fase3_Analisis_Estadistico_JuiceCorner.html`](Docs/02_Estadistica/Fase3_Analisis_Estadistico_JuiceCorner.html).
 
 ### Fase 4: Modelización Econométrica MCO (Actualizada a DW v3.0)
-- **Versión DW v3.0 ([`modelizacion_mco.py`](modelizacion_mco.py)):** Lee `v_panel_diario`, `v_producto_s0`, `DIM_PRODUCTO` y `PARAM_FINANCIEROS` desde `JuiceCorner_DW` (con respaldo `--csv`), verifica identificación de precio/descuento dentro de cada producto (variación nula: la elasticidad-precio no es identificable con estos datos), estima modelos descriptivos con efectos fijos de producto y errores agrupados CR1 en 20 clústeres (`19.200` observaciones, `160` días completos; Modelo A $R^2 = 0,519$, Modelo B $R^2 = 0,008$), simula E1 y E2 con la regla oficial por tramo (`EXCLUIR_PROMO`: 0 %, `LIMITAR_PROMO`: 25 %, `PROMOVER`: 50 %; cupones al 20 % → descuento `2,60 %`, margen `52,84 %` s/ VN, umbrales `4,46 %` VN / `8,43 %` margen) y escribe E2 en `dbo.FACT_ESCENARIO`.
-- **Referencia histórica (panel `19.440` obs sin efectos fijos):** Documentada en [`ejecucion_matricial_y_statsmodels.py`](ejecucion_matricial_y_statsmodels.py), [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) e [`index.html`](index.html) ($\beta_1 = -0,0792$, $\delta_1 = +0,2009$, E2 `2,02 %` / `+55,80M BDT` / `9,40 %`).
+- **Versión DW v3.0 ([`modelizacion_mco.py`](Docs/03_Modelizacion_MCO/modelizacion_mco.py)):** Lee `v_panel_diario`, `v_producto_s0`, `DIM_PRODUCTO` y `PARAM_FINANCIEROS` desde `JuiceCorner_DW` (con respaldo `--csv`), verifica identificación de precio/descuento dentro de cada producto (variación nula: la elasticidad-precio no es identificable con estos datos), estima modelos descriptivos con efectos fijos de producto y errores agrupados CR1 en 20 clústeres (`19.200` observaciones, `160` días completos; Modelo A $R^2 = 0,519$, Modelo B $R^2 = 0,008$), simula E1 y E2 con la regla oficial por tramo (`EXCLUIR_PROMO`: 0 %, `LIMITAR_PROMO`: 25 %, `PROMOVER`: 50 %; cupones al 20 % → descuento `2,60 %`, margen `52,84 %` s/ VN, umbrales `4,46 %` VN / `8,43 %` margen) y escribe E2 en `dbo.FACT_ESCENARIO`.
+- **Referencia histórica (panel `19.440` obs sin efectos fijos):** Documentada en [`ejecucion_matricial_y_statsmodels.py`](Docs/03_Modelizacion_MCO/ejecucion_matricial_y_statsmodels.py), [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) e [`index.html`](index.html) ($\beta_1 = -0,0792$, $\delta_1 = +0,2009$, E2 `2,02 %` / `+55,80M BDT` / `9,40 %`).
 
 ### Etapa 1: Base Financiera al Detalle (OE1 / OE6 - Completada)
 - **Auditoría de insumos:** 20/20 insumos originales coinciden con las OC; 18 validados y 2 berries corregidos (Strawberries 350 BDT/kg; Blueberries 950 BDT/kg como pulpa B2B). Catálogo de 45 insumos con fuente y nivel de evidencia A/B/C.
 - **COGS oficial:** 20 recetas cerradas con 12 % de merma fresca y empaque 7/12 BDT; COGS real **524.455.543 BDT**; margen bruto pre-cupón **51,84 %** y post-cupón **49,41 %** del subtotal neto (**50,64 %** de ventas netas).
 - **Estado de resultados $S_0$:** ventas netas **1.062.541.147 BDT**; OPEX 26 % (16 + 2 + 2 + 6); EBIT **261.824.905 BDT** (24,64 % de ventas netas); punto de equilibrio **545.523.532 BDT / 2.564.697 unidades**.
 - **Meta $S_1$:** descuentos ≤5,00 %; margen bruto post-cupón ≥51,75 % s/ ventas netas; caída de volumen < umbral de equilibrio; 0 productos <45 % en promoción. El EBIT se reporta (26,76 % en E3), no se fija como meta independiente.
-- **Scripts y Entregables:** [`auditar_insumos_etapa1.py`](auditar_insumos_etapa1.py), [`generar_costos_bangladesh.py`](generar_costos_bangladesh.py), [`calcular_estado_resultados.py`](calcular_estado_resultados.py), [`actualizar_excel_finanzas.py`](actualizar_excel_finanzas.py), [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) (hojas `products`, `ingredients`, `Estado_Resultados`, `Supuestos`), [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md), [`ETAPA1_PASO1_AUDITORIA_INSUMOS.md`](Docs/05_Finanzas_y_Marketing/ETAPA1_PASO1_AUDITORIA_INSUMOS.md) y tablas en [`resultados_modelizacion/`](resultados_modelizacion/).
+- **Scripts y Entregables:** [`auditar_insumos_etapa1.py`](Docs/05_Finanzas_y_Marketing/auditar_insumos_etapa1.py), [`generar_costos_bangladesh.py`](Docs/DW/generar_costos_bangladesh.py), [`calcular_estado_resultados.py`](Docs/05_Finanzas_y_Marketing/calcular_estado_resultados.py), [`actualizar_excel_finanzas.py`](Docs/05_Finanzas_y_Marketing/actualizar_excel_finanzas.py), [`JUICE_FIN_NOV2026.xlsx`](Docs/05_Finanzas_y_Marketing/JUICE_FIN_NOV2026.xlsx) (hojas `products`, `ingredients`, `Estado_Resultados`, `Supuestos`), [`BASES_Y_AVANCE_FINANZAS_MARKETING.md`](Docs/05_Finanzas_y_Marketing/BASES_Y_AVANCE_FINANZAS_MARKETING.md), [`ETAPA1_PASO1_AUDITORIA_INSUMOS.md`](Docs/05_Finanzas_y_Marketing/ETAPA1_PASO1_AUDITORIA_INSUMOS.md) y tablas en [`resultados_modelizacion/`](resultados_modelizacion/).
 
 ---
 
@@ -174,7 +174,7 @@ Numeración según el documento oficial del Proyecto Integrador.
 - **Transición a Descuentos Estacionales:** Supresión de descuentos de línea estáticos en productos de bajo margen.
 
 ### B. Dimensión Financiera y Programación Lineal (Fase 5 — OE5 / OE6 — Resuelta)
-- **Modelo de Optimización Lineal LP (21 variables — HiGHS):** Formulado a volumen constante como caso base y resuelto sobre `base_oficial/` en [`optimizacion_lp_e3.py`](optimizacion_lp_e3.py) (`scipy.optimize.linprog(..., method="highs")`) con restricción directa del piso oficial ($Z \ge 0{,}5175 \cdot \text{Ventas Netas}$, cumplida con 11,17M BDT de holgura) manteniendo precios de lista y carta comercial; el riesgo de caída de volumen se acota contra los umbrales de equilibrio de E3 (**4,29 %** en ventas netas y **8,12 %** en margen total, medibles en piloto con grupo de control).
+- **Modelo de Optimización Lineal LP (21 variables — HiGHS):** Formulado a volumen constante como caso base y resuelto sobre `base_oficial/` en [`optimizacion_lp_e3.py`](Docs/04_Optimizacion/optimizacion_lp_e3.py) (`scipy.optimize.linprog(..., method="highs")`) con restricción directa del piso oficial ($Z \ge 0{,}5175 \cdot \text{Ventas Netas}$, cumplida con 11,17M BDT de holgura) manteniendo precios de lista y carta comercial; el riesgo de caída de volumen se acota contra los umbrales de equilibrio de E3 (**4,29 %** en ventas netas y **8,12 %** en margen total, medibles en piloto con grupo de control).
 - **Resultados E3 verificados:** reduce el costo total de descuentos de **7,24 % a 2,77 %** (`31,27M BDT`), eleva el margen bruto post-cupón a **52,76 %** s/ ventas netas (**51,96 %** s/ subtotal como referencia; `585,66M BDT`, **`+47,57M`** vs $S_0$), reporta un EBIT de **26,76 %** (`297,03M BDT`, **`+35,20M`**) y lleva la alineación descuento–margen a **$r = +0,8958$** ($p < 0,0001$).
 - **Análisis de sensibilidad (`PROMOVER`, rango seguro 4,00 %–11,18 %):** en [`sensibilidad_promover_e3.csv`](resultados_modelizacion/sensibilidad_promover_e3.csv), la rebaja de los 7 productos `PROMOVER` puede subir de **4,00 %** (máximo margen) hasta **11,18 %** cumpliendo todas las metas (en `11,18 %`, el descuento total queda en `4,93 %`, el margen alcanza exactamente `51,75 %` s/ VN y las ventas netas suben a `1.086,96M BDT`).
 - **Documentación y Reporte:** [`BASES_Y_AVANCE_OPTIMIZACION.md`](Docs/04_Optimizacion/BASES_Y_AVANCE_OPTIMIZACION.md), [`propuesta_optimizacion_lp_e3.html`](propuesta_optimizacion_lp_e3.html), [`politica_descuentos_e3.csv`](resultados_modelizacion/politica_descuentos_e3.csv), [`estado_resultados_e3.csv`](resultados_modelizacion/estado_resultados_e3.csv) y [`sensibilidad_promover_e3.csv`](resultados_modelizacion/sensibilidad_promover_e3.csv).
@@ -207,16 +207,18 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
 - **Diccionario de Tablas Completo (28 Tablas):** Especificación campo a campo de las 19 tablas del OLTP y las 9 tablas del Data Warehouse.
 - **Laboratorio y Gráficos SQL:** Consultas analíticas predefinidas para validar ventas por mes, ranking de productos y cuadres contables.
 - **Cadenas de Conexión:** Snippets listos para conectar Excel, Power BI, Python (pyodbc, SQLAlchemy) y Node.js.
-- **Acceso Local:** Ejecutable haciendo doble clic en [`index.html`](index.html), o mediante la opción `[7]` del menú [`ejecutar_sql.bat`](ejecutar_sql.bat).
+- **Acceso Local:** Abrir directamente [`index.html`](index.html) en el navegador (sin servidor adicional) o publicarlo en GitHub Pages.
 - **Despliegue en la Nube (GitHub Pages):**
   * **Visualizador Web Principal (Menú Lateral Vertical):** [https://joseferm.github.io/JuiceCorner-DataScience/](https://joseferm.github.io/JuiceCorner-DataScience/)
   * **Reporte Autónomo de Modelización MCO:** [https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html](https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html)
   * **Propuesta y Resultados Optimización LP (E3):** [https://joseferm.github.io/JuiceCorner-DataScience/propuesta_optimizacion_lp_e3.html](https://joseferm.github.io/JuiceCorner-DataScience/propuesta_optimizacion_lp_e3.html)
   * **Explicación y Comparativa Financiera (S0 Auditado):** [https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html](https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html)
   * **Menú Digital Interactivo (Ilustración de Carta — 1.º Lugar Feria LCD 4.º Semestre):** [Ver en línea (GitHub Pages)](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/) · [Versión local (`menu_digital_juice_corner/index.html`)](menu_digital_juice_corner/index.html) · [Descargar paquete portable (`menu_digital_juice_corner.zip`)](menu_digital_juice_corner.zip)
+  * **Banner de la Feria (120×80 cm):** [Ver imagen (`.png`)](Docs/00_Proyecto_Integrador/Banner_Juice_Corner_120x80cm.png) · [Descargar arte de impresión (`.pdf`)](Docs/00_Proyecto_Integrador/Banner_Juice_Corner_120x80cm.pdf)
+  * **Guía Power BI — Tablero de KPI (Fase 6):** [`Docs/00_Proyecto_Integrador/Guia_Power_BI_Tablero_KPI_Fase6.docx`](Docs/00_Proyecto_Integrador/Guia_Power_BI_Tablero_KPI_Fase6.docx)
 
 > [!TIP]
-> **Reconocimiento en Feria Académica:** El **Menú Digital Interactivo** ([ver online](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/) | [descargar `.zip`](menu_digital_juice_corner.zip)) ilustra visualmente la carta de los 20 productos de Juice Corner BD junto con su propuesta comercial y acompañó la defensa con la que el proyecto obtuvo el **1.º lugar en la Feria de Ciencia de Datos (LCD — 4.º Semestre)**.
+> **Reconocimiento en Feria Académica:** El **Menú Digital Interactivo** ([ver online](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/) | [descargar `.zip`](menu_digital_juice_corner.zip)) y el **Banner de la Feria 120×80 cm** ([`.png`](Docs/00_Proyecto_Integrador/Banner_Juice_Corner_120x80cm.png) | [`.pdf`](Docs/00_Proyecto_Integrador/Banner_Juice_Corner_120x80cm.pdf)) ilustraron la propuesta comercial de Juice Corner BD durante la defensa con la que el proyecto obtuvo el **1.º lugar en la Feria de Ciencia de Datos (LCD — 4.º Semestre)**.
 
 ---
 
@@ -226,7 +228,7 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
 flowchart TD
     subgraph S1["1. Fuentes de Datos (Raw / Kaggle)"]
         CSV["Archivos CSV Transaccionales<br/>(37 entidades, >1.2 GB)"]
-        PY["download_kaggle_dataset.py<br/>(kagglehub API)"]
+        PY["Docs/DW/download_kaggle_dataset.py<br/>(kagglehub API)"]
     end
 
     subgraph S2["2. Motor Transaccional (JuiceCorner_OLTP)"]
@@ -234,9 +236,9 @@ flowchart TD
         OLTP_CORE["19 Tablas Relacionales (3FN)<br/>• orders, order_items, payments<br/>• deliveries, delivery_tracking<br/>• products, categories, stock<br/>• customers, dining_tables"]
     end
 
-    subgraph S3["3. Pipeline ETL Automatizado"]
-        BULK["Cargar_Datos_OLTP.ps1<br/>(.NET SqlBulkCopy Streaming)"]
-        BAT["Ejecutar_Carga.bat / Crear_Backup.bat"]
+    subgraph S3["3. Carga Transaccional y Respaldos"]
+        BAK["Respaldos .bak / Docs/DW/<br/>(OLTP y DW)"]
+        DDL["JuiceCorner_OLTP.sql / JuiceCorner_DW.sql"]
     end
 
     subgraph S4["4. Data Warehouse Dimensional (JuiceCorner_DW)"]
@@ -275,8 +277,8 @@ flowchart TD
     end
 
     CSV --> PY
-    CSV --> BULK
-    BULK --> OLTP_CORE
+    BAK --> OLTP_CORE
+    DDL --> OLTP_CORE
     AUDIT_SCH["Esquema auditado<br/>(costos Etapa 1)"] --> SSIS["Paquete SSIS (DW_JUICE_CORNER.dtsx)"]
     OLTP_CORE --> SSIS
     SSIS --> S4
@@ -292,7 +294,7 @@ flowchart TD
 
 ## 8. Fase Econométrica: Modelización MCO, Identificación y Simulación de Escenarios
 
-Como parte de **Modelización Empresarial I (4to Semestre LCD)**, se construyó en [`modelizacion_mco.py`](modelizacion_mco.py) un modelo econométrico log-lineal estimado por **Mínimos Cuadrados Ordinarios (MCO)** directamente desde las vistas de `JuiceCorner_DW` (`v_panel_diario`, `v_producto_s0`), con **efectos fijos por producto** y errores estándar agrupados por producto (**CR1**, 20 clústeres).
+Como parte de **Modelización Empresarial I (4to Semestre LCD)**, se construyó en [`modelizacion_mco.py`](Docs/03_Modelizacion_MCO/modelizacion_mco.py) un modelo econométrico log-lineal estimado por **Mínimos Cuadrados Ordinarios (MCO)** directamente desde las vistas de `JuiceCorner_DW` (`v_panel_diario`, `v_producto_s0`), con **efectos fijos por producto** y errores estándar agrupados por producto (**CR1**, 20 clústeres).
 
 ### Ecuación Econométrica Log-Lineal (DW v3.0 — Efectos Fijos de Producto)
 $$\ln(Q_{it}) = \alpha_i + \delta \text{Delivery}_{it} + \gamma_2 \text{Gulshan}_{it} + \gamma_3 \text{Banani}_{it} + \beta_3 \text{Cupón}_{it} + \theta \text{FinDeSemana}_t + u_{it}$$
@@ -314,10 +316,10 @@ Donde:
 - **Efecto Negativo de Cupones ($\beta_3 = -0,0094$, $p = 0,0014$ en Modelo A; $-0,0078$, $p = 0,0003$ en Modelo B):** Mayor intensidad de cupón se asocia a menor volumen por celda y por pedido, consistente con canibalización sin expansión de demanda.
 - **Homogeneidad Territorial ($\gamma_{\text{suc2}} = -0,0026, p = 0,082$; $\gamma_{\text{suc3}} = -0,0028, p = 0,041$):** Efectos económicamente despreciables ($< 0,3\%$), sin justificación para discriminar precios por sucursal.
 - **Fin de semana ($\theta = +0,0031$, $p = 0,025$):** Efecto marginal muy pequeño ($+0,3\%$).
-- **Diagnósticos (`mco_diagnosticos.json`):** Jarque-Bera $= 103,32$ ($p < 0,001$; asimetría leve $-0,172$, curtosis en exceso $0,105$, inferencia asintótica válida con $n = 19.200$); dependencia intraclúster tratada con errores agrupados **CR1**. *(La formulación pooled histórica de `19.440` observaciones sin efectos fijos —$\beta_1 = -0,0792$, $R^2 = 0,369$, Breusch-Pagan $p = 0,014$, VIF $= 2,73$— se conserva solo como referencia en [`ejecucion_matricial_y_statsmodels.py`](ejecucion_matricial_y_statsmodels.py)).*
+- **Diagnósticos (`mco_diagnosticos.json`):** Jarque-Bera $= 103,32$ ($p < 0,001$; asimetría leve $-0,172$, curtosis en exceso $0,105$, inferencia asintótica válida con $n = 19.200$); dependencia intraclúster tratada con errores agrupados **CR1**. *(La formulación pooled histórica de `19.440` observaciones sin efectos fijos —$\beta_1 = -0,0792$, $R^2 = 0,369$, Breusch-Pagan $p = 0,014$, VIF $= 2,73$— se conserva solo como referencia en [`ejecucion_matricial_y_statsmodels.py`](Docs/03_Modelizacion_MCO/ejecucion_matricial_y_statsmodels.py)).*
 
 ### Simulación de Escenarios y Umbrales de Tolerancia (COGS Auditado Etapa 1)
-> **Nota de integración:** [`modelizacion_mco.py`](modelizacion_mco.py) y [`optimizacion_lp_e3.py`](optimizacion_lp_e3.py) consumen el COGS unitario oficial de Etapa 1 ([`productos_oficiales_s0.csv`](resultados_modelizacion/productos_oficiales_s0.csv): ingredientes + 12 % de merma en frescos + empaque).
+> **Nota de integración:** [`modelizacion_mco.py`](Docs/03_Modelizacion_MCO/modelizacion_mco.py) y [`optimizacion_lp_e3.py`](Docs/04_Optimizacion/optimizacion_lp_e3.py) consumen el COGS unitario oficial de Etapa 1 ([`productos_oficiales_s0.csv`](resultados_modelizacion/productos_oficiales_s0.csv): ingredientes + 12 % de merma en frescos + empaque).
 
 | Escenario | Costo Descuentos (s/ subtotal) | Margen Post-Cupón (% s/ VN) | Total Descuentos (BDT) | Margen Semestral (BDT) | Ahorro vs E1 (BDT) | Umbral VN / Margen |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -329,7 +331,7 @@ Donde:
 > **Umbrales de Equilibrio y Rango Seguro de Piloto (4,00 %–11,18 %):** Al no ser identificable la elasticidad-precio con los datos históricos, la viabilidad de cada escenario frente a caídas de volumen se evalúa mediante sus umbrales exactos ([`umbrales_volumen_e1_e2_e3.csv`](resultados_modelizacion/umbrales_volumen_e1_e2_e3.csv)): en **E2**, el criterio más estricto es **4,46 %** para ventas netas (**8,43 %** para margen); en **E3**, **4,29 %** para ventas netas (**8,12 %** para margen). Además, [`sensibilidad_promover_e3.csv`](resultados_modelizacion/sensibilidad_promover_e3.csv) demuestra que el descuento de los 7 productos `PROMOVER` puede variar dentro del rango seguro **4,00 % a 11,18 %** cumpliendo todas las metas $S_1$.
 
 ### Artefactos de la Fase de Modelización
-- Script ejecutable en Python: [`modelizacion_mco.py`](modelizacion_mco.py)
+- Script ejecutable en Python: [`modelizacion_mco.py`](Docs/03_Modelizacion_MCO/modelizacion_mco.py)
 - Reporte ejecutivo interactivo HTML: [`reporte_modelizacion_mco.html`](reporte_modelizacion_mco.html) (disponible en línea en [GitHub Pages](https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html))
 - Datos panel y matrices de regresión: [`resultados_modelizacion/`](resultados_modelizacion/)
 
@@ -350,13 +352,13 @@ JuiceCorner-DataScience/
 │   └── auditoria/                                    # Trazabilidad y chequeos de órdenes de compra (OC)
 ├── Docs/                                             # Documentación organizada por materias principales
 │   ├── AVANCE_POR_MATERIAS.md                        # Índice maestro: bases teóricas y avance por asignatura
-│   ├── 00_Proyecto_Integrador/                       # Capítulo I, Informe Final (Fases 1–6) y presentaciones
+│   ├── 00_Proyecto_Integrador/                       # Capítulo I, Informe Final Jurado (.pdf/.docx), Banner 120×80, Guía Power BI y presentaciones
 │   ├── 01_Ingenieria_Datos_DW/                       # Justificación OLTP 3FN, Decálogo DW v3.0 e Informe de cambios
 │   ├── 02_Estadistica/                               # Inferencia en R (Rmd conectado al DW), ANOVA, Kruskal-Wallis, Pearson r
-│   ├── 03_Modelizacion_MCO/                          # Guía matricial MCO, Documentos A/B, bases y avance
-│   ├── 04_Optimizacion/                              # Bases y modelo LP simplificado resuelto (E3 — HiGHS)
-│   ├── 05_Finanzas_y_Marketing/                      # Modelo financiero Excel (Etapa 1), auditoría de insumos, costos y cupones
-│   ├── DW/                                           # Paquete de carga real OLTP (ZIP) y respaldos .bak (ignorados en Git)
+│   ├── 03_Modelizacion_MCO/                          # modelizacion_mco.py, ejecucion_matricial_y_statsmodels.py, guía matricial y Documentos A/B
+│   ├── 04_Optimizacion/                              # optimizacion_lp_e3.py, bases y modelo LP simplificado (E3 — HiGHS)
+│   ├── 05_Finanzas_y_Marketing/                      # Etapa 1: auditoría, costos, estado de resultados, Excel y scripts
+│   ├── DW/                                           # construir_base_oficial.py, download_kaggle_dataset.py, generar_costos_bangladesh.py y respaldos .bak (ignorados en Git)
 │   ├── meth/                                         # Guías metodológicas y scripts de compilación HTML/DOCX
 │   ├── RESULTADOS_CONSOLIDADOS_LOCAL.md              # Consolidado de resultados por área (también .html)
 │   ├── img/                                          # Figuras técnicas de soporte (figuras 1 a 7)
@@ -366,22 +368,9 @@ JuiceCorner-DataScience/
 ├── SSIS/                                             # Proyecto Visual Studio SSIS (DW_JUICE_CORNER.dtsx + consultas T0–T14)
 ├── sql_dw/                                           # Scripts v3.0 del DW: costos, vistas por fase y controles de cuadre
 ├── .gitignore                                        # Exclusión de CSVs masivos, Docs/DW/, SSIS bin/obj, node_modules y temporales
-├── Cargar_Datos_OLTP.ps1                             # Pipeline ETL automatizado (.NET SqlBulkCopy streaming)
-├── download_kaggle_dataset.py                        # Descarga oficial del dataset vía API kagglehub
-├── Ejecutar_Carga.bat                                # Lanzador batch para la carga masiva ETL
-├── Crear_Backup.bat                                  # Generador y validador de copia de seguridad .BAK
-├── ejecutar_sql.bat                                  # Menú interactivo CLI para inicialización y pruebas
 ├── index.html                                        # Visualizador interactivo web (GitHub Pages y uso local)
-├── auditar_insumos_etapa1.py                         # Etapa 1 Paso 1: auditoría de insumos vs OC y mercado Dhaka
-├── generar_costos_bangladesh.py                      # Etapa 1 Paso 2: costeo oficial (merma 12 % + empaque)
-├── calcular_estado_resultados.py                     # Etapa 1 Paso 3: estado de resultados S0 y metas S1
-├── construir_base_oficial.py                         # Constructor, validador y tabla LP para base_oficial/
-├── actualizar_excel_finanzas.py                      # Etapa 1: actualización automatizada de JUICE_FIN_NOV2026.xlsx
-├── modelizacion_mco.py                               # MCO descriptivo (efectos fijos, errores agrupados) + E1/E2 desde el DW
-├── ejecucion_matricial_y_statsmodels.py              # Verificación matricial MCO y contraste con statsmodels
 ├── guia_estudio_matricial_mco.html                   # Guía interactiva del enfoque matricial MCO
 ├── reporte_modelizacion_mco.html                     # Reporte ejecutivo y analítico de la modelización MCO
-├── optimizacion_lp_e3.py                             # Solver LP simplificado (21 variables — HiGHS) para Escenario E3
 ├── propuesta_optimizacion_lp_e3.html                 # Reporte interactivo de política óptima E3 y comparativa P&L
 ├── resultados_modelizacion/                          # Salidas MCO (DW v3.0), Etapa 1, umbrales E1–E3 y política/sensibilidad E3 LP
 ├── JuiceCorner_DW.sql                                # DDL del Data Warehouse dimensional (Modelo Estrella)
@@ -395,36 +384,23 @@ JuiceCorner-DataScience/
 
 ### Requisitos Previos
 - Microsoft SQL Server 2014 o superior (LocalDB `(localdb)\MSSQLLocalDB`, SQLEXPRESS o instancia completa). En SQL Server 2014 no existe `CREATE OR ALTER`: las vistas se crean con `DROP` + `CREATE`.
-- Utilidad de línea de comandos `sqlcmd`.
-- PowerShell 5.1 o superior.
+- Utilidad de línea de comandos `sqlcmd` (o SQL Server Management Studio).
+- Visual Studio con la extensión *SQL Server Integration Services Projects* para ejecutar el paquete SSIS.
 
-### Paso 1: Inicialización con el Menú Interactivo
-Ejecuta el archivo [`ejecutar_sql.bat`](ejecutar_sql.bat):
+### Paso 1: Inicialización de las Bases de Datos
+Crear el OLTP y el DW a partir de los DDL (o restaurar los respaldos `.bak` de `Docs/DW/`):
 ```cmd
-.\ejecutar_sql.bat
-```
-El menú automatiza:
-- Arranque del servicio LocalDB.
-- Creación de la base de datos transaccional `JuiceCorner_OLTP`.
-- Creación del Data Warehouse dimensional `JuiceCorner_DW`.
-- Comprobación del estado de las 28 tablas.
-- Apertura del Visualizador Web Interactivo (Opción 7).
-
-### Paso 2: Carga Masiva de Datos Transaccionales
-Para cargar el dataset a SQL Server:
-```cmd
-.\Ejecutar_Carga.bat
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -i JuiceCorner_OLTP.sql
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -i JuiceCorner_DW.sql
 ```
 
-### Paso 3: Carga y Validación del Data Warehouse (v3.0)
-1. Ejecutar el paquete SSIS [`SSIS/DW_JUICE_CORNER/`](SSIS/) (o, en su defecto, [`sql_dw/Completar_DW_Fases_3_a_6.sql`](sql_dw/Completar_DW_Fases_3_a_6.sql) y [`sql_dw/Vistas_DW_Fases_3_a_6.sql`](sql_dw/Vistas_DW_Fases_3_a_6.sql) sobre `JuiceCorner_DW`; también están disponibles los respaldos `.bak` en `Docs/DW/`).
-2. Validar con [`sql_dw/Controles_DW.sql`](sql_dw/Controles_DW.sql) y [`sql_dw/Validacion_Costos_DW.sql`](sql_dw/Validacion_Costos_DW.sql): debe dar 0 pedidos descuadrados, cupones `26.467.393,50 BDT` y COGS `524.455.543,10 BDT`.
+### Paso 2: Carga y Validación del Data Warehouse (v3.0)
+1. Restaurar `JuiceCorner_OLTP` y `JuiceCorner_DW` en la misma instancia (respaldos `.bak` en `Docs/DW/`, ignorados en Git).
+2. Ejecutar el paquete SSIS [`SSIS/DW_JUICE_CORNER/`](SSIS/README.md) (`DW_JUICE_CORNER.dtsx`, tareas T0–T14). Alternativamente, aplicar [`sql_dw/Completar_DW_Fases_3_a_6.sql`](sql_dw/Completar_DW_Fases_3_a_6.sql) y [`sql_dw/Vistas_DW_Fases_3_a_6.sql`](sql_dw/Vistas_DW_Fases_3_a_6.sql) sobre `JuiceCorner_DW`.
+3. Validar con [`sql_dw/Controles_DW.sql`](sql_dw/Controles_DW.sql) y [`sql_dw/Validacion_Costos_DW.sql`](sql_dw/Validacion_Costos_DW.sql): debe dar 0 pedidos descuadrados, cupones `26.467.393,50 BDT` y COGS `524.455.543,10 BDT`.
 
-### Paso 4: Generación de Copia de Seguridad (.BAK)
-Para crear un respaldo completo y validado de la base transaccional:
-```cmd
-.\Crear_Backup.bat
-```
+### Paso 3: Copia de Seguridad (.BAK)
+Generar el respaldo desde SQL Server Management Studio o con `BACKUP DATABASE ... WITH CHECKSUM`; los respaldos de referencia se conservan en `Docs/DW/`.
 
 ---
 
