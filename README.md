@@ -3,11 +3,34 @@
 
 [![Visualizador Web Interactivo](https://img.shields.io/badge/Visualizador_Web-SQL_&_BI_Analytics_Studio-10b981?style=flat&logo=githubpages&logoColor=white)](https://joseferm.github.io/JuiceCorner-DataScience/)
 [![Menú Digital Interactivo](https://img.shields.io/badge/Men%C3%BA_Digital-Ilustraci%C3%B3n_Interactiva-f97316?style=flat&logo=html5&logoColor=white)](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/)
-[![1er Lugar Feria LCD](https://img.shields.io/badge/Premio-1.%C2%BA_Lugar_Feria_LCD_4to_Semestre-eab308?style=flat&logo=trophy&logoColor=white)](#6-visualizador-web-interactivo-y-sql-studio-v3)
+[![1er Lugar Feria LCD 2026](https://img.shields.io/badge/🏆_Ganadores-1.%C2%BA_Lugar_Feria_LCD_Gesti%C3%B3n_2026_(4.%C2%BA_Semestre)-eab308?style=for-the-badge)](#logro-academico-ganadores-feria-gestion-2026-lcd)
+[![Presentación Final v11](https://img.shields.io/badge/Presentaci%C3%B3n_Final-17_L%C3%A1minas_(PDF)-ef4444?style=flat&logo=adobeacrobatreader&logoColor=white)](Docs/00_Proyecto_Integrador/Juice_Corner_BD_Presentacion_Final_v11.pdf)
 [![Modelización Econométrica MCO](https://img.shields.io/badge/Modelizaci%C3%B3n_MCO-Reporte_Econom%C3%A9trico_Interactivo-8b5cf6?style=flat&logo=python&logoColor=white)](https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html)
 [![ETL SSIS](https://img.shields.io/badge/ETL-SSIS_+_SQL_v3.0-4479A1?style=flat&logo=visualstudio&logoColor=white)](#10-guía-de-puesta-en-marcha-local)
 [![Repositorio GitHub](https://img.shields.io/badge/Repositorio-JoseFerM%2FJuiceCorner--DataScience-181717?style=flat&logo=github&logoColor=white)](https://github.com/JoseFerM/JuiceCorner-DataScience)
 [![Calidad y Gobernanza](https://img.shields.io/badge/Calidad-ISO_8000_|_DMBOK_|_ISO_25012-f59e0b?style=flat&logo=checkmarx&logoColor=white)](#11-normativas-de-gobernanza-y-calidad-aplicadas)
+
+---
+
+<a id="logro-academico-ganadores-feria-gestion-2026-lcd"></a>
+## 🏆 Logro Académico — Ganadores 1.º Lugar | Feria Gestión 2026 (LCD · 4.º Semestre)
+
+> [!TIP]
+> **Proyecto Ganador del 1.º Lugar en la Feria Académica Gestión 2026 — Licenciatura en Ciencia de Datos (LCD, 4.º Semestre).**
+> El jurado evaluó la integración completa de ingeniería de datos (Data Warehouse Kimball v3.0 sobre 1.000.000 de órdenes), inferencia estadística, modelización econométrica (MCO), programación lineal (HiGHS), tablero ejecutivo de KPIs y la experiencia comercial interactiva del menú digital.
+
+<p align="center">
+  <img src="Docs/00_Proyecto_Integrador/Banner_Juice_Corner_120x80cm.png" alt="Banner Oficial de la Feria Gestión 2026 — Juice Corner BD (1.º Lugar LCD 4.º Semestre)" width="760"/>
+</p>
+
+| Entregable Destacado de la Defensa | Acceso Directo |
+| :--- | :--- |
+| **Informe Final (Versión Jurado)** | [Leer en PDF](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD_Jurado.pdf) · [Descargar DOCX](Docs/00_Proyecto_Integrador/Informe_Final_Juice_Corner_BD_Jurado.docx) |
+| **Presentación Final de Defensa (v11 — 17 láminas)** | [Ver / Descargar PDF](Docs/00_Proyecto_Integrador/Juice_Corner_BD_Presentacion_Final_v11.pdf) |
+| **Menú Digital Interactivo (Carta 20 Productos)** | [Abrir en línea (GitHub Pages)](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/) · [Descargar `.zip`](menu_digital_juice_corner.zip) |
+| **Visualizador Web SQL & BI Analytics Studio** | [Abrir en línea (GitHub Pages)](https://joseferm.github.io/JuiceCorner-DataScience/) |
+| **Banner Oficial de la Feria (120×80 cm)** | [Imagen `.png`](Docs/00_Proyecto_Integrador/Banner_Juice_Corner_120x80cm.png) · [Arte de impresión `.pdf`](Docs/00_Proyecto_Integrador/Banner_Juice_Corner_120x80cm.pdf) |
+| **Guía Power BI — Tablero de KPI (Fase 6)** | [Descargar `.docx`](Docs/00_Proyecto_Integrador/Guia_Power_BI_Tablero_KPI_Fase6.docx) |
 
 ---
 
@@ -214,6 +237,7 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
   * **Propuesta y Resultados Optimización LP (E3):** [https://joseferm.github.io/JuiceCorner-DataScience/propuesta_optimizacion_lp_e3.html](https://joseferm.github.io/JuiceCorner-DataScience/propuesta_optimizacion_lp_e3.html)
   * **Explicación y Comparativa Financiera (S0 Auditado):** [https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html](https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html)
   * **Menú Digital Interactivo (Ilustración de Carta — 1.º Lugar Feria LCD 4.º Semestre):** [Ver en línea (GitHub Pages)](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/) · [Versión local (`menu_digital_juice_corner/index.html`)](menu_digital_juice_corner/index.html) · [Descargar paquete portable (`menu_digital_juice_corner.zip`)](menu_digital_juice_corner.zip)
+  * **Presentación Final de Defensa (v11 — 17 láminas):** [`Docs/00_Proyecto_Integrador/Juice_Corner_BD_Presentacion_Final_v11.pdf`](Docs/00_Proyecto_Integrador/Juice_Corner_BD_Presentacion_Final_v11.pdf)
   * **Banner de la Feria (120×80 cm):** [Ver imagen (`.png`)](Docs/00_Proyecto_Integrador/Banner_Juice_Corner_120x80cm.png) · [Descargar arte de impresión (`.pdf`)](Docs/00_Proyecto_Integrador/Banner_Juice_Corner_120x80cm.pdf)
   * **Guía Power BI — Tablero de KPI (Fase 6):** [`Docs/00_Proyecto_Integrador/Guia_Power_BI_Tablero_KPI_Fase6.docx`](Docs/00_Proyecto_Integrador/Guia_Power_BI_Tablero_KPI_Fase6.docx)
 
@@ -352,7 +376,7 @@ JuiceCorner-DataScience/
 │   └── auditoria/                                    # Trazabilidad y chequeos de órdenes de compra (OC)
 ├── Docs/                                             # Documentación organizada por materias principales
 │   ├── AVANCE_POR_MATERIAS.md                        # Índice maestro: bases teóricas y avance por asignatura
-│   ├── 00_Proyecto_Integrador/                       # Capítulo I, Informe Final Jurado (.pdf/.docx), Banner 120×80, Guía Power BI y presentaciones
+│   ├── 00_Proyecto_Integrador/                       # Capítulo I, Informe Final Jurado (.pdf/.docx), Presentación Final v11, Banner 120×80 y Guía Power BI
 │   ├── 01_Ingenieria_Datos_DW/                       # Justificación OLTP 3FN, Decálogo DW v3.0 e Informe de cambios
 │   ├── 02_Estadistica/                               # Inferencia en R (Rmd conectado al DW), ANOVA, Kruskal-Wallis, Pearson r
 │   ├── 03_Modelizacion_MCO/                          # modelizacion_mco.py, ejecucion_matricial_y_statsmodels.py, guía matricial y Documentos A/B
