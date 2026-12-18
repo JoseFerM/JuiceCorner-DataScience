@@ -2,6 +2,8 @@
 ### Proyecto Integrador I — Ingeniería de Sistemas / Ciencia de Datos (4to Semestre)
 
 [![Visualizador Web Interactivo](https://img.shields.io/badge/Visualizador_Web-SQL_&_BI_Analytics_Studio-10b981?style=flat&logo=githubpages&logoColor=white)](https://joseferm.github.io/JuiceCorner-DataScience/)
+[![Menú Digital Interactivo](https://img.shields.io/badge/Men%C3%BA_Digital-Ilustraci%C3%B3n_Interactiva-f97316?style=flat&logo=html5&logoColor=white)](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/)
+[![1er Lugar Feria LCD](https://img.shields.io/badge/Premio-1.%C2%BA_Lugar_Feria_LCD_4to_Semestre-eab308?style=flat&logo=trophy&logoColor=white)](#6-visualizador-web-interactivo-y-sql-studio-v3)
 [![Modelización Econométrica MCO](https://img.shields.io/badge/Modelizaci%C3%B3n_MCO-Reporte_Econom%C3%A9trico_Interactivo-8b5cf6?style=flat&logo=python&logoColor=white)](https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html)
 [![ETL PowerShell](https://img.shields.io/badge/ETL-PowerShell_.NET_SqlBulkCopy-5391FE?style=flat&logo=powershell&logoColor=white)](#paso-2-carga-masiva-de-datos-transaccionales)
 [![Repositorio GitHub](https://img.shields.io/badge/Repositorio-JoseFerM%2FJuiceCorner--DataScience-181717?style=flat&logo=github&logoColor=white)](https://github.com/JoseFerM/JuiceCorner-DataScience)
@@ -211,6 +213,10 @@ El proyecto incluye un entorno de exploración analítica disponible en la nube 
   * **Reporte Autónomo de Modelización MCO:** [https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html](https://joseferm.github.io/JuiceCorner-DataScience/reporte_modelizacion_mco.html)
   * **Propuesta y Resultados Optimización LP (E3):** [https://joseferm.github.io/JuiceCorner-DataScience/propuesta_optimizacion_lp_e3.html](https://joseferm.github.io/JuiceCorner-DataScience/propuesta_optimizacion_lp_e3.html)
   * **Explicación y Comparativa Financiera (S0 Auditado):** [https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html](https://joseferm.github.io/JuiceCorner-DataScience/Docs/05_Finanzas_y_Marketing/explicacion_resultados_financieros.html)
+  * **Menú Digital Interactivo (Ilustración de Carta — 1.º Lugar Feria LCD 4.º Semestre):** [Ver en línea (GitHub Pages)](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/) · [Versión local (`menu_digital_juice_corner/index.html`)](menu_digital_juice_corner/index.html) · [Descargar paquete portable (`menu_digital_juice_corner.zip`)](menu_digital_juice_corner.zip)
+
+> [!TIP]
+> **Reconocimiento en Feria Académica:** El **Menú Digital Interactivo** ([ver online](https://joseferm.github.io/JuiceCorner-DataScience/menu_digital_juice_corner/) | [descargar `.zip`](menu_digital_juice_corner.zip)) ilustra visualmente la carta de los 20 productos de Juice Corner BD junto con su propuesta comercial y acompañó la defensa con la que el proyecto obtuvo el **1.º lugar en la Feria de Ciencia de Datos (LCD — 4.º Semestre)**.
 
 ---
 
@@ -353,8 +359,10 @@ JuiceCorner-DataScience/
 │   ├── DW/                                           # Paquete de carga real OLTP (ZIP) y respaldos .bak (ignorados en Git)
 │   ├── meth/                                         # Guías metodológicas y scripts de compilación HTML/DOCX
 │   ├── RESULTADOS_CONSOLIDADOS_LOCAL.md              # Consolidado de resultados por área (también .html)
-│   ├── img/                                          # Figuras técnicas de soporte (figuras 1 a 6)
+│   ├── img/                                          # Figuras técnicas de soporte (figuras 1 a 7)
 │   └── visualizador_studio_preview.png               # Captura de pantalla de la plataforma SQL & BI Studio
+├── menu_digital_juice_corner/                        # Menú digital interactivo de la carta (1.º lugar Feria LCD 4.º Semestre)
+├── menu_digital_juice_corner.zip                     # Paquete portable descargable del menú digital interactivo
 ├── SSIS/                                             # Proyecto Visual Studio SSIS (DW_JUICE_CORNER.dtsx + consultas T0–T14)
 ├── sql_dw/                                           # Scripts v3.0 del DW: costos, vistas por fase y controles de cuadre
 ├── .gitignore                                        # Exclusión de CSVs masivos, Docs/DW/, SSIS bin/obj, node_modules y temporales
